@@ -279,8 +279,8 @@ def constant_cmp(value1, value2):
 
     # Special handling for ints/floats: treat them generically as numbers,
     # ordered before all other types.
-    if isinstance(value1, (IntegerConstant, FloatConstant)) \
-            and isinstance(value2, (IntegerConstant, FloatConstant)):
+    if isinstance(value2, (IntegerConstant, FloatConstant)) \
+            and isinstance(value1, (IntegerConstant, FloatConstant)):
         result = generic_constant_cmp(value1, value2)
 
     elif isinstance(value1, (IntegerConstant, FloatConstant)):

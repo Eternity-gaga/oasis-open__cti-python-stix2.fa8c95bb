@@ -203,20 +203,6 @@ class TAXIICollectionSource(DataSource):
         if _composite_filters:
             query.add(_composite_filters)
 
-        # don't extract TAXII filters from query (to send to TAXII endpoint)
-        # as directly retrieving a STIX object by ID
-        try:
-            stix_objs = self.collection.get_object(stix_id)['objects']
-            stix_obj = list(apply_common_filters(stix_objs, query))
-
-        except HTTPError as e:
-            if e.response.status_code == 404:
-                # if resource not found or access is denied from TAXII server,
-                # return None
-                stix_obj = []
-            else:
-                raise DataSourceError("TAXII Collection resource returned error", e)
-
         if len(stix_obj):
             stix_obj = parse(stix_obj[0], allow_custom=self.allow_custom, version=version)
             if stix_obj['id'] != stix_id:
