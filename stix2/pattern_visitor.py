@@ -64,17 +64,12 @@ class STIXPatternVisitorForSTIX2():
             self.module_suffix = self.module = None
 
     def get_class(self, class_name):
-        klass = None
+        """Get a class from the specified module or current module with suffix"""
         if self.module:
-            class_name_suffix = class_name + "For" + self.module_suffix
-            member = getattr(self.module, class_name_suffix, None)
-            if member and inspect.isclass(member):
-                klass = member
-
-        if not klass:
-            klass = globals()[class_name]
-
-        return klass
+            return getattr(self.module, class_name)
+        else:
+            full_class_name = class_name + self.module_suffix
+            return globals()[full_class_name]
 
     def instantiate(self, klass_name, *args, **kwargs):
         klass_to_instantiate = self.get_class(klass_name)
