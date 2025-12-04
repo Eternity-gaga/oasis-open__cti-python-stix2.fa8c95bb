@@ -688,12 +688,7 @@ class CompositeDataSource(DataSource):
             data_source_id (str): DataSource IDs.
 
         """
-        def _match(ds_id, candidate_ds_id):
-            return ds_id == candidate_ds_id
-
-        self.data_sources[:] = [ds for ds in self.data_sources if not _match(ds.id, data_source_id)]
-
-        return
+        self.data_sources = [ds for ds in self.data_sources if ds.id != data_source_id]
 
     def remove_data_sources(self, data_source_ids):
         """Remove DataSources from the CompositeDataSource instance
