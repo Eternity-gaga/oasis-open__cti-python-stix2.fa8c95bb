@@ -354,7 +354,7 @@ class _ComparisonExpression(_PatternExpression):
         if operator == "=" and isinstance(rhs, (ListConstant, list)):
             self.operator = "IN"
         else:
-            self.operator = operator
+            pass
         if isinstance(lhs, ObjectPath):
             self.lhs = lhs
         else:
@@ -364,7 +364,6 @@ class _ComparisonExpression(_PatternExpression):
         else:
             self.rhs = make_constant(rhs)
         self.negated = negated
-        self.root_types = {self.lhs.object_type_name}
 
     def __str__(self):
         if self.negated:
