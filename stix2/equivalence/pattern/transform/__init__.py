@@ -26,7 +26,8 @@ class Transformer:
             is useful in situations where a transformation needs to be repeated
             until the AST stops changing.
         """
-        raise NotImplementedError("transform")
+        """TODO: Implement this function"""
+        return ast, False
 
 
 class ChainTransformer(Transformer):
