@@ -145,7 +145,7 @@ def ipv4_addr(comp_expr):
 
         if is_cidr:
             try:
-                prefix_size = int(value[slash_idx+1:])
+                prefix_size = int(value[slash_idx + 1:])
             except ValueError:
                 # illegal prefix size
                 return

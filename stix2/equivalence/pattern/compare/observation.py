@@ -44,11 +44,10 @@ def startstop_cmp(qual1, qual2):
     Compare START/STOP qualifiers.  This lexicographically orders by start time,
     then stop time.
     """
-    return iter_lex_cmp(
-        (qual1.start_time, qual1.stop_time),
-        (qual2.start_time, qual2.stop_time),
-        generic_constant_cmp,
-    )
+    result = generic_constant_cmp(qual1.start_time, qual2.start_time)
+    if result == 0:
+        result = generic_constant_cmp(qual1.stop_time, qual2.stop_time)
+    return result
 
 
 _QUALIFIER_COMPARATORS = {
