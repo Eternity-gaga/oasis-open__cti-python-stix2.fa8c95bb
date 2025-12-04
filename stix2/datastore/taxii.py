@@ -354,7 +354,6 @@ class TAXIICollectionSource(DataSource):
             A list of TAXII filters that meet the TAXII filtering parameters.
 
         """
-        taxii_filters = []
 
         for filter_ in query:
             if filter_.property in TAXII_FILTERS and filter_.op == "=":
