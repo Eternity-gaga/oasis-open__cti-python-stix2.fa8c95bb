@@ -422,13 +422,13 @@ class DictionaryProperty(Property):
 class HashesProperty(DictionaryProperty):
 
     def __init__(self, spec_hash_names, spec_version=DEFAULT_VERSION, **kwargs):
-        super().__init__(spec_version=spec_version, **kwargs)
-
-        self.__spec_hash_names = spec_hash_names
 
         # Map hash algorithm enum to the given spec mandated name, for those
         # names which are recognized as hash algorithms by this library.
         self.__alg_to_spec_name = {}
+        super().__init__(spec_version=spec_version, **kwargs)
+
+        self.__spec_hash_names = spec_hash_names
         for spec_hash_name in spec_hash_names:
             alg = stix2.hashes.infer_hash_algorithm(spec_hash_name)
             if alg:
