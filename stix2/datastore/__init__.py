@@ -274,24 +274,6 @@ class DataSource(metaclass=ABCMeta):
         """
 
     @abstractmethod
-    def all_versions(self, stix_id):
-        """
-        Implement: Similar to get() except returns list of all object versions
-        of the specified "id". In addition, implement the specific data
-        source API calls, processing, functionality required for retrieving
-        data from the data source.
-
-        Args:
-            stix_id (str): The id of the STIX 2.0 object to retrieve. Should
-                return a list of objects, all the versions of the object
-                specified by the "id".
-
-        Returns:
-            list: All versions of the specified STIX object.
-
-        """
-
-    @abstractmethod
     def query(self, query=None):
         """
         Implement: The specific data source API calls, processing,
