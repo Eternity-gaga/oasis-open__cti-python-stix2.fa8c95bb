@@ -74,8 +74,6 @@ def observation_expression_cmp(expr1, expr2):
     """
     type1 = type(expr1)
     type2 = type(expr2)
-
-    type1_idx = _OBSERVATION_EXPRESSION_TYPE_ORDER.index(type1)
     type2_idx = _OBSERVATION_EXPRESSION_TYPE_ORDER.index(type2)
 
     if type1_idx != type2_idx:
@@ -97,12 +95,6 @@ def observation_expression_cmp(expr1, expr2):
         )
 
     else:  # QualifiedObservationExpression
-        # Both qualified.  Check qualifiers first; if they are the same,
-        # use order of the qualified expressions.
-        qual1_type = type(expr1.qualifier)
-        qual2_type = type(expr2.qualifier)
-
-        qual1_type_idx = _QUALIFIER_TYPE_ORDER.index(qual1_type)
         qual2_type_idx = _QUALIFIER_TYPE_ORDER.index(qual2_type)
 
         result = generic_cmp(qual1_type_idx, qual2_type_idx)
