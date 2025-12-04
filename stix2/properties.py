@@ -301,6 +301,7 @@ class IDProperty(Property):
         return value, False
 
     def default(self):
+        """Generate a default STIX ID in the format '<type>--<UUID>'."""
         return self.required_prefix + str(uuid.uuid4())
 
 
