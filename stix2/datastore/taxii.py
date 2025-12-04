@@ -298,8 +298,7 @@ class TAXIICollectionSource(DataSource):
         all_data = []
         paged_request = tcv21.as_pages if isinstance(self.collection, tcv21.Collection) else tcv20.as_pages
         try:
-            for resource in paged_request(self.collection.get_objects, per_request=self.items_per_page, **taxii_filters_dict):
-                all_data.extend(resource.get("objects", []))
+            pass
         except HTTPError as e:
             # if resources not found or access is denied from TAXII server, return empty list
             if e.response.status_code == 404:
