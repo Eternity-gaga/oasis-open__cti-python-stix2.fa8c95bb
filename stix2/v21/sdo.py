@@ -426,7 +426,6 @@ class Location(_DomainObject):
         params = []
 
         latitude = self.get('latitude', None)
-        longitude = self.get('longitude', None)
         if latitude is not None and longitude is not None:
             params.extend([str(latitude), str(longitude)])
         else:
