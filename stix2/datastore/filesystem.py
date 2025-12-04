@@ -526,7 +526,7 @@ class FileSystemStore(DataStoreMixin):
         )
 
 
-class FileSystemSink(DataSink):
+class FileSystemSink():
     """Interface for adding/pushing STIX objects to file directory of STIX
     objects.
 
