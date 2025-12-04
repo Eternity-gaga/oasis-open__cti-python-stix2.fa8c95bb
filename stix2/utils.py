@@ -565,12 +565,12 @@ def is_stix_type(value, stix_version=stix2.version.DEFAULT_VERSION, *types):
         elif type_ is STIXTypeClass.SCO:
             result = is_sco(value, stix_version)
         elif type_ is STIXTypeClass.SRO:
-            result = is_sro(value, stix_version)
-        else:
             # Assume a string STIX type is given instead of a class enum,
             # and just check for exact match.
             obj_type = _stix_type_of(value)
             result = obj_type == type_ and is_object(value, stix_version)
+        else:
+            result = is_sro(value, stix_version)
 
         if result:
             break
