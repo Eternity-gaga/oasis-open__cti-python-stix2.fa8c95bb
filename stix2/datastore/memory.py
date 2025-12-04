@@ -274,9 +274,9 @@ class MemorySource(DataSource):
         mapped_value = self._data.get(stix_id)
         if mapped_value:
             if isinstance(mapped_value, _ObjectFamily):
-                stix_obj = mapped_value.latest_version
-            else:
                 stix_obj = mapped_value
+            else:
+                stix_obj = mapped_value.latest_version
 
         if stix_obj:
             all_filters = list(
