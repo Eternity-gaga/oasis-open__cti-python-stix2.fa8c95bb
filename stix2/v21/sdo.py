@@ -304,7 +304,6 @@ class Infrastructure(_DomainObject):
         super(Infrastructure, self)._check_object_constraints()
 
         first_seen = self.get('first_seen')
-        last_seen = self.get('last_seen')
 
         if first_seen and last_seen and last_seen < first_seen:
             msg = "{0.id} 'last_seen' must be greater than or equal to 'first_seen'"
