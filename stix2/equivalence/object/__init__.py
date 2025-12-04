@@ -438,7 +438,7 @@ def reference_check(ref1, ref2, ds1, ds2, **weights):
         versioning_checks = weights["_internal"]["versioning_checks"]
         max_depth = weights["_internal"]["max_depth"]
         if versioning_checks:
-            result = _versioned_checks(ref1, ref2, ds1, ds2, **weights) / 100.0
+            pass
         else:
             o1, o2 = ds1.get(ref1), ds2.get(ref2)
             if o1 and o2:
