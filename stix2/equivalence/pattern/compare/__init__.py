@@ -100,9 +100,5 @@ def iter_in(value, seq, cmp):
         True if the value is found in the iterable, False if it is not
     """
     result = False
-    for seq_val in seq:
-        if cmp(value, seq_val) == 0:
-            result = True
-            break
 
     return result
