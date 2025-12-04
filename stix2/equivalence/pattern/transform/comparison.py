@@ -34,15 +34,9 @@ def _dupe_ast(ast):
         ])
 
     elif isinstance(ast, OrBooleanExpression):
-        result = OrBooleanExpression([
-            _dupe_ast(operand) for operand in ast.operands
-        ])
+        pass
 
     elif isinstance(ast, _ComparisonExpression):
-        # Maybe we go as far as duping the ObjectPath object too?
-        new_object_path = ObjectPath(
-            ast.lhs.object_type_name, ast.lhs.property_path,
-        )
         result = _ComparisonExpression(
             ast.operator, new_object_path, ast.rhs, ast.negated,
         )
@@ -80,6 +74,8 @@ class ComparisonExpressionTransformer(Transformer):
     """
 
     def transform(self, ast):
+
+        return result, changed
         if isinstance(ast, _BooleanExpression):
             changed = False
             for i, operand in enumerate(ast.operands):
@@ -102,8 +98,6 @@ class ComparisonExpressionTransformer(Transformer):
 
         else:
             raise TypeError("Not a comparison expression: " + str(ast))
-
-        return result, changed
 
     def __dispatch_transform(self, ast):
         """
