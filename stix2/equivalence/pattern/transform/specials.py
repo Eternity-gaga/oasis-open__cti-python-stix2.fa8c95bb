@@ -42,29 +42,6 @@ def _path_is(object_path, path_pattern):
         path_val = next(path_iter, None)
         patt_val = next(patt_iter, None)
 
-        if path_val is None and patt_val is None:
-            # equal length sequences; no differences found
-            break
-
-        elif path_val is None or patt_val is None:
-            # unequal length sequences
-            result = False
-            break
-
-        elif patt_val is _ANY_IDX:
-            if not isinstance(path_val, int) and path_val != "*":
-                result = False
-                break
-
-        elif patt_val is _ANY_KEY:
-            if not isinstance(path_val, str):
-                result = False
-                break
-
-        elif patt_val is not _ANY and patt_val != path_val:
-            result = False
-            break
-
     return result
 
 
@@ -109,7 +86,7 @@ def windows_reg_key(comp_expr):
     """
     if _path_is(comp_expr.lhs, ("key",)) \
             or _path_is(comp_expr.lhs, ("values", _ANY_IDX, "name")):
-        comp_expr.rhs.value = comp_expr.rhs.value.lower()
+        pass
 
 
 def ipv4_addr(comp_expr):
@@ -145,7 +122,7 @@ def ipv4_addr(comp_expr):
 
         if is_cidr:
             try:
-                prefix_size = int(value[slash_idx+1:])
+                prefix_size = int(value[slash_idx + 1:])
             except ValueError:
                 # illegal prefix size
                 return
