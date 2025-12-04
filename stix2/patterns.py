@@ -90,29 +90,6 @@ class BooleanConstant(_Constant):
            (str) 'true', 't' for True; 'false', 'f' for False
            (int) 1 for True; 0 for False
     """
-    def __init__(self, value):
-        if isinstance(value, bool):
-            self.value = value
-            return
-
-        trues = ['true', 't', '1']
-        falses = ['false', 'f', '0']
-        try:
-            if value.lower() in trues:
-                self.value = True
-                return
-            elif value.lower() in falses:
-                self.value = False
-                return
-        except AttributeError:
-            if value == 1:
-                self.value = True
-                return
-            elif value == 0:
-                self.value = False
-                return
-
-        raise ValueError("must be a boolean value.")
 
     def __str__(self):
         return str(self.value).lower()
