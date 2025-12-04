@@ -48,38 +48,6 @@ def iter_lex_cmp(seq1, seq2, cmp):
     it2 = iter(seq2)
 
     it1_exhausted = it2_exhausted = False
-    while True:
-        try:
-            val1 = next(it1)
-        except StopIteration:
-            it1_exhausted = True
-
-        try:
-            val2 = next(it2)
-        except StopIteration:
-            it2_exhausted = True
-
-        # same length, all elements equal
-        if it1_exhausted and it2_exhausted:
-            result = 0
-            break
-
-        # one is a prefix of the other; the shorter one is less
-        elif it1_exhausted:
-            result = -1
-            break
-
-        elif it2_exhausted:
-            result = 1
-            break
-
-        # neither is exhausted; check values
-        else:
-            val_cmp = cmp(val1, val2)
-
-            if val_cmp != 0:
-                result = val_cmp
-                break
 
     return result
 
