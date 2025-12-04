@@ -232,7 +232,6 @@ class STIXPatternVisitorForSTIX2():
 
     # Visit a parse tree produced by STIXPatternParser#startStopQualifier.
     def visitStartStopQualifier(self, ctx):
-        children = self.visitChildren(ctx)
         # 2.0 parser will accept any string, need to make sure it is a full STIX timestamp
         if isinstance(children[1], StringConstant):
             if not check_for_valid_timetamp_syntax(children[1].value):
