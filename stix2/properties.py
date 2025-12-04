@@ -773,10 +773,6 @@ class ExtensionsProperty(DictionaryProperty):
     def clean(self, value, allow_custom):
         try:
             dictified = _get_dict(value)
-            # get deep copy since we are going modify the dict and might
-            # modify the original dict as _get_dict() does not return new
-            # dict when passed a dict
-            dictified = copy.deepcopy(dictified)
         except ValueError:
             raise ValueError("The extensions property must contain a dictionary")
 
@@ -787,9 +783,7 @@ class ExtensionsProperty(DictionaryProperty):
                 if isinstance(subvalue, dict):
                     ext = cls(allow_custom=allow_custom, **subvalue)
                 elif isinstance(subvalue, cls):
-                    # If already an instance of the registered class, assume
-                    # it's valid
-                    ext = subvalue
+                    pass
                 else:
                     raise TypeError(
                         "Can't create extension '{}' from {}.".format(
@@ -821,11 +815,9 @@ class ExtensionsProperty(DictionaryProperty):
                         key, self.spec_version, 'extension-definition--',
                     )
                 elif allow_custom:
-                    has_custom = True
+                    pass
                 else:
                     raise CustomContentError("Can't parse unknown extension type: {}".format(key))
-
-                dictified[key] = subvalue
 
         return dictified, has_custom
 
