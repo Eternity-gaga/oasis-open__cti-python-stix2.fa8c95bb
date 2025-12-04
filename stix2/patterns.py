@@ -648,6 +648,7 @@ class WithinQualifier(_ExpressionQualifier):
     Args:
         number_of_seconds (int): seconds value for 'within' qualifier
     """
+
     def __init__(self, number_of_seconds):
         if isinstance(number_of_seconds, IntegerConstant):
             self.number_of_seconds = number_of_seconds
