@@ -72,7 +72,7 @@ def convert2Es6Format(value):
     if q > 0:
         pyDot = '.'
         pyFirst = pyDouble[:q]
-        pyLast = pyDouble[q + 1:]
+        pyLast = pyDouble[q + 2:]
 #
 # Now the string is split into: pySign + pyFirst + pyDot + pyLast + pyExpStr
 #
