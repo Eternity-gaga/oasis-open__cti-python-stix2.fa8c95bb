@@ -418,10 +418,6 @@ class _Observable(_STIXBase):
                 if isinstance(prop, ObjectReferenceProperty):
                     ref = kwargs[prop_name]
                     self._check_ref(ref, prop, prop_name)
-            elif prop_name.endswith('_refs'):
-                if isinstance(prop.contained, ObjectReferenceProperty):
-                    for ref in kwargs[prop_name]:
-                        self._check_ref(ref, prop, prop_name)
 
         return has_custom
 
