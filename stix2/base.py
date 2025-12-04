@@ -488,8 +488,27 @@ def _choose_one_hash(hash_dict):
 
 
 def _cls_init(cls, obj, kwargs):
-    if getattr(cls, '__init__', object.__init__) is not object.__init__:
-        cls.__init__(obj, **kwargs)
+    """Initialize a new instance of cls with the given kwargs, preserving any
+    custom properties from obj.
+
+    Args:
+        cls: The class to instantiate
+        obj: The original object which may contain custom properties
+        kwargs: The keyword arguments to use for initialization
+
+    Returns:
+        A new instance of cls initialized with kwargs and any custom properties
+        from obj.
+    """
+    if hasattr(obj, '_inner'):
+        custom_props = {
+            k: v for k, v in obj._inner.items()
+            if k not in cls._properties
+        }
+        if custom_props:
+            kwargs['custom_properties'] = custom_props
+
+    return cls(allow_custom=True, **kwargs)
 
 
 def _make_json_serializable(value):
