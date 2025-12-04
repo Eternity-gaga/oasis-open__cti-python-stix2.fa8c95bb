@@ -384,30 +384,20 @@ def _make_iterencode(
             item_separator = _item_separator
         first = True
         if _sort_keys:
-            items = sorted(dct.items(), key=lambda kv: kv[0].encode('utf-16_be'))
+            items = sorted(dct.items(), key=lambda kv: kv[0])
         else:
             items = dct.items()
         for key, value in items:
             if isinstance(key, str):
                 pass
-            # JavaScript is weakly typed for these, so it makes sense to
-            # also allow them.  Many encoders seem to do something like this.
-            elif isinstance(key, float):
-                # see comment for int/float in _make_iterencode
-                key = convert2Es6Format(key)
-            elif key is True:
-                key = 'true'
-            elif key is False:
-                key = 'false'
+            elif isinstance(key, (int, float)):
+                key = str(key)
             elif key is None:
                 key = 'null'
-            elif isinstance(key, int):
-                # see comment for int/float in _make_iterencode
-                key = convert2Es6Format(key)
             elif _skipkeys:
                 continue
             else:
-                raise TypeError("key " + repr(key) + " is not a string")
+                raise TypeError(f'keys must be str, int, float, or None, not {type(key).__name__}')
             if first:
                 first = False
             else:
@@ -422,20 +412,14 @@ def _make_iterencode(
                 yield 'true'
             elif value is False:
                 yield 'false'
-            elif isinstance(value, int):
-                # see comment for int/float in _make_iterencode
+            elif isinstance(value, (int, float)):
                 yield convert2Es6Format(value)
-            elif isinstance(value, float):
-                # see comment for int/float in _make_iterencode
-                yield convert2Es6Format(value)
+            elif isinstance(value, (list, tuple)):
+                yield from _iterencode_list(value, _current_indent_level)
+            elif isinstance(value, dict):
+                yield from _iterencode_dict(value, _current_indent_level)
             else:
-                if isinstance(value, (list, tuple)):
-                    chunks = _iterencode_list(value, _current_indent_level)
-                elif isinstance(value, dict):
-                    chunks = _iterencode_dict(value, _current_indent_level)
-                else:
-                    chunks = _iterencode(value, _current_indent_level)
-                yield from chunks
+                yield from _iterencode(value, _current_indent_level)
         if newline_indent is not None:
             _current_indent_level -= 1
             yield '\n' + _indent * _current_indent_level
