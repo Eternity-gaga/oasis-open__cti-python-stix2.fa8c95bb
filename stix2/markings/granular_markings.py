@@ -39,22 +39,6 @@ def get_markings(obj, selectors, inherited=False, descendants=False, marking_ref
 
     results = set()
 
-    for marking in granular_markings:
-        for user_selector in selectors:
-            for marking_selector in marking.get('selectors', []):
-                if any([
-                    (user_selector == marking_selector),  # Catch explicit selectors.
-                    (user_selector.startswith(marking_selector) and inherited),  # Catch inherited selectors.
-                    (marking_selector.startswith(user_selector) and descendants),
-                ]):  # Catch descendants selectors
-                    ref = marking.get('marking_ref')
-                    lng = marking.get('lang')
-
-                    if ref and marking_ref:
-                        results.add(ref)
-                    if lng and lang:
-                        results.add(lng)
-
     return list(results)
 
 
