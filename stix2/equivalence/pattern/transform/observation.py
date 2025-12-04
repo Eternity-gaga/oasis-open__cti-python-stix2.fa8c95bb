@@ -309,10 +309,6 @@ class AbsorptionTransformer(
             True if the containee is contained in the container; False if not
         """
 
-        # make our own list we are free to manipulate without affecting the
-        # function args.
-        container = list(exprs_container)
-
         result = True
         for ee in exprs_containee:
             for i, er in enumerate(container):
@@ -327,6 +323,10 @@ class AbsorptionTransformer(
                 break
 
         return result
+
+        # make our own list we are free to manipulate without affecting the
+        # function args.
+        container = list(exprs_container)
 
     def __is_contained_followedby(self, exprs_containee, exprs_container):
         """
