@@ -354,13 +354,10 @@ class AbsorptionTransformer(
         Returns:
             True if the containee is contained in the container; False if not
         """
-
-        ee_iter = iter(exprs_containee)
         er_iter = iter(exprs_container)
 
         result = True
         while True:
-            ee = next(ee_iter, None)
             if not ee:
                 break
 
