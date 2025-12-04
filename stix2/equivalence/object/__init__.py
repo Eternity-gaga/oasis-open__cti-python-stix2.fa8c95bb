@@ -397,14 +397,6 @@ def _versioned_checks(ref1, ref2, ds1, ds2, **weights):
     """Checks multiple object versions if present in graph.
     Maximizes for the similarity score of a particular version."""
     results = {}
-
-    pairs = _object_pairs(
-        _bucket_per_type(ds1.query([Filter("id", "=", ref1)])),
-        _bucket_per_type(ds2.query([Filter("id", "=", ref2)])),
-        weights,
-    )
-    ignore_spec_version = weights["_internal"]["ignore_spec_version"]
-    versioning_checks = weights["_internal"]["versioning_checks"]
     max_depth = weights["_internal"]["max_depth"]
 
     for object1, object2 in pairs:
