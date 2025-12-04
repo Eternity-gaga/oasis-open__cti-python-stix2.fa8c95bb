@@ -468,10 +468,6 @@ def _search_unversioned(
 
     """
     results = []
-    id_files = _get_matching_dir_entries(
-        type_path, auth_ids, stat.S_ISREG,
-        ".json",
-    )
     for id_file in id_files:
         id_path = os.path.join(type_path, id_file)
 
