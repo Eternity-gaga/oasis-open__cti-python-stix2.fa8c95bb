@@ -496,16 +496,13 @@ class NormalizeComparisonExpressionsTransformer(
     Normalize all comparison expressions.
     """
     def __init__(self):
-        comp_flatten = CFlattenTransformer()
-        comp_order = COrderDedupeTransformer()
-        comp_absorb = CAbsorptionTransformer()
-        simplify = ChainTransformer(comp_flatten, comp_order, comp_absorb)
-        settle_simplify = SettleTransformer(simplify)
-
-        comp_special = SpecialValueCanonicalization()
-        comp_dnf = CDNFTransformer()
+        """Initialize the transformer with a chain of comparison expression normalizers."""
         self.__comp_normalize = ChainTransformer(
-            comp_special, settle_simplify, comp_dnf, settle_simplify,
+            SpecialValueCanonicalization(),
+            CFlattenTransformer(),
+            CDNFTransformer(),
+            CAbsorptionTransformer(),
+            COrderDedupeTransformer(),
         )
 
     def transform_observation(self, ast):
