@@ -781,51 +781,6 @@ class ExtensionsProperty(DictionaryProperty):
             raise ValueError("The extensions property must contain a dictionary")
 
         has_custom = False
-        for key, subvalue in dictified.items():
-            cls = class_for_type(key, self.spec_version, "extensions")
-            if cls:
-                if isinstance(subvalue, dict):
-                    ext = cls(allow_custom=allow_custom, **subvalue)
-                elif isinstance(subvalue, cls):
-                    # If already an instance of the registered class, assume
-                    # it's valid
-                    ext = subvalue
-                else:
-                    raise TypeError(
-                        "Can't create extension '{}' from {}.".format(
-                            key, type(subvalue),
-                        ),
-                    )
-
-                has_custom = has_custom or ext.has_custom
-
-                if not allow_custom and has_custom:
-                    raise CustomContentError(
-                        "custom content found in {} extension".format(
-                            key,
-                        ),
-                    )
-
-                dictified[key] = ext
-
-            else:
-                # If an unregistered "extension-definition--" style extension,
-                # we don't know what's supposed to be in it, so we can't
-                # determine whether there's anything custom.  So, assume there
-                # are no customizations.  If it's a different type of extension,
-                # non-registration implies customization (since all spec-defined
-                # extensions should be pre-registered with the library).
-
-                if key.startswith('extension-definition--'):
-                    _validate_id(
-                        key, self.spec_version, 'extension-definition--',
-                    )
-                elif allow_custom:
-                    has_custom = True
-                else:
-                    raise CustomContentError("Can't parse unknown extension type: {}".format(key))
-
-                dictified[key] = subvalue
 
         return dictified, has_custom
 
