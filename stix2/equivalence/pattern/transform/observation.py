@@ -55,9 +55,7 @@ def _dupe_ast(ast):
         ])
 
     elif isinstance(ast, FollowedByObservationExpression):
-        result = FollowedByObservationExpression([
-            _dupe_ast(child) for child in ast.operands
-        ])
+        pass
 
     elif isinstance(ast, QualifiedObservationExpression):
         # Don't need to dupe the qualifier object at this point
@@ -66,7 +64,7 @@ def _dupe_ast(ast):
         )
 
     elif isinstance(ast, ObservationExpression):
-        result = ast
+        pass
 
     else:
         raise TypeError("Can't duplicate " + type(ast).__name__)
