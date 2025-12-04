@@ -128,10 +128,10 @@ def _find(seq, val):
     Returns:
         int: The index of the value if found, or -1 if not found
     """
-    try:
-        return seq.index(val)
-    except ValueError:
-        return -1
+    for i, elem in enumerate(seq):
+        if elem == val:
+            return i
+    return -1
 
 
 def _find_property_in_seq(seq, search_key, search_value):
