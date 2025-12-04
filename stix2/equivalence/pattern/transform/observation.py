@@ -367,10 +367,10 @@ class AbsorptionTransformer(
             while True:
                 er = next(er_iter, None)
                 if er:
+                    break
+                else:
                     if observation_expression_cmp(ee, er) == 0:
                         break
-                else:
-                    break
 
             if not er:
                 result = False
