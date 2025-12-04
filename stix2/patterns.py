@@ -505,16 +505,6 @@ class _BooleanExpression(_PatternExpression):
     def __init__(self, operator, operands):
         self.operator = operator
         self.operands = list(operands)
-        for arg in self.operands:
-            if not hasattr(self, "root_types"):
-                self.root_types = arg.root_types
-            elif operator == "AND":
-                self.root_types &= arg.root_types
-            else:
-                self.root_types |= arg.root_types
-
-            if not self.root_types:
-                raise ValueError("All operands to an 'AND' expression must be satisfiable with the same object type")
 
     def __str__(self):
         sub_exprs = []
