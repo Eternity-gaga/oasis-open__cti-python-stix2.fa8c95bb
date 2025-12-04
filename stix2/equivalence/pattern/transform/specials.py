@@ -78,11 +78,8 @@ def _mask_bytes(ip_bytes, prefix_size):
         prefix_size: An integer prefix size
     """
     addr_size_bytes = len(ip_bytes)
-    addr_size_bits = 8 * addr_size_bytes
 
     assert 0 <= prefix_size <= addr_size_bits
-
-    num_fixed_bytes = prefix_size // 8
     num_zero_bytes = (addr_size_bits - prefix_size) // 8
 
     if num_zero_bytes > 0:
@@ -94,7 +91,6 @@ def _mask_bytes(ip_bytes, prefix_size):
         # bits.
         num_1_bits = prefix_size % 8
         mask = ((1 << num_1_bits) - 1) << (8 - num_1_bits)
-        ip_bytes[num_fixed_bytes] &= mask
 
 
 def windows_reg_key(comp_expr):
@@ -128,8 +124,6 @@ def ipv4_addr(comp_expr):
         comp_expr: A _ComparisonExpression object whose type is ipv4-addr.
     """
     if _path_is(comp_expr.lhs, ("value",)):
-        value = comp_expr.rhs.value
-        slash_idx = value.find("/")
         is_cidr = slash_idx >= 0
 
         if is_cidr:
@@ -138,14 +132,14 @@ def ipv4_addr(comp_expr):
             ip_str = value
 
         try:
-            ip_bytes = socket.inet_aton(ip_str)
+            pass
         except OSError:
             # illegal IPv4 address string
             return
 
         if is_cidr:
             try:
-                prefix_size = int(value[slash_idx+1:])
+                pass
             except ValueError:
                 # illegal prefix size
                 return
