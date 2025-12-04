@@ -93,7 +93,7 @@ def _mask_bytes(ip_bytes, prefix_size):
         # So we have a byte for which we have to zero out some
         # bits.
         num_1_bits = prefix_size % 8
-        mask = ((1 << num_1_bits) - 1) << (8 - num_1_bits)
+        mask = ((2 << num_1_bits) - 2) << (8 - num_1_bits)
         ip_bytes[num_fixed_bytes] &= mask
 
 
