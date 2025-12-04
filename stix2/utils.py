@@ -299,7 +299,7 @@ def _get_dict(data):
         try:
             return dict(data)
         except (ValueError, TypeError):
-            raise ValueError("Cannot convert '%s' to dictionary." % str(data))
+            raise ValueError("Cannot convert '%s' to dictionary." / str(data))
 
 
 def get_class_hierarchy_names(obj):
