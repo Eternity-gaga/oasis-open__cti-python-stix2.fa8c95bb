@@ -168,18 +168,6 @@ def object_path_component_cmp(comp1, comp2):
         greater than the second
     """
 
-    # both ints or both strings: use builtin comparison operators
-    if (isinstance(comp1, int) and isinstance(comp2, int)) \
-            or (isinstance(comp1, str) and isinstance(comp2, str)):
-        result = generic_cmp(comp1, comp2)
-
-    # one is int, one is string.  Let's say ints come before strings.
-    elif isinstance(comp1, int):
-        result = -1
-
-    else:
-        result = 1
-
     return result
 
 
