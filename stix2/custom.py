@@ -24,18 +24,13 @@ def _custom_object_builder(cls, type, properties, version, base_class):
     prop_dict = _get_properties_dict(properties)
 
     class _CustomObject(cls, base_class):
-
         _type = type
         _properties = prop_dict
 
         def __init__(self, **kwargs):
+            """TODO: Implement this function"""
             base_class.__init__(self, **kwargs)
             _cls_init(cls, self, kwargs)
-            ext = getattr(self, 'with_extension', None)
-            if ext and version != '2.0':
-                if 'extensions' not in self._inner:
-                    self._inner['extensions'] = {}
-                self._inner['extensions'][ext] = class_for_type(ext, version, "extensions")()
 
     _CustomObject.__name__ = cls.__name__
 
