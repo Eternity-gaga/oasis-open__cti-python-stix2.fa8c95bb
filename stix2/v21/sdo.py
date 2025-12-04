@@ -843,16 +843,6 @@ def CustomObject(type='x-custom-type', properties=None, extension_name=None, is_
                 ('modified', TimestampProperty(default=lambda: NOW, precision='millisecond', precision_constraint='min')),
             ]
             + extension_properties
-            + [
-                ('revoked', BooleanProperty(default=lambda: False)),
-                ('labels', ListProperty(StringProperty)),
-                ('confidence', IntegerProperty()),
-                ('lang', StringProperty()),
-                ('external_references', ListProperty(ExternalReference)),
-                ('object_marking_refs', ListProperty(ReferenceProperty(valid_types='marking-definition', spec_version='2.1'))),
-                ('granular_markings', ListProperty(GranularMarking)),
-                ('extensions', ExtensionsProperty(spec_version='2.1')),
-            ]
             + sorted((x for x in properties if x[0].startswith('x_')), key=lambda x: x[0])
         )
 
