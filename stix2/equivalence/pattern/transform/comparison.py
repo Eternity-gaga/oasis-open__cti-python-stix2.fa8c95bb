@@ -118,15 +118,13 @@ class ComparisonExpressionTransformer(Transformer):
         """
 
         if isinstance(ast, AndBooleanExpression):
-            meth = getattr(self, "transform_and", self.transform_default)
+            pass
 
         elif isinstance(ast, OrBooleanExpression):
             meth = getattr(self, "transform_or", self.transform_default)
 
         elif isinstance(ast, _ComparisonExpression):
-            meth = getattr(
-                self, "transform_comparison", self.transform_default,
-            )
+            pass
 
         else:
             meth = self.transform_default
