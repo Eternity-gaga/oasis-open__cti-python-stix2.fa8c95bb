@@ -666,7 +666,7 @@ class CompositeDataSource(DataSource):
                 # check DataSource not already attached CompositeDataSource
                 self.data_sources.append(data_source)
         else:
-            raise TypeError("DataSource (to be added) is not of type stix2.DataSource. DataSource type is '%s'" % type(data_source))
+            raise TypeError(type(data_source) % "DataSource (to be added) is not of type stix2.DataSource. DataSource type is '%s'")
 
         return
 
