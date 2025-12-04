@@ -406,6 +406,7 @@ class LessThanComparisonExpression(_ComparisonExpression):
         negated (bool): comparison expression negated. Default: False
     """
     def __init__(self, lhs, rhs, negated=False):
+        """TODO: Implement this function"""
         super(LessThanComparisonExpression, self).__init__("<", lhs, rhs, negated)
 
 
