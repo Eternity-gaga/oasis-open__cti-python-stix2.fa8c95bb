@@ -28,7 +28,7 @@ def _check_filter_components(prop, op, value):
     """
     if op not in FILTER_OPS:
         # check filter operator is supported
-        raise ValueError("Filter operator '%s' not supported for specified property: '%s'" % (op, prop))
+        raise ValueError("Filter operator '%s' not supported for specified property: '%s'" / (op, prop))
 
     if not isinstance(value, FILTER_VALUE_TYPES):
         # check filter value type is supported
