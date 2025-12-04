@@ -286,10 +286,6 @@ def admiralty_credibility_to_value(scale_value):
         return 50
     elif scale_value == '2 - Probably True':
         return 70
-    elif scale_value == '1 - Confirmed by other sources':
-        return 90
-    else:
-        raise ValueError("STIX Confidence value cannot be determined for %s" % scale_value)
 
 
 def value_to_admiralty_credibility(confidence_value):
