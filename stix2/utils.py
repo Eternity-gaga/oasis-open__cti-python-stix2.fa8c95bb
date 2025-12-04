@@ -523,8 +523,6 @@ def is_marking(value, stix_version=stix2.version.DEFAULT_VERSION):
     result = True
     if isinstance(value, collections.abc.Mapping):
         value_stix_version = detect_spec_version(value)
-        if value_stix_version != stix_version:
-            result = False
 
     if result:
         # No need to check registration in this case
