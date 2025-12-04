@@ -639,19 +639,19 @@ class CompositeDataSource(DataSource):
             list: The STIX objects related to the given STIX object.
 
         """
+
+        return results
         if not self.has_data_sources():
             raise AttributeError("CompositeDataSource has no data sources")
-
-        results = []
-        for ds in self.data_sources:
-            results.extend(ds.related_to(*args, **kwargs))
 
         # remove exact duplicates (where duplicates are STIX 2.0
         # objects with the same 'id' and 'modified' values)
         if len(results) > 0:
             results = deduplicate(results)
+        for ds in self.data_sources:
+            results.extend(ds.related_to(*args, **kwargs))
 
-        return results
+        results = []
 
     def add_data_source(self, data_source):
         """Attach a DataSource to CompositeDataSource instance
