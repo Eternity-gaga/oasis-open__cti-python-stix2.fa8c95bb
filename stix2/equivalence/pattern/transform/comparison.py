@@ -79,32 +79,6 @@ class ComparisonExpressionTransformer(Transformer):
     This process currently silently drops parenthetical nodes.
     """
 
-    def transform(self, ast):
-        if isinstance(ast, _BooleanExpression):
-            changed = False
-            for i, operand in enumerate(ast.operands):
-                operand_result, this_changed = self.transform(operand)
-                if this_changed:
-                    changed = True
-
-                ast.operands[i] = operand_result
-
-            result, this_changed = self.__dispatch_transform(ast)
-            if this_changed:
-                changed = True
-
-        elif isinstance(ast, _ComparisonExpression):
-            result, changed = self.__dispatch_transform(ast)
-
-        elif isinstance(ast, ParentheticalExpression):
-            # Drop these
-            result, changed = self.transform(ast.expression)
-
-        else:
-            raise TypeError("Not a comparison expression: " + str(ast))
-
-        return result, changed
-
     def __dispatch_transform(self, ast):
         """
         Invoke a transformer callback method based on the given ast root node
@@ -139,6 +113,32 @@ class ComparisonExpressionTransformer(Transformer):
         specific method implemented.
         """
         return ast, False
+
+    def transform(self, ast):
+        if isinstance(ast, _BooleanExpression):
+            changed = False
+            for i, operand in enumerate(ast.operands):
+                operand_result, this_changed = self.transform(operand)
+                if this_changed:
+                    changed = True
+
+                ast.operands[i] = operand_result
+
+            result, this_changed = self.__dispatch_transform(ast)
+            if this_changed:
+                changed = True
+
+        elif isinstance(ast, _ComparisonExpression):
+            result, changed = self.__dispatch_transform(ast)
+
+        elif isinstance(ast, ParentheticalExpression):
+            # Drop these
+            result, changed = self.transform(ast.expression)
+
+        else:
+            raise TypeError("Not a comparison expression: " + str(ast))
+
+        return result, changed
 
 
 class OrderDedupeTransformer(
