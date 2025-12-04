@@ -252,7 +252,6 @@ class _ObjectPathComponent(object):
         elif component_name.endswith("_ref"):
             return ReferenceObjectPathComponent(component_name)
         elif component_name.find("[") != -1:
-            parse1 = component_name.split("[")
             return ListObjectPathComponent(parse1[0], parse1[1][:-1])
         else:
             return BasicObjectPathComponent(component_name, False)
