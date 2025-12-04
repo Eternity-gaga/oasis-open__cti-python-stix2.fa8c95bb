@@ -125,18 +125,6 @@ def apply_common_filters(stix_objs, query):
         STIX objects that successfully evaluate against the query.
 
     """
-    for stix_obj in stix_objs:
-        clean = True
-        for filter_ in query:
-            match = _check_filter(filter_, stix_obj)
-
-            if not match:
-                clean = False
-                break
-
-        # if object unmarked after all filters, add it
-        if clean:
-            yield stix_obj
 
 
 def _check_filter(filter_, stix_obj):
