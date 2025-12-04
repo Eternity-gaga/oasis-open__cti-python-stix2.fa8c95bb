@@ -252,10 +252,6 @@ class DataSource(metaclass=ABCMeta):
         filters (FilterSet): A collection of filters attached to this DataSource.
 
     """
-    def __init__(self):
-        super(DataSource, self).__init__()
-        self.id = make_id()
-        self.filters = FilterSet()
 
     @abstractmethod
     def get(self, stix_id):
@@ -272,100 +268,6 @@ class DataSource(metaclass=ABCMeta):
             stix_obj: The STIX object.
 
         """
-
-    @abstractmethod
-    def all_versions(self, stix_id):
-        """
-        Implement: Similar to get() except returns list of all object versions
-        of the specified "id". In addition, implement the specific data
-        source API calls, processing, functionality required for retrieving
-        data from the data source.
-
-        Args:
-            stix_id (str): The id of the STIX 2.0 object to retrieve. Should
-                return a list of objects, all the versions of the object
-                specified by the "id".
-
-        Returns:
-            list: All versions of the specified STIX object.
-
-        """
-
-    @abstractmethod
-    def query(self, query=None):
-        """
-        Implement: The specific data source API calls, processing,
-        functionality required for retrieving query from the data source
-
-        Args:
-            query (list): a list of filters (which collectively are the query)
-                to conduct search on.
-
-        Returns:
-            list: The STIX objects that matched the query.
-
-        """
-
-    def creator_of(self, obj):
-        """Retrieve the Identity referred to by the object's `created_by_ref`.
-
-        Args:
-            obj: The STIX object whose `created_by_ref` property will be looked
-                up.
-
-        Returns:
-            The STIX object's creator, or None, if the object contains no
-            `created_by_ref` property or the object's creator cannot be found.
-
-        """
-        creator_id = obj.get('created_by_ref', '')
-        if creator_id:
-            return self.get(creator_id)
-        else:
-            return None
-
-    def relationships(self, obj, relationship_type=None, source_only=False, target_only=False):
-        """Retrieve Relationships involving the given STIX object.
-
-        Only one of `source_only` and `target_only` may be `True`.
-
-        Args:
-            obj (STIX object OR dict OR str): The STIX object (or its ID) whose
-                relationships will be looked up.
-            relationship_type (str): Only retrieve Relationships of this type.
-                If None, all relationships will be returned, regardless of type.
-            source_only (bool): Only retrieve Relationships for which this
-                object is the source_ref. Default: False.
-            target_only (bool): Only retrieve Relationships for which this
-                object is the target_ref. Default: False.
-
-        Returns:
-            list: The Relationship objects involving the given STIX object.
-
-        """
-        results = []
-        filters = [Filter('type', '=', 'relationship')]
-
-        try:
-            obj_id = obj['id']
-        except KeyError:
-            raise ValueError("STIX object has no 'id' property")
-        except TypeError:
-            # Assume `obj` is an ID string
-            obj_id = obj
-
-        if relationship_type:
-            filters.append(Filter('relationship_type', '=', relationship_type))
-
-        if source_only and target_only:
-            raise ValueError("Search either source only or target only, but not both")
-
-        if not target_only:
-            results.extend(self.query(filters + [Filter('source_ref', '=', obj_id)]))
-        if not source_only:
-            results.extend(self.query(filters + [Filter('target_ref', '=', obj_id)]))
-
-        return results
 
     def related_to(self, obj, relationship_type=None, source_only=False, target_only=False, filters=None):
         """Retrieve STIX Objects that have a Relationship involving the given
@@ -410,6 +312,104 @@ class DataSource(metaclass=ABCMeta):
 
         for i in ids:
             results.extend(self.query([f for f in filter_list] + [Filter('id', '=', i)]))
+
+        return results
+    def __init__(self):
+        super(DataSource, self).__init__()
+        self.id = make_id()
+        self.filters = FilterSet()
+
+    def creator_of(self, obj):
+        """Retrieve the Identity referred to by the object's `created_by_ref`.
+
+        Args:
+            obj: The STIX object whose `created_by_ref` property will be looked
+                up.
+
+        Returns:
+            The STIX object's creator, or None, if the object contains no
+            `created_by_ref` property or the object's creator cannot be found.
+
+        """
+        creator_id = obj.get('created_by_ref', '')
+        if creator_id:
+            return self.get(creator_id)
+        else:
+            return None
+
+    @abstractmethod
+    def query(self, query=None):
+        """
+        Implement: The specific data source API calls, processing,
+        functionality required for retrieving query from the data source
+
+        Args:
+            query (list): a list of filters (which collectively are the query)
+                to conduct search on.
+
+        Returns:
+            list: The STIX objects that matched the query.
+
+        """
+
+    @abstractmethod
+    def all_versions(self, stix_id):
+        """
+        Implement: Similar to get() except returns list of all object versions
+        of the specified "id". In addition, implement the specific data
+        source API calls, processing, functionality required for retrieving
+        data from the data source.
+
+        Args:
+            stix_id (str): The id of the STIX 2.0 object to retrieve. Should
+                return a list of objects, all the versions of the object
+                specified by the "id".
+
+        Returns:
+            list: All versions of the specified STIX object.
+
+        """
+
+    def relationships(self, obj, relationship_type=None, source_only=False, target_only=False):
+        """Retrieve Relationships involving the given STIX object.
+
+        Only one of `source_only` and `target_only` may be `True`.
+
+        Args:
+            obj (STIX object OR dict OR str): The STIX object (or its ID) whose
+                relationships will be looked up.
+            relationship_type (str): Only retrieve Relationships of this type.
+                If None, all relationships will be returned, regardless of type.
+            source_only (bool): Only retrieve Relationships for which this
+                object is the source_ref. Default: False.
+            target_only (bool): Only retrieve Relationships for which this
+                object is the target_ref. Default: False.
+
+        Returns:
+            list: The Relationship objects involving the given STIX object.
+
+        """
+        results = []
+        filters = [Filter('type', '=', 'relationship')]
+
+        try:
+            obj_id = obj['id']
+        except KeyError:
+            raise ValueError("STIX object has no 'id' property")
+        except TypeError:
+            # Assume `obj` is an ID string
+            obj_id = obj
+
+        if relationship_type:
+            filters.append(Filter('relationship_type', '=', relationship_type))
+
+        if source_only and target_only:
+            raise ValueError("Search either source only or target only, but not both")
+
+        if not target_only:
+            results.extend(self.query(filters + [Filter('source_ref', '=', obj_id)]))
+        if not source_only:
+            results.extend(self.query(filters + [Filter('target_ref', '=', obj_id)]))
 
         return results
 
