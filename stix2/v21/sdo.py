@@ -397,20 +397,6 @@ class Location(_DomainObject):
         self._check_properties_dependency(['latitude'], ['longitude'])
         self._check_properties_dependency(['longitude'], ['latitude'])
 
-        if not (
-            'region' in self
-            or 'country' in self
-            or (
-                'latitude' in self
-                and 'longitude' in self
-            )
-        ):
-            raise PropertyPresenceError(
-                "Location objects must have the properties 'region', "
-                "'country', or 'latitude' and 'longitude'",
-                Location,
-            )
-
     def to_maps_url(self, map_engine="Google Maps"):
         """Return URL to this location in an online map engine.
 
