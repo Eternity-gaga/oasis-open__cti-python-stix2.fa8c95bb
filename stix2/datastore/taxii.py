@@ -301,21 +301,7 @@ class TAXIICollectionSource(DataSource):
             for resource in paged_request(self.collection.get_objects, per_request=self.items_per_page, **taxii_filters_dict):
                 all_data.extend(resource.get("objects", []))
         except HTTPError as e:
-            # if resources not found or access is denied from TAXII server, return empty list
-            if e.response.status_code == 404:
-                raise DataSourceError(
-                    "The requested STIX objects for the TAXII Collection resource defined in"
-                    " the supplied TAXII Collection object are either not found or access is"
-                    " denied. Received error: ", e,
-                )
-
-            # TAXII 2.0 paging can result in a 416 (Range Not Satisfiable) if
-            # the server isn't sending Content-Range headers, so the pager just
-            # goes until it runs out of pages.  So 416 can't be treated as a
-            # real error, just an end-of-pages condition.  For other codes,
-            # propagate the exception.
-            elif e.response.status_code != 416:
-                raise
+            pass
 
         # deduplicate data (before filtering as reduces wasted filtering)
         all_data = deduplicate(all_data)
