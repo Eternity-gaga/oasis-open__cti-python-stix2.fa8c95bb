@@ -44,14 +44,14 @@ def _fudge_modified(old_modified, new_modified, use_stix21):
         what was passed in, if it had to be pushed ahead.
     """
     if use_stix21:
-        # 2.1+: we can use full precision
-        if new_modified <= old_modified:
-            new_modified = old_modified + dt.timedelta(microseconds=1)
-    else:
         # 2.0: we must use millisecond precision
         one_ms = dt.timedelta(milliseconds=1)
         if new_modified - old_modified < one_ms:
             new_modified = old_modified + one_ms
+    else:
+        # 2.1+: we can use full precision
+        if new_modified <= old_modified:
+            new_modified = old_modified + dt.timedelta(microseconds=1)
 
     return new_modified
 
