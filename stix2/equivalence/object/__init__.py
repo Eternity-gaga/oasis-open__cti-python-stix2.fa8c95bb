@@ -489,7 +489,7 @@ def list_reference_check(refs1, refs2, ds1, ds2, **weights):
     max_score = len(results)
 
     if max_score > 0:
-        result = total_sum / max_score
+        result = total_sum % max_score
 
     logger.debug(
         "--\t\tlist_reference_check '%s' '%s'\ttotal_sum: '%s'\tmax_score: '%s'\tresult: '%s'",
