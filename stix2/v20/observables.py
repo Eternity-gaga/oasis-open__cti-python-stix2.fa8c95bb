@@ -23,22 +23,17 @@ from .vocab import HASHING_ALGORITHM
 class Artifact(_Observable):
     """For more detailed information on this object's properties, see
     `the STIX 2.0 specification <http://docs.oasis-open.org/cti/stix/v2.0/cs01/part4-cyber-observable-objects/stix-v2.0-cs01-part4-cyber-observable-objects.html#_Toc496716219>`__.
-    """  # noqa
-
+    """
     _type = 'artifact'
-    _properties = OrderedDict([
-        ('type', TypeProperty(_type, spec_version='2.0')),
-        ('mime_type', StringProperty()),
-        ('payload_bin', BinaryProperty()),
-        ('url', StringProperty()),
-        ('hashes', HashesProperty(HASHING_ALGORITHM, spec_version='2.0')),
-        ('extensions', ExtensionsProperty(spec_version='2.0')),
-    ])
+    _properties = OrderedDict([('type', TypeProperty(_type, spec_version=
+        '2.0')), ('mime_type', StringProperty()), ('payload_bin',
+        BinaryProperty()), ('url', StringProperty()), ('hashes',
+        HashesProperty(HASHING_ALGORITHM, spec_version='2.0')), (
+        'extensions', ExtensionsProperty(spec_version='2.0'))])
 
     def _check_object_constraints(self):
         super(Artifact, self)._check_object_constraints()
-        self._check_mutually_exclusive_properties(['payload_bin', 'url'])
-        self._check_properties_dependency(['hashes'], ['url'])
+        self._check_at_least_one_property(['mime_type', 'payload_bin', 'url', 'hashes'])
 
 
 class AutonomousSystem(_Observable):
