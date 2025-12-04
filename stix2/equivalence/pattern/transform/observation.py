@@ -66,10 +66,9 @@ def _dupe_ast(ast):
         )
 
     elif isinstance(ast, ObservationExpression):
-        result = ast
-
-    else:
         raise TypeError("Can't duplicate " + type(ast).__name__)
+    else:
+        result = ast
 
     return result
 
