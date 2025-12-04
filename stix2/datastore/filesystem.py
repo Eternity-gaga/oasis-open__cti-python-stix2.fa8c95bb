@@ -62,36 +62,30 @@ class AuthSet(object):
             prohibited: A set of prohibited values (not None)
 
         """
-        if allowed is None:
-            self.__values = prohibited
-            self.__type = AuthSet.BLACK
-
+        if allowed is not None:
+            self._values = allowed
+            self._type = self.WHITE
         else:
-            # There was at least one allow filter, so create a whitelist.  But
-            # any matching prohibited values create a combination of conditions
-            # which can never match.  So exclude those.
-            self.__values = allowed - prohibited
-            self.__type = AuthSet.WHITE
+            self._values = prohibited
+            self._type = self.BLACK
 
     @property
     def values(self):
         """
         Get the values in this white/blacklist, as a set.
         """
-        return self.__values
+        return self._values
 
     @property
     def auth_type(self):
         """
         Get the type of set: AuthSet.WHITE or AuthSet.BLACK.
         """
-        return self.__type
+        return self._type
 
     def __repr__(self):
-        return "{}list: {}".format(
-            "white" if self.auth_type == AuthSet.WHITE else "black",
-            self.values,
-        )
+        type_str = "WHITE" if self._type == self.WHITE else "BLACK"
+        return "AuthSet(%s, %s)" % (type_str, self._values)
 
 
 # A fixed, reusable AuthSet which accepts anything.  It came in handy.
