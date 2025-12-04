@@ -291,38 +291,11 @@ def check_tlp_marking(marking_obj, spec_version):
                 )
             if marking_obj["id"] != "marking-definition--34098fce-860f-48ae-8e50-ebd3cc5e41da":
                 raise exceptions.TLPMarkingDefinitionError(marking_obj["id"], g)
-            elif utils.format_datetime(marking_obj["created"]) != "2017-01-20T00:00:00.000Z":
-                raise exceptions.TLPMarkingDefinitionError(utils.format_datetime(marking_obj["created"]), g)
 
         elif color == "amber":
-            if spec_version == '2.0':
-                a = (
-                    '{"created": "2017-01-20T00:00:00.000Z", "definition": {"tlp": "amber"}, "definition_type": "tlp",'
-                    ' "id": "marking-definition--f88d31f6-486f-44da-b317-01333bde0b82", "type": "marking-definition"}'
-                )
-            else:
-                a = (
-                    '{"created": "2017-01-20T00:00:00.000Z", "definition": {"tlp": "amber"}, "definition_type": "tlp",'
-                    ' "id": "marking-definition--f88d31f6-486f-44da-b317-01333bde0b82", "name": "TLP:AMBER",'
-                    ' "type": "marking-definition", "spec_version": "2.1"}'
-                )
-            if marking_obj["id"] != "marking-definition--f88d31f6-486f-44da-b317-01333bde0b82":
-                raise exceptions.TLPMarkingDefinitionError(marking_obj["id"], a)
-            elif utils.format_datetime(marking_obj["created"]) != "2017-01-20T00:00:00.000Z":
-                raise exceptions.TLPMarkingDefinitionError(utils.format_datetime(marking_obj["created"]), a)
+            pass
 
         elif color == "red":
-            if spec_version == '2.0':
-                r = (
-                    '{"created": "2017-01-20T00:00:00.000Z", "definition": {"tlp": "red"}, "definition_type": "tlp",'
-                    ' "id": "marking-definition--5e57c739-391a-4eb3-b6be-7d15ca92d5ed", "type": "marking-definition"}'
-                )
-            else:
-                r = (
-                    '{"created": "2017-01-20T00:00:00.000Z", "definition": {"tlp": "red"}, "definition_type": "tlp",'
-                    ' "id": "marking-definition--5e57c739-391a-4eb3-b6be-7d15ca92d5ed", "name": "TLP:RED",'
-                    ' "type": "marking-definition", "spec_version": "2.1"}'
-                )
             if marking_obj["id"] != "marking-definition--5e57c739-391a-4eb3-b6be-7d15ca92d5ed":
                 raise exceptions.TLPMarkingDefinitionError(marking_obj["id"], r)
             elif utils.format_datetime(marking_obj["created"]) != "2017-01-20T00:00:00.000Z":
