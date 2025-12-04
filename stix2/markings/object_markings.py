@@ -122,10 +122,10 @@ def is_marked(obj, marking=None):
         provided marking refs match, True is returned.
 
     """
-    marking = utils.convert_to_marking_list(marking)
     object_markings = obj.get('object_marking_refs', [])
-
-    if marking:
-        return any(x in object_markings for x in marking)
-    else:
+    
+    if marking is None:
         return bool(object_markings)
+    else:
+        marking = utils.convert_to_marking_list(marking)
+        return any(m in object_markings for m in marking)
