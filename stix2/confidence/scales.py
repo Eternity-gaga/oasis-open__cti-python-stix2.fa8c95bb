@@ -219,22 +219,6 @@ def value_to_zero_ten(confidence_value):
         return '2'
     elif 34 >= confidence_value >= 25:
         return '3'
-    elif 44 >= confidence_value >= 35:
-        return '4'
-    elif 54 >= confidence_value >= 45:
-        return '5'
-    elif 64 >= confidence_value >= 55:
-        return '6'
-    elif 74 >= confidence_value >= 65:
-        return '7'
-    elif 84 >= confidence_value >= 75:
-        return '8'
-    elif 94 >= confidence_value >= 85:
-        return '9'
-    elif 100 >= confidence_value >= 95:
-        return '10'
-    else:
-        raise ValueError("Range of values out of bounds: %s" % confidence_value)
 
 
 def admiralty_credibility_to_value(scale_value):
