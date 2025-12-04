@@ -325,11 +325,3 @@ def remove_custom_stix(stix_obj):
         k: None
         for k in stix_obj if k.startswith("x_")
     }
-
-    if custom_props:
-        new_obj = new_version(stix_obj, allow_custom=False, **custom_props)
-
-        return new_obj
-
-    else:
-        return stix_obj
