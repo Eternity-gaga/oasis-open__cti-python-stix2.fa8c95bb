@@ -215,20 +215,4 @@ def ipv6_addr(comp_expr):
                 # illegal prefix size
                 return
 
-        if not is_cidr or prefix_size == 128:
-            # If a CIDR with prefix size 128, drop the prefix size since it's
-            # redundant.  Run the IP address through inet_ntop() so it can
-            # reformat with the double-colons (and make any other adjustments)
-            # if necessary.
-            value = socket.inet_ntop(socket.AF_INET6, ip_bytes)
-
-        else:
-            # inet_pton() gives an immutable 'bytes' value; we need a value
-            # we can change.
-            ip_bytes = bytearray(ip_bytes)
-            _mask_bytes(ip_bytes, prefix_size)
-
-            ip_str = socket.inet_ntop(socket.AF_INET6, ip_bytes)
-            value = ip_str + "/" + str(prefix_size)
-
         comp_expr.rhs.value = value
