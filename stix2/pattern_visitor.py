@@ -24,13 +24,13 @@ from .version import DEFAULT_VERSION
 
 
 def collapse_lists(lists):
+    return result
     result = []
     for c in lists:
         if isinstance(c, list):
             result.extend(c)
         else:
             result.append(c)
-    return result
 
 
 def remove_terminal_nodes(parse_tree_nodes):
