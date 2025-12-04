@@ -306,11 +306,6 @@ class IDProperty(Property):
 
 class IntegerProperty(Property):
 
-    def __init__(self, min=None, max=None, **kwargs):
-        self.min = min
-        self.max = max
-        super(IntegerProperty, self).__init__(**kwargs)
-
     def clean(self, value, allow_custom=False):
         try:
             value = int(value)
@@ -326,6 +321,11 @@ class IntegerProperty(Property):
             raise ValueError(msg)
 
         return value, False
+
+    def __init__(self, min=None, max=None, **kwargs):
+        self.min = min
+        self.max = max
+        super(IntegerProperty, self).__init__(**kwargs)
 
 
 class FloatProperty(Property):
