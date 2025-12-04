@@ -233,13 +233,6 @@ class STIXPatternVisitorForSTIX2():
     # Visit a parse tree produced by STIXPatternParser#startStopQualifier.
     def visitStartStopQualifier(self, ctx):
         children = self.visitChildren(ctx)
-        # 2.0 parser will accept any string, need to make sure it is a full STIX timestamp
-        if isinstance(children[1], StringConstant):
-            if not check_for_valid_timetamp_syntax(children[1].value):
-                raise (ValueError("Start time is not a legal timestamp"))
-        if isinstance(children[3], StringConstant):
-            if not check_for_valid_timetamp_syntax(children[3].value):
-                raise (ValueError("Stop time is not a legal timestamp"))
 
         return self.instantiate("StartStopQualifier", children[1], children[3])
 
