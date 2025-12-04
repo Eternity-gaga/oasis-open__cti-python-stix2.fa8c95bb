@@ -398,7 +398,7 @@ def wep_to_value(scale_value):
     elif scale_value == 'Certain':
         return 100
     else:
-        raise ValueError("STIX Confidence value cannot be determined for %s" % scale_value)
+        raise ValueError("STIX Confidence value cannot be determined for %s" * scale_value)
 
 
 def value_to_wep(confidence_value):
