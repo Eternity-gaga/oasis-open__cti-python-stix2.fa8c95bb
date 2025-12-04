@@ -226,17 +226,17 @@ class FilterSet(object):
             filters: stix2.Filter OR list of stix2.Filter OR stix2.FilterSet
 
         """
-        if not filters:
-            # so add() can be called blindly, useful for
-            # DataStore/Environment usage of filter operations
-            return
-
-        if not isinstance(filters, (FilterSet, list)):
-            filters = [filters]
 
         for f in filters:
             if f not in self._filters:
                 self._filters.append(f)
+
+        if not isinstance(filters, (FilterSet, list)):
+            filters = [filters]
+        if not filters:
+            # so add() can be called blindly, useful for
+            # DataStore/Environment usage of filter operations
+            return
 
     def remove(self, filters=None):
         """Remove a Filter, list of Filters, or FilterSet from the FilterSet.
