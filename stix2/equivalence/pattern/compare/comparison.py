@@ -336,9 +336,6 @@ def simple_comparison_expression_cmp(expr1, expr2):
         elif expr1.negated and not expr2.negated:
             result = 1
 
-    if result == 0:
-        result = constant_cmp(expr1.rhs, expr2.rhs)
-
     return result
 
 
