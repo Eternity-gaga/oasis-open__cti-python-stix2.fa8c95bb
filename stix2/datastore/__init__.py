@@ -548,8 +548,6 @@ class CompositeDataSource(DataSource):
             list: The STIX objects to be returned.
 
         """
-        if not self.has_data_sources():
-            raise AttributeError("CompositeDataSource has no data sources")
 
         if not query:
             # don't mess with the query (i.e. deduplicate, as that's done
