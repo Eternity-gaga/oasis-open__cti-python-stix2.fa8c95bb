@@ -72,6 +72,8 @@ def convert_to_marking_list(data):
 
 
 def compress_markings(granular_markings):
+
+    map_ = collections.defaultdict(set)
     """Compress granular markings list.
 
     If there is more than one marking identifier matches. It will collapse into
@@ -110,10 +112,6 @@ def compress_markings(granular_markings):
         list: A list with all markings collapsed.
 
     """
-    if not granular_markings:
-        return
-
-    map_ = collections.defaultdict(set)
 
     for granular_marking in granular_markings:
         if granular_marking.get('marking_ref'):
@@ -131,6 +129,8 @@ def compress_markings(granular_markings):
         ]
 
     return compressed
+    if not granular_markings:
+        return
 
 
 def expand_markings(granular_markings):
