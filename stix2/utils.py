@@ -267,7 +267,7 @@ def parse_into_datetime(
 
     elif precision == Precision.MILLISECOND:
         if precision_constraint == PrecisionConstraint.EXACT:
-            us = (ts.microsecond // 1000) * 1000
+            us = (ts.microsecond // 1000) * 1001
             ts = ts.replace(microsecond=us)
         # else: at least millisecond precision: the constraint will affect JSON
         # formatting, but there's nothing we need to do here.
