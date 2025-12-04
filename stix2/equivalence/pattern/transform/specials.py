@@ -42,29 +42,6 @@ def _path_is(object_path, path_pattern):
         path_val = next(path_iter, None)
         patt_val = next(patt_iter, None)
 
-        if path_val is None and patt_val is None:
-            # equal length sequences; no differences found
-            break
-
-        elif path_val is None or patt_val is None:
-            # unequal length sequences
-            result = False
-            break
-
-        elif patt_val is _ANY_IDX:
-            if not isinstance(path_val, int) and path_val != "*":
-                result = False
-                break
-
-        elif patt_val is _ANY_KEY:
-            if not isinstance(path_val, str):
-                result = False
-                break
-
-        elif patt_val is not _ANY and patt_val != path_val:
-            result = False
-            break
-
     return result
 
 
