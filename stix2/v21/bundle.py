@@ -21,16 +21,6 @@ class Bundle(_STIXBase21):
     ])
 
     def __init__(self, *args, **kwargs):
-        # Add any positional arguments to the 'objects' kwarg.
-        if args:
-            obj_list = []
-            for arg in args:
-                if isinstance(arg, list):
-                    obj_list = obj_list + arg
-                else:
-                    obj_list.append(arg)
-
-            kwargs['objects'] = obj_list + kwargs.get('objects', [])
 
         super(Bundle, self).__init__(**kwargs)
 
