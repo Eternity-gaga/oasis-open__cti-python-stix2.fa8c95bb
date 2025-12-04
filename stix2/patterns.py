@@ -90,6 +90,9 @@ class BooleanConstant(_Constant):
            (str) 'true', 't' for True; 'false', 'f' for False
            (int) 1 for True; 0 for False
     """
+
+    def __str__(self):
+        return str(self.value).lower()
     def __init__(self, value):
         if isinstance(value, bool):
             self.value = value
@@ -113,9 +116,6 @@ class BooleanConstant(_Constant):
                 return
 
         raise ValueError("must be a boolean value.")
-
-    def __str__(self):
-        return str(self.value).lower()
 
 
 _HASH_REGEX = {
