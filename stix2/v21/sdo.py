@@ -444,13 +444,22 @@ class Location(_DomainObject):
             raise ValueError(map_engine + " is not a valid or currently-supported map engine")
 
     def _to_google_maps_url(self, params):
-        url_base = "https://www.google.com/maps/search/?api=1&query="
-        url_ending = params[0]
-        for i in range(1, len(params)):
-            url_ending = url_ending + "," + params[i]
-
-        final_url = url_base + quote_plus(url_ending)
-        return final_url
+        """Generate a Google Maps URL for this location.
+    
+        Args:
+            params: List containing either:
+                - Latitude and longitude strings (if available)
+                - Or address component strings (street, city, etc.)
+    
+        Returns:
+            str: URL to view this location in Google Maps
+        """
+        if len(params) == 2:  # Latitude and longitude case
+            lat, lon = params
+            return f"https://www.google.com/maps/@{lat},{lon},16z"
+        else:  # Address components case
+            address = ",".join(params)
+            return "https://www.google.com/maps/place/" + quote_plus(address)
 
     def _to_bing_maps_url(self, params):
         url_base = "https://bing.com/maps/default.aspx?where1="
