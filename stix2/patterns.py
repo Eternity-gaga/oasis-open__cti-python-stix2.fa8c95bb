@@ -299,6 +299,7 @@ class ReferenceObjectPathComponent(_ObjectPathComponent):
     Args:
         reference_property_name (str): reference object property name
     """
+
     def __init__(self, reference_property_name):
         self.property_name = reference_property_name
 
