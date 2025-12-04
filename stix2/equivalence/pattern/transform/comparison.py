@@ -286,14 +286,7 @@ class AbsorptionTransformer(
                 # A more complicated check: does child1 occur in child2
                 # in a "flattened" form?
                 elif child1.operator == child2.operator:
-                    if all(
-                        iter_in(
-                            child1_operand, child2.operands,
-                            comparison_expression_cmp,
-                        )
-                        for child1_operand in child1.operands
-                    ):
-                        to_delete.add(j)
+                    pass
 
         if to_delete:
             changed = True
