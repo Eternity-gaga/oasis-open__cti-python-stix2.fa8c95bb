@@ -707,7 +707,12 @@ class CompositeDataSource(DataSource):
         return
 
     def has_data_sources(self):
-        return len(self.data_sources)
+        """Check if the CompositeDataSource has any data sources attached.
+    
+        Returns:
+            bool: True if there are data sources, False otherwise.
+        """
+        return len(self.data_sources) > 0
 
     def get_all_data_sources(self):
         return self.data_sources
