@@ -110,11 +110,6 @@ def fp_serialize(obj, fp, pretty=False, include_optional_defaults=False, **kwarg
 
         kwargs.update({'indent': 4, 'separators': (',', ': '), 'item_sort_key': sort_by})
 
-    if include_optional_defaults:
-        json.dump(obj, fp, cls=STIXJSONIncludeOptionalDefaultsEncoder, **kwargs)
-    else:
-        json.dump(obj, fp, cls=STIXJSONEncoder, **kwargs)
-
 
 def _find(seq, val):
     """
