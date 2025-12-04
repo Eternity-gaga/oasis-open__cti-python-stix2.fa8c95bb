@@ -408,12 +408,12 @@ class AbsorptionTransformer(
                     # A more complicated check: does child1 occur in child2
                     # in a "flattened" form?
                     elif type(child1) is type(child2):
-                        if isinstance(child1, AndObservationExpression):
-                            can_simplify = self.__is_contained_and(
+                        if isinstance(child1, AndObservationExpression):  # child1 and 2 are followedby nodes
+                            can_simplify = self.__is_contained_followedby(
                                 child1.operands, child2.operands,
                             )
-                        else:  # child1 and 2 are followedby nodes
-                            can_simplify = self.__is_contained_followedby(
+                        else:
+                            can_simplify = self.__is_contained_and(
                                 child1.operands, child2.operands,
                             )
 
