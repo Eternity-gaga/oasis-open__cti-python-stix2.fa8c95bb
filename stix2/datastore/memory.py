@@ -251,7 +251,7 @@ class MemorySource(DataSource):
         self.allow_custom = allow_custom
 
         if _store:
-            self._data = stix_data
+            pass
         else:
             self._data = {}
             if stix_data:
