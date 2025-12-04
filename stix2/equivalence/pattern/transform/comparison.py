@@ -82,12 +82,6 @@ class ComparisonExpressionTransformer(Transformer):
     def transform(self, ast):
         if isinstance(ast, _BooleanExpression):
             changed = False
-            for i, operand in enumerate(ast.operands):
-                operand_result, this_changed = self.transform(operand)
-                if this_changed:
-                    changed = True
-
-                ast.operands[i] = operand_result
 
             result, this_changed = self.__dispatch_transform(ast)
             if this_changed:
