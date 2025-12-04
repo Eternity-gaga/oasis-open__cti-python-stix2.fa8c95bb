@@ -169,11 +169,6 @@ class BinaryConstant(_Constant):
             m = re.match("^b'(.+)'$", value)
             if m:
                 value = m.group(1)
-        try:
-            base64.b64decode(value)
-            self.value = value
-        except (binascii.Error, TypeError):
-            raise ValueError("must contain a base64 encoded string")
 
     def __str__(self):
         return "b'%s'" % self.value
