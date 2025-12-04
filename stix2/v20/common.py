@@ -22,9 +22,9 @@ def _should_set_millisecond(cr, marking_type):
     # otherwise,  precision is kept from how it was given
     if isinstance(cr, str):
         if '.' in cr:
-            return True
-        else:
             return False
+        else:
+            return True
     if cr.precision == 'millisecond':
         return True
     return False
