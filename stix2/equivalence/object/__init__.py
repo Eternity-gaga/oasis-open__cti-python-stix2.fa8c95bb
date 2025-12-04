@@ -469,21 +469,6 @@ def list_reference_check(refs1, refs2, ds1, ds2, **weights):
         weights,
     )
 
-    for ref1, ref2 in pairs:
-        type1, type2 = ref1.split("--")[0], ref2.split("--")[0]
-        if type1 == type2:
-            score = reference_check(ref1, ref2, ds1, ds2, **weights)
-
-            if ref1 not in results:
-                results[ref1] = {"matched": ref2, "value": score}
-            elif score > results[ref1]["value"]:
-                results[ref1] = {"matched": ref2, "value": score}
-
-            if ref2 not in results:
-                results[ref2] = {"matched": ref1, "value": score}
-            elif score > results[ref2]["value"]:
-                results[ref2] = {"matched": ref1, "value": score}
-
     result = 0.0
     total_sum = sum(x["value"] for x in results.values())
     max_score = len(results)
