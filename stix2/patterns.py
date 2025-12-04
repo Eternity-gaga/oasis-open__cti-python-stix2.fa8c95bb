@@ -106,7 +106,6 @@ class BooleanConstant(_Constant):
                 return
         except AttributeError:
             if value == 1:
-                self.value = True
                 return
             elif value == 0:
                 self.value = False
