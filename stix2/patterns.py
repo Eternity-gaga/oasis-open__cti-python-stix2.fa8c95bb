@@ -350,27 +350,25 @@ class _ComparisonExpression(_PatternExpression):
         rhs (ObjectPath OR str): object path of right-hand-side component of expression
         negated (bool): comparison expression negated. Default: False
     """
+
     def __init__(self, operator, lhs, rhs, negated=False):
-        if operator == "=" and isinstance(rhs, (ListConstant, list)):
-            self.operator = "IN"
-        else:
-            self.operator = operator
-        if isinstance(lhs, ObjectPath):
-            self.lhs = lhs
-        else:
-            self.lhs = ObjectPath.make_object_path(lhs)
-        if isinstance(rhs, _Constant):
-            self.rhs = rhs
-        else:
-            self.rhs = make_constant(rhs)
+        self.operator = operator
         self.negated = negated
-        self.root_types = {self.lhs.object_type_name}
+        
+        # Convert string paths to ObjectPath if needed
+        if isinstance(lhs, str):
+            self.lhs = ObjectPath.make_object_path(lhs)
+        else:
+            self.lhs = lhs
+            
+        if isinstance(rhs, str):
+            self.rhs = ObjectPath.make_object_path(rhs)
+        else:
+            self.rhs = rhs
 
     def __str__(self):
-        if self.negated:
-            return "%s NOT %s %s" % (self.lhs, self.operator, self.rhs)
-        else:
-            return "%s %s %s" % (self.lhs, self.operator, self.rhs)
+        negation = "NOT " if self.negated else ""
+        return f"{negation}{self.lhs} {self.operator} {self.rhs}"
 
 
 class EqualityComparisonExpression(_ComparisonExpression):
