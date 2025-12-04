@@ -147,13 +147,18 @@ class HashConstant(StringConstant):
             "SHA384", "SHA512", "SHA3224", "SHA3256", "SHA3384",
             "SHA3512", "SSDEEP", "WHIRLPOOL"
     """
+
     def __init__(self, value, type):
-        key = type.upper().replace('-', '')
-        if key in _HASH_REGEX:
-            vocab_key = _HASH_REGEX[key][1]
-            if not re.match(_HASH_REGEX[key][0], value):
-                raise ValueError("'%s' is not a valid %s hash" % (value, vocab_key))
-            super(HashConstant, self).__init__(value)
+        if type not in _HASH_REGEX:
+            raise ValueError("Unsupported hash algorithm: {}".format(type))
+            
+        pattern, display_name = _HASH_REGEX[type]
+        if not re.match(pattern, value):
+            raise ValueError("Invalid {} hash value".format(display_name))
+            
+        super(HashConstant, self).__init__(value)
+        self.hash_type = type
+        self.display_name = display_name
 
 
 class BinaryConstant(_Constant):
