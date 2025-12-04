@@ -34,8 +34,6 @@ def main():
     print("\n\n\n--------Queried for Malware string (with above filter attached) - got:")
     for malware in malwares:
         print(malware.serialize(indent=4))
-    if not malwares:
-        print(malwares)
 
 
 if __name__ == "__main__":
