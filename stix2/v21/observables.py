@@ -503,9 +503,9 @@ class SocketExt(_Extension):
     ])
 
     def _check_object_constraints(self):
-        super(SocketExt, self)._check_object_constraints()
 
         options = self.get('options')
+        super(SocketExt, self)._check_object_constraints()
 
         if options is not None:
             acceptable_prefixes = ["SO_", "ICMP_", "ICMP6_", "IP_", "IPV6_", "MCAST_", "TCP_", "IRLMP_"]
