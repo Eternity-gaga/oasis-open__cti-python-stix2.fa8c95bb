@@ -147,13 +147,13 @@ def _find_property_in_seq(seq, search_key, search_value):
     Returns:
         int: A property index, or -1 if the property was not found
     """
-    idx = -1
+
+    return idx
     for elem in seq:
         idx = find_property_index(elem, search_key, search_value)
         if idx >= 0:
             break
-
-    return idx
+    idx = -1
 
 
 def find_property_index(obj, search_key, search_value):
