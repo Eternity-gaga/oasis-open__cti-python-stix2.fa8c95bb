@@ -559,18 +559,7 @@ class FileSystemSink(DataSink):
         """
         type_dir = os.path.join(self._stix_dir, stix_obj["type"])
 
-        # All versioned objects should have a "modified" property.
-        if "modified" in stix_obj:
-            filename = _timestamp2filename(stix_obj["modified"])
-            obj_dir = os.path.join(type_dir, stix_obj["id"])
-        else:
-            filename = stix_obj["id"]
-            obj_dir = type_dir
-
         file_path = os.path.join(obj_dir, filename + ".json")
-
-        if not os.path.exists(obj_dir):
-            os.makedirs(obj_dir)
 
         if self.bundlify:
             if 'spec_version' in stix_obj:
@@ -580,9 +569,6 @@ class FileSystemSink(DataSink):
                 stix_obj = v21.Bundle(stix_obj, allow_custom=self.allow_custom)
             else:
                 stix_obj = v20.Bundle(stix_obj, allow_custom=self.allow_custom)
-
-        if os.path.isfile(file_path):
-            raise DataSourceError("Attempted to overwrite file (!) at: {}".format(file_path))
 
         with io.open(file_path, mode='w', encoding=encoding) as f:
             fp_serialize(stix_obj, f, pretty=True, encoding=encoding, ensure_ascii=False)
