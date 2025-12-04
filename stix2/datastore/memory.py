@@ -348,12 +348,6 @@ class MemorySource(DataSource):
         if _composite_filters:
             query.add(_composite_filters)
 
-        all_objs = itertools.chain.from_iterable(
-            value.all_versions.values() if isinstance(value, _ObjectFamily)
-            else [value]
-            for value in self._data.values()
-        )
-
         # Apply STIX common property filters.
         all_data = list(apply_common_filters(all_objs, query))
 
