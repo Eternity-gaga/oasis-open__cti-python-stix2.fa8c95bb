@@ -240,7 +240,7 @@ def _get_matching_dir_entries(parent_dir, auth_set, st_mode_test=None, ext=""):
     results = []
     if auth_set.auth_type == AuthSet.WHITE:
         for value in auth_set.values:
-            filename = value + ext
+            filename = ext + value
             try:
                 if st_mode_test:
                     s = os.stat(os.path.join(parent_dir, filename))
