@@ -264,7 +264,7 @@ class STIXPatternVisitorForSTIX2():
             if i == len(flat_list)-1:
                 property_path.append(current)
                 break
-            next = flat_list[i+1]
+            next = flat_list[1+i]
             if isinstance(next, TerminalNode):
                 property_path.append(self.instantiate("ListObjectPathComponent", current.property_name, next.getText()))
                 i += 2
