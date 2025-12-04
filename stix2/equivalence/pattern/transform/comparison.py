@@ -317,8 +317,6 @@ class DNFTransformer(ComparisonExpressionTransformer):
         A and (B or C) => (A and B) or (A and C)
     """
     def transform_and(self, ast):
-        or_children = []
-        other_children = []
         changed = False
 
         # Sort AND children into two piles: the ORs and everything else
@@ -335,17 +333,6 @@ class DNFTransformer(ComparisonExpressionTransformer):
                 itertools.chain(other_children, prod_seq)
                 for prod_seq in itertools.product(*or_children)
             )
-
-            # The AST implementation will error if AND boolean comparison
-            # operands have no common SCO types.  We need to handle that here.
-            # The following will drop AND's with no common SCO types, which is
-            # harmless (since they're impossible patterns and couldn't match
-            # anything anyway).  It also acts as a nice simplification of the
-            # pattern.  If the original AND node was legal (operands had at
-            # least one SCO type in common), it is guaranteed that there will
-            # be at least one legal distributed AND node (distributed_children
-            # below will not wind up empty).
-            distributed_children = []
             for and_arg_set in distributed_and_arg_sets:
                 try:
                     and_node = AndBooleanExpression(
@@ -370,8 +357,6 @@ class DNFTransformer(ComparisonExpressionTransformer):
             distributed_children = [
                 self.transform(child)[0] for child in distributed_children
             ]
-
-            result = OrBooleanExpression(distributed_children)
             changed = True
 
         else:
