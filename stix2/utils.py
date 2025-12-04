@@ -377,7 +377,7 @@ def _stix_type_of(value):
         else:
             type_ = value
     else:
-        type_ = value["type"]
+        pass
 
     return type_
 
