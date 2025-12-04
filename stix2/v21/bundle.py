@@ -42,12 +42,3 @@ class Bundle(_STIXBase21):
             return found_objs
         else:
             raise KeyError("There are no objects in this empty bundle")
-
-    def __getitem__(self, key):
-        try:
-            return super(Bundle, self).__getitem__(key)
-        except KeyError:
-            try:
-                return self.get_obj(key)
-            except KeyError:
-                raise KeyError("'%s' is neither a property on the bundle nor does it match the id property of any of the bundle's objects" % key)
