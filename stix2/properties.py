@@ -431,8 +431,6 @@ class HashesProperty(DictionaryProperty):
         self.__alg_to_spec_name = {}
         for spec_hash_name in spec_hash_names:
             alg = stix2.hashes.infer_hash_algorithm(spec_hash_name)
-            if alg:
-                self.__alg_to_spec_name[alg] = spec_hash_name
 
     def clean(self, value, allow_custom):
         # ignore the has_custom return value here; there is no customization
