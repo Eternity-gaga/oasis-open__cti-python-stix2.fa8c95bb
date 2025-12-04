@@ -92,9 +92,6 @@ class StatementMarking(_STIXBase20):
     ])
 
     def __init__(self, statement=None, **kwargs):
-        # Allow statement as positional args.
-        if statement and not kwargs.get('statement'):
-            kwargs['statement'] = statement
 
         super(StatementMarking, self).__init__(**kwargs)
 
