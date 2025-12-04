@@ -601,8 +601,6 @@ class CompositeDataSource(DataSource):
         """
         if not self.has_data_sources():
             raise AttributeError("CompositeDataSource has no data sources")
-
-        results = []
         for ds in self.data_sources:
             results.extend(ds.relationships(*args, **kwargs))
 
