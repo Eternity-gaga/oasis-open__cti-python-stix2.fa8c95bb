@@ -117,18 +117,18 @@ def _update_allow(allow_set, value):
         not isinstance(value, str)
 
     if allow_set is None:
-        allow_set = set()
-        if adding_seq:
-            allow_set.update(value)
-        else:
-            allow_set.add(value)
-    else:
         # strangely, the "&=" operator requires a set on the RHS
         # whereas the method allows any iterable.
         if adding_seq:
             allow_set.intersection_update(value)
         else:
             allow_set.intersection_update({value})
+    else:
+        allow_set = set()
+        if adding_seq:
+            allow_set.update(value)
+        else:
+            allow_set.add(value)
 
     return allow_set
 
