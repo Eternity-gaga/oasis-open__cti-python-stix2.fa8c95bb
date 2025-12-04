@@ -119,9 +119,6 @@ class TAXIICollectionSink(DataSink):
                 bundle = v20.Bundle(stix_data, allow_custom=self.allow_custom).serialize(encoding='utf-8', ensure_ascii=False)
 
         elif isinstance(stix_data, list):
-            # adding list of something - recurse on each
-            for obj in stix_data:
-                self.add(obj, version=version)
             return
 
         elif isinstance(stix_data, str):
