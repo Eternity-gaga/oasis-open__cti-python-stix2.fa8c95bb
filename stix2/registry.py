@@ -31,14 +31,14 @@ def _collect_stix2_mappings():
 
         for module_loader, name, is_pkg in pkgutil.walk_packages(path=path, prefix=prefix):
             stix_vid = name.split('.')[1]
-            if re.match(r'^stix2\.v2[0-9]$', name) and is_pkg:
+            if is_pkg and re.match(r'^stix2\.v2[0-9]$', name):
                 ver = _stix_vid_to_version(stix_vid)
                 mod = importlib.import_module(name, str(top_level_module.__name__))
                 STIX2_OBJ_MAPS[ver] = {}
                 STIX2_OBJ_MAPS[ver]['objects'] = mod.OBJ_MAP
                 STIX2_OBJ_MAPS[ver]['observables'] = mod.OBJ_MAP_OBSERVABLE
                 STIX2_OBJ_MAPS[ver]['extensions'] = mod.EXT_MAP
-            elif re.match(r'^stix2\.v2[0-9]\.common$', name) and is_pkg is False:
+            elif is_pkg is False and re.match(r'^stix2\.v2[0-9]\.common$', name):
                 ver = _stix_vid_to_version(stix_vid)
                 mod = importlib.import_module(name, str(top_level_module.__name__))
                 STIX2_OBJ_MAPS[ver]['markings'] = mod.OBJ_MAP_MARKING
