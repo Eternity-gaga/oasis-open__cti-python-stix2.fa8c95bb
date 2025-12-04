@@ -36,6 +36,25 @@ def get_required_properties(properties):
 class _STIXBase(collections.abc.Mapping):
     """Base class for STIX object types"""
 
+    @property
+    def has_custom(self):
+        return self.__has_custom
+
+    # Handle attribute access just like key access
+    def __getattr__(self, name):
+        # Pickle-proofing: pickle invokes this on uninitialized instances (i.e.
+        # __init__ has not run).  So no "self" attributes are set yet.  The
+        # usual behavior of this method reads an __init__-assigned attribute,
+        # which would cause infinite recursion.  So this check disables all
+        # attribute reads until the instance has been properly initialized.
+        unpickling = '_inner' not in self.__dict__
+        if not unpickling and name in self:
+            return self.__getitem__(name)
+        raise AttributeError(
+            "'%s' object has no attribute '%s'" %
+            (self.__class__.__name__, name),
+        )
+
     def _check_property(self, prop_name, prop, kwargs, allow_custom):
         if prop_name not in kwargs:
             if hasattr(prop, 'default'):
@@ -61,14 +80,28 @@ class _STIXBase(collections.abc.Mapping):
 
         return has_custom
 
-    # inter-property constraint methods
+    def __deepcopy__(self, memo):
+        # Assume: we can ignore the memo argument, because no object will ever contain the same sub-object multiple times.
+        new_inner = copy.deepcopy(self._inner, memo)
+        cls = type(self)
+        if isinstance(self, _Observable):
+            # Assume: valid references in the original object are still valid in the new version
+            new_inner['_valid_refs'] = {'*': '*'}
+        return cls(allow_custom=True, **new_inner)
 
-    def _check_mutually_exclusive_properties(self, list_of_properties, at_least_one=True):
-        current_properties = self.properties_populated()
-        count = len(set(list_of_properties).intersection(current_properties))
-        # at_least_one allows for xor to be checked
-        if count > 1 or (at_least_one and count == 0):
-            raise MutuallyExclusivePropertiesError(self.__class__, list_of_properties)
+    def properties_populated(self):
+        return list(self._inner.keys())
+
+    def __len__(self):
+        return len(self._inner)
+
+    #  Versioning API
+
+    def new_version(self, **kwargs):
+        return _new_version(self, **kwargs)
+
+    def __iter__(self):
+        return iter(self._inner)
 
     def _check_at_least_one_property(self, properties_checked=None):
         """
@@ -108,9 +141,69 @@ class _STIXBase(collections.abc.Mapping):
         if failed_dependency_pairs:
             raise DependentPropertiesError(self.__class__, failed_dependency_pairs)
 
+    def __repr__(self):
+        props = ', '.join([f"{k}={self[k]!r}" for k in self])
+        return f'{self.__class__.__name__}({props})'
+
     def _check_object_constraints(self):
         for m in self.get('granular_markings', []):
             validate(self, m.get('selectors'))
+
+    def fp_serialize(self, *args, **kwargs):
+        """
+        Serialize a STIX object to ``fp`` (a text stream file-like supporting object).
+
+        Examples:
+            >>> import stix2
+            >>> identity = stix2.Identity(name='Example Corp.', identity_class='organization')
+            >>> print(identity.serialize(sort_keys=True))
+            {"created": "2018-06-08T19:03:54.066Z", ... "name": "Example Corp.", "type": "identity"}
+            >>> print(identity.serialize(sort_keys=True, indent=4))
+            {
+                "created": "2018-06-08T19:03:54.066Z",
+                "id": "identity--d7f3e25a-ba1c-447a-ab71-6434b092b05e",
+                "identity_class": "organization",
+                "modified": "2018-06-08T19:03:54.066Z",
+                "name": "Example Corp.",
+                "type": "identity"
+            }
+            >>> with open("example.json", mode="w", encoding="utf-8") as f:
+            >>>     identity.fp_serialize(f, pretty=True)
+
+        Returns:
+            None
+
+        See Also:
+            ``stix2.serialization.fp_serialize`` for options.
+        """
+        fp_serialize(self, *args, **kwargs)
+
+    def serialize(self, *args, **kwargs):
+        """
+        Serialize a STIX object.
+
+        Examples:
+            >>> import stix2
+            >>> identity = stix2.Identity(name='Example Corp.', identity_class='organization')
+            >>> print(identity.serialize(sort_keys=True))
+            {"created": "2018-06-08T19:03:54.066Z", ... "name": "Example Corp.", "type": "identity"}
+            >>> print(identity.serialize(sort_keys=True, indent=4))
+            {
+                "created": "2018-06-08T19:03:54.066Z",
+                "id": "identity--d7f3e25a-ba1c-447a-ab71-6434b092b05e",
+                "identity_class": "organization",
+                "modified": "2018-06-08T19:03:54.066Z",
+                "name": "Example Corp.",
+                "type": "identity"
+            }
+
+        Returns:
+            str: The serialized JSON object.
+
+        See Also:
+            ``stix2.serialization.serialize`` for options.
+        """
+        return serialize(self, *args, **kwargs)
 
     def __init__(self, allow_custom=False, **kwargs):
         cls = self.__class__
@@ -247,122 +340,29 @@ class _STIXBase(collections.abc.Mapping):
 
             self.__has_custom = False
 
-    def __getitem__(self, key):
-        return self._inner[key]
-
-    def __iter__(self):
-        return iter(self._inner)
-
-    def __len__(self):
-        return len(self._inner)
-
-    # Handle attribute access just like key access
-    def __getattr__(self, name):
-        # Pickle-proofing: pickle invokes this on uninitialized instances (i.e.
-        # __init__ has not run).  So no "self" attributes are set yet.  The
-        # usual behavior of this method reads an __init__-assigned attribute,
-        # which would cause infinite recursion.  So this check disables all
-        # attribute reads until the instance has been properly initialized.
-        unpickling = '_inner' not in self.__dict__
-        if not unpickling and name in self:
-            return self.__getitem__(name)
-        raise AttributeError(
-            "'%s' object has no attribute '%s'" %
-            (self.__class__.__name__, name),
-        )
-
     def __setattr__(self, name, value):
         if not name.startswith("_"):
             raise ImmutableError(self.__class__, name)
         super(_STIXBase, self).__setattr__(name, value)
 
+    def __getitem__(self, key):
+        return self._inner[key]
+
+    # inter-property constraint methods
+
+    def _check_mutually_exclusive_properties(self, list_of_properties, at_least_one=True):
+        current_properties = self.properties_populated()
+        count = len(set(list_of_properties).intersection(current_properties))
+        # at_least_one allows for xor to be checked
+        if count > 1 or (at_least_one and count == 0):
+            raise MutuallyExclusivePropertiesError(self.__class__, list_of_properties)
+
     def __str__(self):
         # Note: use .serialize() or fp_serialize() directly if specific formatting options are needed.
         return self.serialize()
 
-    def __repr__(self):
-        props = ', '.join([f"{k}={self[k]!r}" for k in self])
-        return f'{self.__class__.__name__}({props})'
-
-    def __deepcopy__(self, memo):
-        # Assume: we can ignore the memo argument, because no object will ever contain the same sub-object multiple times.
-        new_inner = copy.deepcopy(self._inner, memo)
-        cls = type(self)
-        if isinstance(self, _Observable):
-            # Assume: valid references in the original object are still valid in the new version
-            new_inner['_valid_refs'] = {'*': '*'}
-        return cls(allow_custom=True, **new_inner)
-
-    def properties_populated(self):
-        return list(self._inner.keys())
-
-    @property
-    def has_custom(self):
-        return self.__has_custom
-
-    #  Versioning API
-
-    def new_version(self, **kwargs):
-        return _new_version(self, **kwargs)
-
     def revoke(self):
         return _revoke(self)
-
-    def serialize(self, *args, **kwargs):
-        """
-        Serialize a STIX object.
-
-        Examples:
-            >>> import stix2
-            >>> identity = stix2.Identity(name='Example Corp.', identity_class='organization')
-            >>> print(identity.serialize(sort_keys=True))
-            {"created": "2018-06-08T19:03:54.066Z", ... "name": "Example Corp.", "type": "identity"}
-            >>> print(identity.serialize(sort_keys=True, indent=4))
-            {
-                "created": "2018-06-08T19:03:54.066Z",
-                "id": "identity--d7f3e25a-ba1c-447a-ab71-6434b092b05e",
-                "identity_class": "organization",
-                "modified": "2018-06-08T19:03:54.066Z",
-                "name": "Example Corp.",
-                "type": "identity"
-            }
-
-        Returns:
-            str: The serialized JSON object.
-
-        See Also:
-            ``stix2.serialization.serialize`` for options.
-        """
-        return serialize(self, *args, **kwargs)
-
-    def fp_serialize(self, *args, **kwargs):
-        """
-        Serialize a STIX object to ``fp`` (a text stream file-like supporting object).
-
-        Examples:
-            >>> import stix2
-            >>> identity = stix2.Identity(name='Example Corp.', identity_class='organization')
-            >>> print(identity.serialize(sort_keys=True))
-            {"created": "2018-06-08T19:03:54.066Z", ... "name": "Example Corp.", "type": "identity"}
-            >>> print(identity.serialize(sort_keys=True, indent=4))
-            {
-                "created": "2018-06-08T19:03:54.066Z",
-                "id": "identity--d7f3e25a-ba1c-447a-ab71-6434b092b05e",
-                "identity_class": "organization",
-                "modified": "2018-06-08T19:03:54.066Z",
-                "name": "Example Corp.",
-                "type": "identity"
-            }
-            >>> with open("example.json", mode="w", encoding="utf-8") as f:
-            >>>     identity.fp_serialize(f, pretty=True)
-
-        Returns:
-            None
-
-        See Also:
-            ``stix2.serialization.fp_serialize`` for options.
-        """
-        fp_serialize(self, *args, **kwargs)
 
 
 class _DomainObject(_STIXBase, _MarkingsMixin):
