@@ -872,30 +872,21 @@ def CustomObservable(type='x-custom-observable', properties=None, id_contrib_pro
 
     """
     def wrapper(cls):
-        _properties = list(
-            itertools.chain(
-                [
-                    ('type', TypeProperty(type, spec_version='2.1')),
-                    ('spec_version', StringProperty(fixed='2.1')),
-                    ('id', IDProperty(type, spec_version='2.1')),
-                ],
-                properties,
-                [
-                    ('object_marking_refs', ListProperty(ReferenceProperty(valid_types='marking-definition', spec_version='2.1'))),
-                    ('granular_markings', ListProperty(GranularMarking)),
-                    ('defanged', BooleanProperty(default=lambda: False)),
-                    ('extensions', ExtensionsProperty(spec_version='2.1')),
-                ],
-            ),
-        )
-        if extension_name:
-            @CustomExtension(type=extension_name, properties={})
-            class NameExtension:
-                extension_type = 'new-sco'
-
-            extension = extension_name.split('--')[1]
-            extension = extension.replace('-', '')
-            NameExtension.__name__ = 'ExtensionDefinition' + extension
-            cls.with_extension = extension_name
-        return _custom_observable_builder(cls, type, _properties, '2.1', _Observable, id_contrib_props)
+        """TODO: Implement this function"""
+        cls._type = type
+        cls._properties = OrderedDict(properties)
+    
+        if id_contrib_props is not None:
+            cls._id_contributing_properties = id_contrib_props
+        else:
+            cls._id_contributing_properties = []
+    
+        if extension_name is not None:
+            def _check_object_constraints(self):
+                super(cls, self)._check_object_constraints()
+                self._check_at_least_one_property()
+        
+            cls._check_object_constraints = _check_object_constraints
+    
+        return cls
     return wrapper
