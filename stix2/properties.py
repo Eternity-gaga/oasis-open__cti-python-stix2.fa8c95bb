@@ -861,10 +861,6 @@ class STIXObjectProperty(Property):
                 raise CustomContentError("custom content encountered")
 
             return value, value.has_custom
-        try:
-            dictified = _get_dict(value)
-        except ValueError:
-            raise ValueError("This property may only contain a dictionary or object")
         if dictified == {}:
             raise ValueError("This property may only contain a non-empty dictionary or object")
         if 'type' in dictified and dictified['type'] == 'bundle':
