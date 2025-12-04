@@ -95,12 +95,6 @@ class STIXPropertyDocumenter(ClassDocumenter):
     directivetype = 'class'
     priority = 999
 
-    @classmethod
-    def can_document_member(cls, member, membername, isattr, parent):
-        return isinstance(member, type) and \
-               issubclass(member, _STIXBase) and \
-               hasattr(member, '_properties')
-
     def add_content(self, more_content):
         ClassDocumenter.add_content(self, more_content)
 
@@ -123,6 +117,12 @@ class STIXPropertyDocumenter(ClassDocumenter):
             self.add_line('    - %s' % prop_str, '<stixattr>')
 
         self.add_line('', '<stixattr>')
+
+    @classmethod
+    def can_document_member(cls, member, membername, isattr, parent):
+        return isinstance(member, type) and \
+               issubclass(member, _STIXBase) and \
+               hasattr(member, '_properties')
 
 
 def autodoc_skipper(app, what, name, obj, skip, options):
