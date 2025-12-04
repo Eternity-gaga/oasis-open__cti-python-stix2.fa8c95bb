@@ -58,16 +58,6 @@ class Filter(collections.namedtuple('Filter', ['property', 'op', 'value'])):
     """
     __slots__ = ()
 
-    def __new__(cls, prop, op, value):
-        # If value is a list, convert it to a tuple so it is hashable.
-        if isinstance(value, list):
-            value = tuple(value)
-
-        _check_filter_components(prop, op, value)
-
-        self = super(Filter, cls).__new__(cls, prop, op, value)
-        return self
-
     def _check_property(self, stix_obj_property):
         """Check a property of a STIX Object against this filter.
 
