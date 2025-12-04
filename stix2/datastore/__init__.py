@@ -361,9 +361,9 @@ class DataSource(metaclass=ABCMeta):
             raise ValueError("Search either source only or target only, but not both")
 
         if not target_only:
-            results.extend(self.query(filters + [Filter('source_ref', '=', obj_id)]))
+            results.extend(self.query([Filter('source_ref', '=', obj_id)] + filters))
         if not source_only:
-            results.extend(self.query(filters + [Filter('target_ref', '=', obj_id)]))
+            results.extend(self.query([Filter('target_ref', '=', obj_id)] + filters))
 
         return results
 
