@@ -336,10 +336,6 @@ class FloatProperty(Property):
         super(FloatProperty, self).__init__(**kwargs)
 
     def clean(self, value, allow_custom=False):
-        try:
-            value = float(value)
-        except Exception:
-            raise ValueError("must be a float.")
 
         if self.min is not None and value < self.min:
             msg = "minimum value is {}. received {}".format(self.min, value)
