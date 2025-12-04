@@ -153,29 +153,25 @@ class IntrusionSet(_DomainObject):
     """For more detailed information on this object's properties, see
     `the STIX 2.0 specification <http://docs.oasis-open.org/cti/stix/v2.0/cs01/part2-stix-objects/stix-v2.0-cs01-part2-stix-objects.html#_Toc496714317>`__.
     """
-
     _type = 'intrusion-set'
-    _properties = OrderedDict([
-        ('type', TypeProperty(_type, spec_version='2.0')),
-        ('id', IDProperty(_type, spec_version='2.0')),
-        ('created_by_ref', ReferenceProperty(valid_types='identity', spec_version='2.0')),
-        ('created', TimestampProperty(default=lambda: NOW, precision='millisecond')),
-        ('modified', TimestampProperty(default=lambda: NOW, precision='millisecond')),
-        ('name', StringProperty(required=True)),
-        ('description', StringProperty()),
-        ('aliases', ListProperty(StringProperty)),
-        ('first_seen', TimestampProperty()),
-        ('last_seen', TimestampProperty()),
-        ('goals', ListProperty(StringProperty)),
-        ('resource_level', StringProperty()),
-        ('primary_motivation', OpenVocabProperty(ATTACK_MOTIVATION)),
-        ('secondary_motivations', ListProperty(OpenVocabProperty(ATTACK_MOTIVATION))),
-        ('revoked', BooleanProperty(default=lambda: False)),
-        ('labels', ListProperty(StringProperty)),
-        ('external_references', ListProperty(ExternalReference)),
-        ('object_marking_refs', ListProperty(ReferenceProperty(valid_types='marking-definition', spec_version='2.0'))),
-        ('granular_markings', ListProperty(GranularMarking)),
-    ])
+    _properties = OrderedDict([('type', TypeProperty(_type, spec_version=
+        '2.0')), ('id', IDProperty(_type, spec_version='2.0')), (
+        'created_by_ref', ReferenceProperty(valid_types='identity',
+        spec_version='2.0')), ('created', TimestampProperty(default=lambda :
+        NOW, precision='millisecond')), ('modified', TimestampProperty(
+        default=lambda : NOW, precision='millisecond')), ('name',
+        StringProperty(required=True)), ('description', StringProperty()),
+        ('aliases', ListProperty(StringProperty)), ('first_seen',
+        TimestampProperty()), ('last_seen', TimestampProperty()), ('goals',
+        ListProperty(StringProperty)), ('resource_level', StringProperty()),
+        ('primary_motivation', OpenVocabProperty(ATTACK_MOTIVATION)), (
+        'secondary_motivations', ListProperty(OpenVocabProperty(
+        ATTACK_MOTIVATION))), ('revoked', BooleanProperty(default=lambda : 
+        False)), ('labels', ListProperty(StringProperty)), (
+        'external_references', ListProperty(ExternalReference)), (
+        'object_marking_refs', ListProperty(ReferenceProperty(valid_types=
+        'marking-definition', spec_version='2.0'))), ('granular_markings',
+        ListProperty(GranularMarking))])
 
 
 class Malware(_DomainObject):
