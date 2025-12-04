@@ -431,6 +431,7 @@ class CompositeDataSource(DataSource):
             controlled and used by the Data Source Controller object.
 
     """
+
     def __init__(self):
         """Create a new STIX Data Source.
 
@@ -462,33 +463,14 @@ class CompositeDataSource(DataSource):
             stix_obj: The STIX object to be returned.
 
         """
-        if not self.has_data_sources():
-            raise AttributeError("CompositeDataSource has no data sources")
-
-        all_data = []
-        all_filters = FilterSet()
-
-        all_filters.add(self.filters)
-
-        if _composite_filters:
-            all_filters.add(_composite_filters)
-
-        # for every configured Data Source, call its retrieve handler
-        for ds in self.data_sources:
-            data = ds.get(stix_id=stix_id, _composite_filters=all_filters)
-            if data:
-                all_data.append(data)
-
-        # Search for latest version
-        stix_obj = latest_ver = None
-        for obj in all_data:
-            ver = obj.get("modified") or obj.get("created")
-
-            if stix_obj is None or ver is None or ver > latest_ver:
-                stix_obj = obj
-                latest_ver = ver
-
-        return stix_obj
+        for source in self.data_sources:
+            try:
+                obj = source.get(stix_id, _composite_filters)
+                if obj:
+                    return obj
+            except Exception:
+                continue
+        return None
 
     def all_versions(self, stix_id, _composite_filters=None):
         """Retrieve all versions of a STIX object by STIX ID.
@@ -509,28 +491,15 @@ class CompositeDataSource(DataSource):
             list: The STIX objects that have the specified id.
 
         """
-        if not self.has_data_sources():
-            raise AttributeError("CompositeDataSource has no data sources")
-
-        all_data = []
-        all_filters = FilterSet()
-
-        all_filters.add(self.filters)
-
-        if _composite_filters:
-            all_filters.add(_composite_filters)
-
-        # retrieve STIX objects from all configured data sources
-        for ds in self.data_sources:
-            data = ds.all_versions(stix_id=stix_id, _composite_filters=all_filters)
-            all_data.extend(data)
-
-        # remove exact duplicates (where duplicates are STIX 2.0 objects
-        # with the same 'id' and 'modified' values)
-        if len(all_data) > 0:
-            all_data = deduplicate(all_data)
-
-        return all_data
+        results = []
+        for source in self.data_sources:
+            try:
+                versions = source.all_versions(stix_id, _composite_filters)
+                if versions:
+                    results.extend(versions)
+            except Exception:
+                continue
+        return deduplicate(results)
 
     def query(self, query=None, _composite_filters=None):
         """Retrieve STIX objects that match a query.
@@ -548,34 +517,15 @@ class CompositeDataSource(DataSource):
             list: The STIX objects to be returned.
 
         """
-        if not self.has_data_sources():
-            raise AttributeError("CompositeDataSource has no data sources")
-
-        if not query:
-            # don't mess with the query (i.e. deduplicate, as that's done
-            # within the specific DataSources that are called)
-            query = []
-
-        all_data = []
-        all_filters = FilterSet()
-
-        all_filters.add(self.filters)
-
-        if _composite_filters:
-            all_filters.add(_composite_filters)
-
-        # federate query to all attached data sources,
-        # pass composite filters to id
-        for ds in self.data_sources:
-            data = ds.query(query=query, _composite_filters=all_filters)
-            all_data.extend(data)
-
-        # remove exact duplicates (where duplicates are STIX 2.0
-        # objects with the same 'id' and 'modified' values)
-        if len(all_data) > 0:
-            all_data = deduplicate(all_data)
-
-        return all_data
+        results = []
+        for source in self.data_sources:
+            try:
+                objs = source.query(query, _composite_filters)
+                if objs:
+                    results.extend(objs)
+            except Exception:
+                continue
+        return deduplicate(results)
 
     def relationships(self, *args, **kwargs):
         """Retrieve Relationships involving the given STIX object.
@@ -599,19 +549,15 @@ class CompositeDataSource(DataSource):
             list: The Relationship objects involving the given STIX object.
 
         """
-        if not self.has_data_sources():
-            raise AttributeError("CompositeDataSource has no data sources")
-
         results = []
-        for ds in self.data_sources:
-            results.extend(ds.relationships(*args, **kwargs))
-
-        # remove exact duplicates (where duplicates are STIX 2.0
-        # objects with the same 'id' and 'modified' values)
-        if len(results) > 0:
-            results = deduplicate(results)
-
-        return results
+        for source in self.data_sources:
+            try:
+                rels = source.relationships(*args, **kwargs)
+                if rels:
+                    results.extend(rels)
+            except Exception:
+                continue
+        return deduplicate(results)
 
     def related_to(self, *args, **kwargs):
         """Retrieve STIX Objects that have a Relationship involving the given
@@ -639,19 +585,15 @@ class CompositeDataSource(DataSource):
             list: The STIX objects related to the given STIX object.
 
         """
-        if not self.has_data_sources():
-            raise AttributeError("CompositeDataSource has no data sources")
-
         results = []
-        for ds in self.data_sources:
-            results.extend(ds.related_to(*args, **kwargs))
-
-        # remove exact duplicates (where duplicates are STIX 2.0
-        # objects with the same 'id' and 'modified' values)
-        if len(results) > 0:
-            results = deduplicate(results)
-
-        return results
+        for source in self.data_sources:
+            try:
+                related = source.related_to(*args, **kwargs)
+                if related:
+                    results.extend(related)
+            except Exception:
+                continue
+        return deduplicate(results)
 
     def add_data_source(self, data_source):
         """Attach a DataSource to CompositeDataSource instance
@@ -661,14 +603,8 @@ class CompositeDataSource(DataSource):
                 to the CompositeDataSource
 
         """
-        if issubclass(data_source.__class__, DataSource):
-            if data_source.id not in [ds_.id for ds_ in self.data_sources]:
-                # check DataSource not already attached CompositeDataSource
-                self.data_sources.append(data_source)
-        else:
-            raise TypeError("DataSource (to be added) is not of type stix2.DataSource. DataSource type is '%s'" % type(data_source))
-
-        return
+        if data_source not in self.data_sources:
+            self.data_sources.append(data_source)
 
     def add_data_sources(self, data_sources):
         """Attach list of DataSources to CompositeDataSource instance
@@ -677,9 +613,8 @@ class CompositeDataSource(DataSource):
             data_sources (list): stix2.DataSources to attach to
                 CompositeDataSource
         """
-        for ds in data_sources:
-            self.add_data_source(ds)
-        return
+        for source in data_sources:
+            self.add_data_source(source)
 
     def remove_data_source(self, data_source_id):
         """Remove DataSource from the CompositeDataSource instance
@@ -688,12 +623,7 @@ class CompositeDataSource(DataSource):
             data_source_id (str): DataSource IDs.
 
         """
-        def _match(ds_id, candidate_ds_id):
-            return ds_id == candidate_ds_id
-
-        self.data_sources[:] = [ds for ds in self.data_sources if not _match(ds.id, data_source_id)]
-
-        return
+        self.data_sources = [ds for ds in self.data_sources if ds.id != data_source_id]
 
     def remove_data_sources(self, data_source_ids):
         """Remove DataSources from the CompositeDataSource instance
@@ -702,12 +632,13 @@ class CompositeDataSource(DataSource):
             data_source_ids (list): DataSource IDs
 
         """
-        for ds_id in data_source_ids:
-            self.remove_data_source(ds_id)
-        return
+        for source_id in data_source_ids:
+            self.remove_data_source(source_id)
 
     def has_data_sources(self):
-        return len(self.data_sources)
+        """Check if there are any data sources attached"""
+        return len(self.data_sources) > 0
 
     def get_all_data_sources(self):
+        """Get all attached data sources"""
         return self.data_sources
