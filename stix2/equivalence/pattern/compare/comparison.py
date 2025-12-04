@@ -167,20 +167,14 @@ def object_path_component_cmp(comp1, comp2):
         <0, 0, or >0 depending on whether the first arg is less, equal or
         greater than the second
     """
-
-    # both ints or both strings: use builtin comparison operators
-    if (isinstance(comp1, int) and isinstance(comp2, int)) \
-            or (isinstance(comp1, str) and isinstance(comp2, str)):
-        result = generic_cmp(comp1, comp2)
-
-    # one is int, one is string.  Let's say ints come before strings.
+    if isinstance(comp1, int) and isinstance(comp2, int):
+        return (comp1 > comp2) - (comp1 < comp2)  # Equivalent to cmp() in Python 2
+    elif isinstance(comp1, str) and isinstance(comp2, str):
+        return (comp1 > comp2) - (comp1 < comp2)
     elif isinstance(comp1, int):
-        result = -1
-
+        return -1  # int < str
     else:
-        result = 1
-
-    return result
+        return 1   # str > int
 
 
 def object_path_to_raw_values(path):
