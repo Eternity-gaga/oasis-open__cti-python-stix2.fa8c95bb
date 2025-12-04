@@ -113,8 +113,6 @@ def _update_allow(allow_set, value):
         The updated allow set (not None)
 
     """
-    adding_seq = hasattr(value, "__iter__") and \
-        not isinstance(value, str)
 
     if allow_set is None:
         allow_set = set()
