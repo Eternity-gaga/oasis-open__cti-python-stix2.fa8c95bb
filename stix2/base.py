@@ -572,14 +572,8 @@ def _un_json_escape(json_string):
         minus the surrounding quotes.
     :return: The unescaped string
     """
-
-    def replace(m):
-        replacement = _JSON_ESCAPE_MAP.get(m.group(0)[1])
-        if replacement is None:
-            raise ValueError("Unrecognized JSON escape: " + m.group(0))
-
-        return replacement
-
-    result = _JSON_ESCAPE_RE.sub(replace, json_string)
-
-    return result
+    def replace_escape(match):
+        escape_char = match.group(0)[1]  # Get the character after the backslash
+        return _JSON_ESCAPE_MAP.get(escape_char, escape_char)
+    
+    return _JSON_ESCAPE_RE.sub(replace_escape, json_string)
