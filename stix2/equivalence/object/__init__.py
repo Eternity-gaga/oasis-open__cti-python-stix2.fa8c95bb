@@ -383,12 +383,28 @@ def partial_location_distance(lat1, long1, lat2, long2, threshold):
         float: Number between 0.0 and 1.0 depending on match.
 
     """
-    from haversine import Unit, haversine
-    distance = haversine((lat1, long1), (lat2, long2), unit=Unit.KILOMETERS)
-    result = 1 - (distance / threshold)
+    from math import radians, sin, cos, sqrt, asin
+
+    # Convert degrees to radians
+    lat1, long1, lat2, long2 = map(radians, [lat1, long1, lat2, long2])
+    
+    # Haversine formula
+    dlat = lat2 - lat1
+    dlong = long2 - long1
+    a = sin(dlat/2)**2 + cos(lat1) * cos(lat2) * sin(dlong/2)**2
+    c = 2 * asin(sqrt(a))
+    
+    # Earth radius in kilometers (6371 km)
+    distance = 6371 * c
+    
+    # Calculate similarity score
+    if threshold <= 0:
+        return 0.0
+    result = max(0.0, 1.0 - (distance / threshold))
+    
     logger.debug(
-        "--\t\tpartial_location_distance '%s' '%s' threshold: '%s'\tresult: '%s'",
-        (lat1, long1), (lat2, long2), threshold, result,
+        "--\t\tpartial_location_distance '%s,%s' '%s,%s' threshold: '%s' distance: '%s' result: '%s'",
+        lat1, long1, lat2, long2, threshold, distance, result
     )
     return result
 
