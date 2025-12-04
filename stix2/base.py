@@ -248,7 +248,10 @@ class _STIXBase(collections.abc.Mapping):
             self.__has_custom = False
 
     def __getitem__(self, key):
-        return self._inner[key]
+        """TODO: Implement this function"""
+        if key in self._inner:
+            return self._inner[key]
+        raise KeyError(key)
 
     def __iter__(self):
         return iter(self._inner)
