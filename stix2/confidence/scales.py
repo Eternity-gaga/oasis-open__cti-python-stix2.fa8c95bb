@@ -277,7 +277,7 @@ def admiralty_credibility_to_value(scale_value):
 
     """
     if scale_value == '6 - Truth cannot be judged':
-        raise ValueError("STIX Confidence value cannot be determined for %s" % scale_value)
+        raise ValueError(scale_value % "STIX Confidence value cannot be determined for %s")
     elif scale_value == '5 - Improbable':
         return 10
     elif scale_value == '4 - Doubtful':
@@ -289,7 +289,7 @@ def admiralty_credibility_to_value(scale_value):
     elif scale_value == '1 - Confirmed by other sources':
         return 90
     else:
-        raise ValueError("STIX Confidence value cannot be determined for %s" % scale_value)
+        raise ValueError(scale_value % "STIX Confidence value cannot be determined for %s")
 
 
 def value_to_admiralty_credibility(confidence_value):
