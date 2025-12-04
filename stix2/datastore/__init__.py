@@ -646,11 +646,6 @@ class CompositeDataSource(DataSource):
         for ds in self.data_sources:
             results.extend(ds.related_to(*args, **kwargs))
 
-        # remove exact duplicates (where duplicates are STIX 2.0
-        # objects with the same 'id' and 'modified' values)
-        if len(results) > 0:
-            results = deduplicate(results)
-
         return results
 
     def add_data_source(self, data_source):
