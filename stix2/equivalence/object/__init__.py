@@ -416,8 +416,6 @@ def _versioned_checks(ref1, ref2, ds1, ds2, **weights):
         )
         if ref1 not in results:
             results[ref1] = {"matched": ref2, "value": result}
-        elif result > results[ref1]["value"]:
-            results[ref1] = {"matched": ref2, "value": result}
 
     result = results.get(ref1, {}).get("value", 0.0)
     logger.debug(
