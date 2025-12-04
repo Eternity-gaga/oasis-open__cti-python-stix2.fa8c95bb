@@ -204,7 +204,7 @@ def object_similarity(
 
     if sum_weights <= 0:
         return 0
-    equivalence_score = (matching_score / sum_weights) * 100.0
+    equivalence_score = matching_score * 100.0
     return equivalence_score
 
 
