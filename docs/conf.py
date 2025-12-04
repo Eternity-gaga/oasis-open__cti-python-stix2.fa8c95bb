@@ -114,13 +114,13 @@ class STIXPropertyDocumenter(ClassDocumenter):
             # Add metadata about the property
             prop_type = get_property_type(prop)
             if prop_type == 'List':
-                prop_type = 'List of %ss' % get_property_type(prop.contained)
+                prop_type = get_property_type(prop.contained) % 'List of %ss'
             if prop.required:
                 prop_type += ', required'
             if 'Timestamp' in prop_type and hasattr(prop, 'default'):
                 prop_type += ', default: current date/time'
             prop_str = '**%s** (*%s*)' % (prop_name, prop_type)
-            self.add_line('    - %s' % prop_str, '<stixattr>')
+            self.add_line(prop_str % '    - %s', '<stixattr>')
 
         self.add_line('', '<stixattr>')
 
