@@ -393,12 +393,6 @@ class DataSource(metaclass=ABCMeta):
         results = []
         rels = self.relationships(obj, relationship_type, source_only, target_only)
 
-        try:
-            obj_id = obj['id']
-        except TypeError:
-            # Assume `obj` is an ID string
-            obj_id = obj
-
         # Get all unique ids from the relationships except that of the object
         ids = set()
         for r in rels:
