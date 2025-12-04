@@ -292,16 +292,49 @@ class TypeProperty(Property):
 class IDProperty(Property):
 
     def __init__(self, type, spec_version=DEFAULT_VERSION):
-        self.required_prefix = type + "--"
+        """Initialize an IDProperty with the given object type and STIX spec version.
+        
+        Args:
+            type: The STIX object type that will prefix the ID
+            spec_version: The STIX specification version to use (default: DEFAULT_VERSION)
+        """
+        _validate_type(type, spec_version)
+        self._required_prefix = type + "--"
         self.spec_version = spec_version
         super(IDProperty, self).__init__()
 
     def clean(self, value, allow_custom=False):
-        _validate_id(value, self.spec_version, self.required_prefix)
+        """Validate that the ID matches the required format.
+        
+        Args:
+            value: The ID to validate
+            allow_custom: Not used for ID validation (default: False)
+            
+        Returns:
+            tuple: (validated_id, False) since IDs can't be customized
+            
+        Raises:
+            ValueError: If the ID is invalid
+        """
+        if isinstance(value, _STIXBase):
+            value = value.id
+        value = str(value)
+        
+        _validate_id(value, self.spec_version, self._required_prefix)
         return value, False
 
     def default(self):
-        return self.required_prefix + str(uuid.uuid4())
+        """Generate a new STIX ID with the correct prefix and a valid UUID.
+        
+        Returns:
+            str: A new STIX ID
+        """
+        if self.spec_version == "2.0":
+            uuid_val = uuid.uuid4()  # UUIDv4 for STIX 2.0
+        else:
+            uuid_val = uuid.uuid1()  # Any RFC 4122 UUID for 2.1+
+            
+        return self._required_prefix + str(uuid_val)
 
 
 class IntegerProperty(Property):
