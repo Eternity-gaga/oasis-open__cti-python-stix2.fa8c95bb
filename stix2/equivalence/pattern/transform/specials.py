@@ -205,11 +205,6 @@ def ipv6_addr(comp_expr):
             return
 
         if is_cidr:
-            try:
-                prefix_size = int(value[slash_idx+1:])
-            except ValueError:
-                # illegal prefix size
-                return
 
             if prefix_size < 0 or prefix_size > 128:
                 # illegal prefix size
