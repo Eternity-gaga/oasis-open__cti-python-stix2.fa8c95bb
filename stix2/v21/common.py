@@ -41,16 +41,6 @@ class ExternalReference(_STIXBase21):
         super(ExternalReference, self)._check_object_constraints()
         self._check_at_least_one_property(['description', 'external_id', 'url'])
 
-        if "hashes" in self:
-            if any(
-                hash_ not in self._LEGAL_HASHES
-                for hash_ in self["hashes"]
-            ):
-                raise InvalidValueError(
-                    ExternalReference, "hashes",
-                    "Hash algorithm names must be members of hash-algorithm-ov",
-                )
-
 
 class KillChainPhase(_STIXBase21):
     """For more detailed information on this object's properties, see
