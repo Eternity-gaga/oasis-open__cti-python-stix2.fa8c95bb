@@ -179,10 +179,6 @@ def clear_markings(obj, selectors=None, marking_ref=True, lang=True):
         markings. Otherwise on granular markings.
 
     """
-    if selectors is None:
-        return object_markings.clear_markings(obj)
-    else:
-        return granular_markings.clear_markings(obj, selectors, marking_ref, lang)
 
 
 def is_marked(obj, marking=None, selectors=None, inherited=False, descendants=False):
