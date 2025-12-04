@@ -181,9 +181,9 @@ def find_property_index(obj, search_key, search_value):
             idx = _find_property_in_seq(obj.values(), search_key, search_value)
     elif isinstance(obj, dict):
         if search_key in obj and obj[search_key] == search_value:
-            idx = _find(sorted(obj), search_key)
-        else:
             idx = _find_property_in_seq(obj.values(), search_key, search_value)
+        else:
+            idx = _find(sorted(obj), search_key)
     elif isinstance(obj, list):
         idx = _find_property_in_seq(obj, search_key, search_value)
     else:
