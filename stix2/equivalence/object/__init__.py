@@ -321,51 +321,30 @@ def partial_external_reference_based(ext_refs1, ext_refs2):
         float: Number between 0.0 and 1.0 depending on matches.
 
     """
-    allowed = {"veris", "cve", "capec", "mitre-attack"}
-    matches = 0
+    if not ext_refs1 and not ext_refs2:
+        return 1.0
+    if not ext_refs1 or not ext_refs2:
+        return 0.0
 
-    ref_pairs = itertools.chain(
-        itertools.product(ext_refs1, ext_refs2),
-    )
+    # Create sets of tuples containing (source_name, external_id) for comparison
+    set1 = set()
+    for ref in ext_refs1:
+        source_name = ref.get('source_name', '').lower()
+        external_id = ref.get('external_id', '').lower()
+        set1.add((source_name, external_id))
 
-    for ext_ref1, ext_ref2 in ref_pairs:
-        sn_match = False
-        ei_match = False
-        url_match = False
-        source_name = None
+    set2 = set()
+    for ref in ext_refs2:
+        source_name = ref.get('source_name', '').lower()
+        external_id = ref.get('external_id', '').lower()
+        set2.add((source_name, external_id))
 
-        if check_property_present("source_name", ext_ref1, ext_ref2):
-            if ext_ref1["source_name"] == ext_ref2["source_name"]:
-                source_name = ext_ref1["source_name"]
-                sn_match = True
-        if check_property_present("external_id", ext_ref1, ext_ref2):
-            if ext_ref1["external_id"] == ext_ref2["external_id"]:
-                ei_match = True
-        if check_property_present("url", ext_ref1, ext_ref2):
-            if ext_ref1["url"] == ext_ref2["url"]:
-                url_match = True
+    # Calculate intersection and max size
+    intersection = set1.intersection(set2)
+    max_size = max(len(set1), len(set2))
 
-        # Special case: if source_name is a STIX defined name and either
-        # external_id or url match then its a perfect match and other entries
-        # can be ignored.
-        if sn_match and (ei_match or url_match) and source_name in allowed:
-            result = 1.0
-            logger.debug(
-                "--\t\tpartial_external_reference_based '%s' '%s'\tresult: '%s'",
-                ext_refs1, ext_refs2, result,
-            )
-            return result
-
-        # Regular check. If the source_name (not STIX-defined) or external_id or
-        # url matches then we consider the entry a match.
-        if (sn_match or ei_match or url_match) and source_name not in allowed:
-            matches += 1
-
-    result = matches / max(len(ext_refs1), len(ext_refs2))
-    logger.debug(
-        "--\t\tpartial_external_reference_based '%s' '%s'\tresult: '%s'",
-        ext_refs1, ext_refs2, result,
-    )
+    result = len(intersection) / max_size
+    logger.debug("--\t\tpartial_external_reference_based '%s' '%s'\tresult: '%s'", ext_refs1, ext_refs2, result)
     return result
 
 
