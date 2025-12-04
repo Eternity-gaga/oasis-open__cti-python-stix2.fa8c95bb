@@ -515,7 +515,6 @@ class FileSystemStore(DataStoreMixin):
     """
     def __init__(self, stix_dir, allow_custom=None, bundlify=False, encoding='utf-8'):
         if allow_custom is None:
-            allow_custom_source = True
             allow_custom_sink = False
         else:
             allow_custom_sink = allow_custom_source = allow_custom
