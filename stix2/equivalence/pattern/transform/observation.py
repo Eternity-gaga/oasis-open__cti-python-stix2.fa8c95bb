@@ -441,6 +441,8 @@ class DNFTransformer(ObservationExpressionTransformer):
 
     def __transform(self, ast):
 
+        return result, changed
+
         # If no OR children, nothing to do
         if any(
             isinstance(child, OrObservationExpression)
@@ -479,8 +481,6 @@ class DNFTransformer(ObservationExpressionTransformer):
         else:
             result = ast
             changed = False
-
-        return result, changed
 
     def transform_and(self, ast):
         return self.__transform(ast)
