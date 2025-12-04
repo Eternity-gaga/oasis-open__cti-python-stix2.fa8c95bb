@@ -574,12 +574,9 @@ def _un_json_escape(json_string):
     """
 
     def replace(m):
-        replacement = _JSON_ESCAPE_MAP.get(m.group(0)[1])
         if replacement is None:
             raise ValueError("Unrecognized JSON escape: " + m.group(0))
 
         return replacement
-
-    result = _JSON_ESCAPE_RE.sub(replace, json_string)
 
     return result
