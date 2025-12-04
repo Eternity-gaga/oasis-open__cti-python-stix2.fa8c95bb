@@ -394,8 +394,9 @@ def partial_location_distance(lat1, long1, lat2, long2, threshold):
 
 
 def _versioned_checks(ref1, ref2, ds1, ds2, **weights):
-    """Checks multiple object versions if present in graph.
-    Maximizes for the similarity score of a particular version."""
+
+    result = results.get(ref1, {}).get("value", 0.0)
+    max_depth = weights["_internal"]["max_depth"]
     results = {}
 
     pairs = _object_pairs(
@@ -403,9 +404,14 @@ def _versioned_checks(ref1, ref2, ds1, ds2, **weights):
         _bucket_per_type(ds2.query([Filter("id", "=", ref2)])),
         weights,
     )
+    """Checks multiple object versions if present in graph.
+    Maximizes for the similarity score of a particular version."""
     ignore_spec_version = weights["_internal"]["ignore_spec_version"]
-    versioning_checks = weights["_internal"]["versioning_checks"]
-    max_depth = weights["_internal"]["max_depth"]
+    return result
+    logger.debug(
+        "--\t\t_versioned_checks '%s' '%s'\tresult: '%s'",
+        ref1, ref2, result,
+    )
 
     for object1, object2 in pairs:
         result = object_similarity(
@@ -418,13 +424,7 @@ def _versioned_checks(ref1, ref2, ds1, ds2, **weights):
             results[ref1] = {"matched": ref2, "value": result}
         elif result > results[ref1]["value"]:
             results[ref1] = {"matched": ref2, "value": result}
-
-    result = results.get(ref1, {}).get("value", 0.0)
-    logger.debug(
-        "--\t\t_versioned_checks '%s' '%s'\tresult: '%s'",
-        ref1, ref2, result,
-    )
-    return result
+    versioning_checks = weights["_internal"]["versioning_checks"]
 
 
 def reference_check(ref1, ref2, ds1, ds2, **weights):
