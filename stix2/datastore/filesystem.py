@@ -716,7 +716,7 @@ class FileSystemSource(DataSource):
 
         """
         query = [Filter("id", "=", stix_id)]
-        return self.query(query, version=version, _composite_filters=_composite_filters)
+        return self.query(query=query, version=version, _composite_filters=_composite_filters)
 
     def query(self, query=None, version=None, _composite_filters=None):
         """Search and retrieve STIX objects based on the complete query.
