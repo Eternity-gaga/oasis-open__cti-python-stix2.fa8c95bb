@@ -411,7 +411,7 @@ class Location(_DomainObject):
                 Location,
             )
 
-    def to_maps_url(self, map_engine="Google Maps"):
+    def to_maps_url(self, map_engine='Google Maps'):
         """Return URL to this location in an online map engine.
 
         Google Maps is the default, but Bing maps are also supported.
@@ -424,14 +424,36 @@ class Location(_DomainObject):
 
         """
         params = []
-
-        latitude = self.get('latitude', None)
-        longitude = self.get('longitude', None)
-        if latitude is not None and longitude is not None:
-            params.extend([str(latitude), str(longitude)])
+        if 'latitude' in self and 'longitude' in self:
+            params.append(f"{self['latitude']},{self['longitude']}")
+        elif 'street_address' in self:
+            address_parts = []
+            if 'street_address' in self:
+                address_parts.append(self['street_address'])
+            if 'city' in self:
+                address_parts.append(self['city'])
+            if 'administrative_area' in self:
+                address_parts.append(self['administrative_area'])
+            if 'postal_code' in self:
+                address_parts.append(self['postal_code'])
+            if 'country' in self:
+                address_parts.append(self['country'])
+            params.append(' '.join(address_parts))
+        elif 'city' in self:
+            city_parts = []
+            if 'city' in self:
+                city_parts.append(self['city'])
+            if 'administrative_area' in self:
+                city_parts.append(self['administrative_area'])
+            if 'country' in self:
+                city_parts.append(self['country'])
+            params.append(', '.join(city_parts))
+        elif 'country' in self:
+            params.append(self['country'])
+        elif 'region' in self:
+            params.append(self['region'])
         else:
-            properties = ['street_address', 'city', 'country', 'region', 'administrative_area', 'postal_code']
-            params = [self.get(prop) for prop in properties if self.get(prop) is not None]
+            raise ValueError("No location information available to generate map URL")
 
         return self._to_maps_url_dispatcher(map_engine, params)
 
