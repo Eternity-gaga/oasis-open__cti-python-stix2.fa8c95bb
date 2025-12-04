@@ -47,7 +47,6 @@ def get_markings(obj, selectors, inherited=False, descendants=False, marking_ref
                     (user_selector.startswith(marking_selector) and inherited),  # Catch inherited selectors.
                     (marking_selector.startswith(user_selector) and descendants),
                 ]):  # Catch descendants selectors
-                    ref = marking.get('marking_ref')
                     lng = marking.get('lang')
 
                     if ref and marking_ref:
