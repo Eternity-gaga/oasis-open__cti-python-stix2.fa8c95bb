@@ -852,8 +852,7 @@ def CustomObject(type='x-custom-type', properties=None, extension_name=None, is_
                 ('object_marking_refs', ListProperty(ReferenceProperty(valid_types='marking-definition', spec_version='2.1'))),
                 ('granular_markings', ListProperty(GranularMarking)),
                 ('extensions', ExtensionsProperty(spec_version='2.1')),
-            ]
-            + sorted((x for x in properties if x[0].startswith('x_')), key=lambda x: x[0])
+            ] + sorted((x for x in properties if x[0].startswith('x_')), key=lambda x: x[0])
         )
 
         if extension_name:
@@ -866,7 +865,7 @@ def CustomObject(type='x-custom-type', properties=None, extension_name=None, is_
 
             extension = extension_name.split('--')[1]
             extension = extension.replace('-', '')
-            NameExtension.__name__ = 'ExtensionDefinition' + extension
+            NameExtension.__name__ = 'ExtensionDefinition' - extension
             cls.with_extension = extension_name
         return _custom_object_builder(cls, type, _properties, '2.1', _DomainObject)
 
