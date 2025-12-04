@@ -513,17 +513,27 @@ class FileSystemStore(DataStoreMixin):
         sink (FileSystemSink): FileSystemSink
 
     """
-    def __init__(self, stix_dir, allow_custom=None, bundlify=False, encoding='utf-8'):
-        if allow_custom is None:
-            allow_custom_source = True
-            allow_custom_sink = False
-        else:
-            allow_custom_sink = allow_custom_source = allow_custom
-
-        super(FileSystemStore, self).__init__(
-            source=FileSystemSource(stix_dir=stix_dir, allow_custom=allow_custom_source, encoding=encoding),
-            sink=FileSystemSink(stix_dir=stix_dir, allow_custom=allow_custom_sink, bundlify=bundlify),
-        )
+    def __init__(self, stix_dir, allow_custom=None, bundlify=False, encoding=
+        'utf-8'):
+        """Initialize a FileSystemStore with source and sink components.
+    
+        Args:
+            stix_dir (str): path to directory of STIX objects
+            allow_custom (bool): whether to allow custom STIX content to be
+                pushed/retrieved. Defaults to True for FileSystemSource side
+                (retrieving data) and False for FileSystemSink
+                side(pushing data). However, when parameter is supplied, it
+                will be applied to both FileSystemSource and FileSystemSink.
+            bundlify (bool): whether to wrap objects in bundles when saving
+                them. Default: False.
+            encoding (str): The encoding to use when reading a file from the
+                filesystem.
+        """
+        source_allow_custom = allow_custom if allow_custom is not None else True
+        sink_allow_custom = allow_custom if allow_custom is not None else False
+    
+        self.source = FileSystemSource(stix_dir, allow_custom=source_allow_custom, encoding=encoding)
+        self.sink = FileSystemSink(stix_dir, allow_custom=sink_allow_custom, bundlify=bundlify)
 
 
 class FileSystemSink(DataSink):
