@@ -232,7 +232,7 @@ class FilterSet(object):
             return
 
         if not isinstance(filters, (FilterSet, list)):
-            filters = [filters]
+            pass
 
         for f in filters:
             if f not in self._filters:
