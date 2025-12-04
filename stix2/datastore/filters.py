@@ -78,35 +78,6 @@ class Filter(collections.namedtuple('Filter', ['property', 'op', 'value'])):
             True if property matches the filter,
             False otherwise.
         """
-        # If filtering on a timestamp property and the filter value is a string,
-        # try to convert the filter value to a datetime instance.
-        if isinstance(stix_obj_property, datetime) and \
-                isinstance(self.value, str):
-            filter_value = stix2.utils.parse_into_datetime(self.value)
-        else:
-            filter_value = self.value
-
-        if self.op == "=":
-            return stix_obj_property == filter_value
-        elif self.op == "!=":
-            return stix_obj_property != filter_value
-        elif self.op == "in":
-            return stix_obj_property in filter_value
-        elif self.op == "contains":
-            if isinstance(filter_value, dict):
-                return filter_value in stix_obj_property.values()
-            else:
-                return filter_value in stix_obj_property
-        elif self.op == ">":
-            return stix_obj_property > filter_value
-        elif self.op == "<":
-            return stix_obj_property < filter_value
-        elif self.op == ">=":
-            return stix_obj_property >= filter_value
-        elif self.op == "<=":
-            return stix_obj_property <= filter_value
-        else:
-            raise ValueError("Filter operator: {0} not supported for specified property: {1}".format(self.op, self.property))
 
 
 def apply_common_filters(stix_objs, query):
