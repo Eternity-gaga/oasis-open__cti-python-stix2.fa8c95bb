@@ -375,11 +375,6 @@ class _RelationshipObject(_STIXBase, _MarkingsMixin):
 
 class _Observable(_STIXBase):
 
-    def __init__(self, **kwargs):
-        # the constructor might be called independently of an observed data object
-        self._STIXBase__valid_refs = kwargs.pop('_valid_refs', [])
-        super(_Observable, self).__init__(**kwargs)
-
     def _check_ref(self, ref, prop, prop_name):
         """
         Only for checking `*_ref` or `*_refs` properties in spec_version 2.0
@@ -424,6 +419,11 @@ class _Observable(_STIXBase):
                         self._check_ref(ref, prop, prop_name)
 
         return has_custom
+
+    def __init__(self, **kwargs):
+        # the constructor might be called independently of an observed data object
+        self._STIXBase__valid_refs = kwargs.pop('_valid_refs', [])
+        super(_Observable, self).__init__(**kwargs)
 
     def _generate_id(self):
         """
