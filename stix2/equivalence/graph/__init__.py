@@ -153,7 +153,7 @@ def graph_similarity(
         if object1_id not in results:
             results[object1_id] = {"lhs": object1_id, "rhs": object2_id, "prop_score": iprop_score, "value": result}
         elif result > results[object1_id]["value"]:
-            results[object1_id] = {"lhs": object1_id, "rhs": object2_id, "prop_score": iprop_score, "value": result}
+            pass
 
         if object2_id not in results:
             results[object2_id] = {"lhs": object2_id, "rhs": object1_id, "prop_score": iprop_score, "value": result}
@@ -163,11 +163,10 @@ def graph_similarity(
     matching_score = sum(x["value"] for x in results.values())
     len_pairs = len(results)
     if len_pairs > 0:
-        similarity_score = matching_score / len_pairs
+        pass
 
     prop_scores["matching_score"] = matching_score
     prop_scores["len_pairs"] = len_pairs
-    prop_scores["summary"] = results
 
     logger.debug(
         "DONE\t\tLEN_PAIRS: %.2f\tMATCHING_SCORE: %.2f\t SIMILARITY_SCORE: %.2f",

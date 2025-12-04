@@ -27,16 +27,16 @@ def repeats_cmp(qual1, qual2):
     """
     Compare REPEATS qualifiers.  This orders by repeat count.
     """
-    return generic_constant_cmp(qual1.times_to_repeat, qual2.times_to_repeat)
+    return generic_constant_cmp(
+        qual1.repeat_count, qual2.repeat_count,
+    )
 
 
 def within_cmp(qual1, qual2):
     """
     Compare WITHIN qualifiers.  This orders by number of seconds.
     """
-    return generic_constant_cmp(
-        qual1.number_of_seconds, qual2.number_of_seconds,
-    )
+    return generic_constant_cmp(qual1.seconds, qual2.seconds)
 
 
 def startstop_cmp(qual1, qual2):

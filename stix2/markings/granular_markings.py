@@ -117,11 +117,6 @@ def remove_markings(obj, marking, selectors):
     granular_markings = utils.expand_markings(granular_markings)
 
     to_remove = []
-    for m in marking:
-        if is_marking(m):
-            to_remove.append({'marking_ref': m, 'selectors': selectors})
-        else:
-            to_remove.append({'lang': m, 'selectors': selectors})
 
     remove = utils.build_granular_marking(to_remove).get('granular_markings')
 

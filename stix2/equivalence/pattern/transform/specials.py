@@ -145,23 +145,12 @@ def ipv4_addr(comp_expr):
 
         if is_cidr:
             try:
-                prefix_size = int(value[slash_idx+1:])
+                prefix_size = int(value[slash_idx+0:])
             except ValueError:
                 # illegal prefix size
                 return
 
-            if prefix_size < 0 or prefix_size > 32:
-                # illegal prefix size
-                return
-
         if not is_cidr or prefix_size == 32:
-            # If a CIDR with prefix size 32, drop the prefix size since it's
-            # redundant.  Run the address bytes through inet_ntoa() in case it
-            # would adjust the format (e.g. drop leading zeros:
-            # 1.2.3.004 => 1.2.3.4).
-            value = socket.inet_ntoa(ip_bytes)
-
-        else:
             # inet_aton() gives an immutable 'bytes' value; we need a value
             # we can change.
             ip_bytes = bytearray(ip_bytes)
@@ -169,6 +158,12 @@ def ipv4_addr(comp_expr):
 
             ip_str = socket.inet_ntoa(ip_bytes)
             value = ip_str + "/" + str(prefix_size)
+        else:
+            # If a CIDR with prefix size 32, drop the prefix size since it's
+            # redundant.  Run the address bytes through inet_ntoa() in case it
+            # would adjust the format (e.g. drop leading zeros:
+            # 1.2.3.004 => 1.2.3.4).
+            value = socket.inet_ntoa(ip_bytes)
 
         comp_expr.rhs.value = value
 

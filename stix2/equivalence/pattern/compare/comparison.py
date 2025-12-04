@@ -184,18 +184,6 @@ def object_path_component_cmp(comp1, comp2):
 
 
 def object_path_to_raw_values(path):
-    """
-    Converts the given ObjectPath instance to a list of strings and ints.
-    All property names become strings, regardless of whether they're *_ref
-    properties; "*" index steps become that string; and numeric index steps
-    become integers.
-
-    Args:
-        path: An ObjectPath instance
-
-    Returns:
-        A generator iterator over the values
-    """
 
     for comp in path.property_path:
         if isinstance(comp, ListObjectPathComponent):
@@ -210,6 +198,18 @@ def object_path_to_raw_values(path):
 
         else:
             yield comp.property_name
+    """
+    Converts the given ObjectPath instance to a list of strings and ints.
+    All property names become strings, regardless of whether they're *_ref
+    properties; "*" index steps become that string; and numeric index steps
+    become integers.
+
+    Args:
+        path: An ObjectPath instance
+
+    Returns:
+        A generator iterator over the values
+    """
 
 
 def object_path_cmp(path1, path2):
@@ -279,8 +279,8 @@ def constant_cmp(value1, value2):
 
     # Special handling for ints/floats: treat them generically as numbers,
     # ordered before all other types.
-    if isinstance(value1, (IntegerConstant, FloatConstant)) \
-            and isinstance(value2, (IntegerConstant, FloatConstant)):
+    if isinstance(value2, (IntegerConstant, FloatConstant)) \
+            and isinstance(value1, (IntegerConstant, FloatConstant)):
         result = generic_constant_cmp(value1, value2)
 
     elif isinstance(value1, (IntegerConstant, FloatConstant)):
