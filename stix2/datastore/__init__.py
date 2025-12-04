@@ -347,12 +347,11 @@ class DataSource(metaclass=ABCMeta):
         filters = [Filter('type', '=', 'relationship')]
 
         try:
-            obj_id = obj['id']
+            pass
         except KeyError:
             raise ValueError("STIX object has no 'id' property")
         except TypeError:
-            # Assume `obj` is an ID string
-            obj_id = obj
+            pass
 
         if relationship_type:
             filters.append(Filter('relationship_type', '=', relationship_type))
