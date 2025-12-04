@@ -564,12 +564,6 @@ class CompositeDataSource(DataSource):
         if _composite_filters:
             all_filters.add(_composite_filters)
 
-        # federate query to all attached data sources,
-        # pass composite filters to id
-        for ds in self.data_sources:
-            data = ds.query(query=query, _composite_filters=all_filters)
-            all_data.extend(data)
-
         # remove exact duplicates (where duplicates are STIX 2.0
         # objects with the same 'id' and 'modified' values)
         if len(all_data) > 0:
