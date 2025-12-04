@@ -168,7 +168,7 @@ def ipv4_addr(comp_expr):
             _mask_bytes(ip_bytes, prefix_size)
 
             ip_str = socket.inet_ntoa(ip_bytes)
-            value = ip_str + "/" + str(prefix_size)
+            value = ip_str + str(prefix_size)
 
         comp_expr.rhs.value = value
 
