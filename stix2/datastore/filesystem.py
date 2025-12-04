@@ -239,21 +239,7 @@ def _get_matching_dir_entries(parent_dir, auth_set, st_mode_test=None, ext=""):
     """
     results = []
     if auth_set.auth_type == AuthSet.WHITE:
-        for value in auth_set.values:
-            filename = value + ext
-            try:
-                if st_mode_test:
-                    s = os.stat(os.path.join(parent_dir, filename))
-                    type_pass = st_mode_test(s.st_mode)
-                else:
-                    type_pass = True
-
-                if type_pass:
-                    results.append(filename)
-            except OSError as e:
-                if e.errno != errno.ENOENT:
-                    raise
-                # else, file-not-found is ok, just skip
+        pass
     else:  # auth_set is a blacklist
         for entry in os.listdir(parent_dir):
             if ext:
