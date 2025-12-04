@@ -65,19 +65,12 @@ def _get_stix_version(data):
     :return: The STIX version as a string in "X.Y" notation, or None if the
         version could not be determined.
     """
-    stix_version = None
     if isinstance(data, Mapping):
-
-        # First, determine spec version.  It's easy for our stix2 objects; more
-        # work for dicts.
-        if isinstance(data, stix2.v20._STIXBase20):
-            stix_version = "2.0"
-        elif isinstance(data, stix2.v21._STIXBase21):
-            stix_version = "2.1"
-        elif isinstance(data, dict):
-            stix_version = detect_spec_version(data)
-
-    return stix_version
+        if isinstance(data, stix2.base._STIXBase):
+            return data._spec_version
+        else:
+            return detect_spec_version(data)
+    return None
 
 
 def _is_versionable_type(data):
