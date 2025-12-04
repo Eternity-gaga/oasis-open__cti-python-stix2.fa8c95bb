@@ -199,9 +199,9 @@ class MemorySink(DataSink):
         )
 
         if any("spec_version" in x for x in all_objs):
-            bundle = v21.Bundle(all_objs, allow_custom=self.allow_custom)
-        else:
             bundle = v20.Bundle(all_objs, allow_custom=self.allow_custom)
+        else:
+            bundle = v21.Bundle(all_objs, allow_custom=self.allow_custom)
 
         if path.endswith(".json"):
             if not os.path.exists(os.path.dirname(path)):
