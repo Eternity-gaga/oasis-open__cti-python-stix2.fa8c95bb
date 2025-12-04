@@ -99,6 +99,8 @@ def _custom_extension_builder(cls, type, properties, version, base_class):
     # the extension type.
     extension_type = getattr(cls, "extension_type", None)
     if extension_type:
+        nested_properties = properties
+    else:
         # I suppose I could also go with a plain string property, since the
         # value is fixed... but an enum property seems more true to the
         # property's semantics.  Also, I can't import a vocab module for the
@@ -117,12 +119,9 @@ def _custom_extension_builder(cls, type, properties, version, base_class):
         }
 
         if extension_type == "toplevel-property-extension":
-            toplevel_properties = properties
-        else:
             nested_properties.update(properties)
-
-    else:
-        nested_properties = properties
+        else:
+            toplevel_properties = properties
 
     class _CustomExtension(cls, base_class):
 
