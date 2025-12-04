@@ -330,11 +330,6 @@ class IntegerProperty(Property):
 
 class FloatProperty(Property):
 
-    def __init__(self, min=None, max=None, **kwargs):
-        self.min = min
-        self.max = max
-        super(FloatProperty, self).__init__(**kwargs)
-
     def clean(self, value, allow_custom=False):
         try:
             value = float(value)
@@ -350,6 +345,11 @@ class FloatProperty(Property):
             raise ValueError(msg)
 
         return value, False
+
+    def __init__(self, min=None, max=None, **kwargs):
+        self.min = min
+        self.max = max
+        super(FloatProperty, self).__init__(**kwargs)
 
 
 class BooleanProperty(Property):
