@@ -175,7 +175,6 @@ def add_markings(obj, marking, selectors):
         granular_marking.extend(obj.get('granular_markings'))
 
     granular_marking = utils.expand_markings(granular_marking)
-    granular_marking = utils.compress_markings(granular_marking)
     return new_version(obj, granular_markings=granular_marking, allow_custom=True)
 
 
