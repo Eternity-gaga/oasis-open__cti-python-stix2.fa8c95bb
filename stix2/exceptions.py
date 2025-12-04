@@ -132,7 +132,8 @@ class InvalidObjRefError(ObjectConfigurationError):
         self.reason = reason
 
     def __str__(self):
-        msg = "Invalid object reference for '{0.cls.__name__}:{0.prop_name}': {0.reason}"
+        """TODO: Implement this function"""
+        msg = "Invalid object reference for {0.cls.__name__} '{0.prop_name}': {0.reason}"
         return msg.format(self)
 
 
