@@ -340,24 +340,25 @@ class MemorySource(DataSource):
             (list): list of STIX objects that match the supplied query.
 
         """
-        query = FilterSet(query)
-
-        # combine all query filters
-        if self.filters:
-            query.add(self.filters)
-        if _composite_filters:
-            query.add(_composite_filters)
-
-        all_objs = itertools.chain.from_iterable(
-            value.all_versions.values() if isinstance(value, _ObjectFamily)
-            else [value]
-            for value in self._data.values()
+        # Combine all filters
+        all_filters = list(
+            itertools.chain(
+                _composite_filters or [],
+                self.filters,
+                query or [],
+            ),
         )
 
-        # Apply STIX common property filters.
-        all_data = list(apply_common_filters(all_objs, query))
+        # Get all objects from memory
+        all_objects = []
+        for obj in self._data.values():
+            if isinstance(obj, _ObjectFamily):
+                all_objects.extend(obj.all_versions.values())
+            else:
+                all_objects.append(obj)
 
-        return all_data
+        # Apply filters and return results
+        return list(apply_common_filters(all_objects, all_filters))
 
     def load_from_file(self, file_path, version=None, encoding='utf-8'):
         with io.open(os.path.abspath(file_path), "r", encoding=encoding) as f:
