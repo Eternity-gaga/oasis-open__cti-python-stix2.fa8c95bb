@@ -7,7 +7,7 @@ from .equivalence.object import object_equivalence, object_similarity
 from .parsing import parse as _parse
 
 
-class ObjectFactory(object):
+class ObjectFactory():
     """Easily create STIX objects with default values for certain properties.
 
     Args:
