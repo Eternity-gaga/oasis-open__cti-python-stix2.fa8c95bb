@@ -398,9 +398,6 @@ class DataSource(metaclass=ABCMeta):
         except TypeError:
             # Assume `obj` is an ID string
             obj_id = obj
-
-        # Get all unique ids from the relationships except that of the object
-        ids = set()
         for r in rels:
             ids.update((r.source_ref, r.target_ref))
         ids.discard(obj_id)
