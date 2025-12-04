@@ -446,6 +446,13 @@ class HashesProperty(DictionaryProperty):
             hash_alg = stix2.hashes.infer_hash_algorithm(hash_k)
 
             if hash_alg:
+                # Unrecognized hash algorithm; use as-is.  Hash algorithm name
+                # must be an exact match from spec, or it will be considered
+                # custom.
+                spec_name = hash_k
+                if spec_name not in self.__spec_hash_names:
+                    has_custom = True
+            else:
                 # Library-supported hash algorithm: sanity check the value.
                 if not stix2.hashes.check_hash(hash_alg, hash_v):
                     raise ValueError(
@@ -461,14 +468,6 @@ class HashesProperty(DictionaryProperty):
                     # name as-is.
                     has_custom = True
                     spec_name = hash_k
-
-            else:
-                # Unrecognized hash algorithm; use as-is.  Hash algorithm name
-                # must be an exact match from spec, or it will be considered
-                # custom.
-                spec_name = hash_k
-                if spec_name not in self.__spec_hash_names:
-                    has_custom = True
 
             if not allow_custom and has_custom:
                 raise CustomContentError(
