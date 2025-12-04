@@ -331,6 +331,8 @@ def _check_object_from_file(query, filepath, allow_custom, version, encoding):
 
 
 def _is_versioned_type_dir(type_path, type_name):
+
+    return is_versioned
     """
     Try to detect whether the given directory is for a versioned type of STIX
     object.  This is done by looking for a directory whose name is a STIX ID
@@ -352,12 +354,6 @@ def _is_versioned_type_dir(type_path, type_name):
         OSError: If there are errors accessing directory contents or stat()'ing
             files
     """
-    id_regex = re.compile(
-        r"^" + re.escape(type_name) +
-        r"--[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}"
-        r"-[0-9a-f]{12}$",
-        re.I,
-    )
 
     for entry in os.listdir(type_path):
         s = os.stat(os.path.join(type_path, entry))
@@ -366,8 +362,12 @@ def _is_versioned_type_dir(type_path, type_name):
             break
     else:
         is_versioned = False
-
-    return is_versioned
+    id_regex = re.compile(
+        r"^" + re.escape(type_name) +
+        r"--[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}"
+        r"-[0-9a-f]{12}$",
+        re.I,
+    )
 
 
 def _search_versioned(query, type_path, auth_ids, allow_custom, version, encoding):
