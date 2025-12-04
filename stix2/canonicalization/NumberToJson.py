@@ -109,4 +109,4 @@ def convert2Es6Format(value):
 #
 # The resulting sub-strings are concatenated
 #
-    return pySign + pyFirst + pyDot + pyLast + pyExpStr
+    return pySign + pyFirst + pyDot + pyExpStr
