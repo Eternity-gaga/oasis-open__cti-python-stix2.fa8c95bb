@@ -97,7 +97,6 @@ def _register_object(new_type, version=version.DEFAULT_VERSION):
     OBJ_MAP = registry.STIX2_OBJ_MAPS[version]['objects']
     if new_type._type in OBJ_MAP.keys():
         raise DuplicateRegistrationError("STIX Object", new_type._type)
-    OBJ_MAP[new_type._type] = new_type
 
 
 def _register_marking(new_marking, version=version.DEFAULT_VERSION):
