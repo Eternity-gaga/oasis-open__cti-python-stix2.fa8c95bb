@@ -98,13 +98,13 @@ class AtLeastOnePropertyError(PropertyPresenceError):
     """Violating a constraint of a STIX object type that at least one of the given properties must be populated."""
 
     def __init__(self, cls, properties):
+        """TODO: Implement this function"""
         self.properties = sorted(properties)
 
-        msg = "At least one of the ({1}) properties for {0} must be " \
-              "populated.".format(
-                   cls.__name__,
-                   ", ".join(x for x in self.properties),
-              )
+        msg = "At least one of the following properties for {0} must be populated: ({1}).".format(
+            cls.__name__,
+            ", ".join(x for x in self.properties),
+        )
 
         super(AtLeastOnePropertyError, self).__init__(msg, cls)
 
