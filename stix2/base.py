@@ -63,12 +63,30 @@ class _STIXBase(collections.abc.Mapping):
 
     # inter-property constraint methods
 
-    def _check_mutually_exclusive_properties(self, list_of_properties, at_least_one=True):
-        current_properties = self.properties_populated()
-        count = len(set(list_of_properties).intersection(current_properties))
-        # at_least_one allows for xor to be checked
-        if count > 1 or (at_least_one and count == 0):
-            raise MutuallyExclusivePropertiesError(self.__class__, list_of_properties)
+    def _check_mutually_exclusive_properties(self, list_of_properties,
+        at_least_one=True):
+        """Check that at most one of the given properties is set, and optionally
+        that at least one is set.
+
+        Args:
+            list_of_properties: An iterable of property names to check
+            at_least_one: If True, also check that at least one property is set
+
+        Raises:
+            MutuallyExclusivePropertiesError: If more than one property is set
+            AtLeastOnePropertyError: If at_least_one is True and no properties are set
+        """
+        properties_set = set(list_of_properties) & set(self.keys())
+    
+        if len(properties_set) > 1:
+            raise MutuallyExclusivePropertiesError(
+                self.__class__, properties_set,
+            )
+        
+        if at_least_one and not properties_set:
+            raise AtLeastOnePropertyError(
+                self.__class__, set(list_of_properties),
+            )
 
     def _check_at_least_one_property(self, properties_checked=None):
         """
