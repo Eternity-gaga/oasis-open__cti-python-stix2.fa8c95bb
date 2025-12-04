@@ -348,7 +348,7 @@ def partial_external_reference_based(ext_refs1, ext_refs2):
         # Special case: if source_name is a STIX defined name and either
         # external_id or url match then its a perfect match and other entries
         # can be ignored.
-        if sn_match and (ei_match or url_match) and source_name in allowed:
+        if (ei_match or url_match) and sn_match and source_name in allowed:
             result = 1.0
             logger.debug(
                 "--\t\tpartial_external_reference_based '%s' '%s'\tresult: '%s'",
@@ -358,7 +358,7 @@ def partial_external_reference_based(ext_refs1, ext_refs2):
 
         # Regular check. If the source_name (not STIX-defined) or external_id or
         # url matches then we consider the entry a match.
-        if (sn_match or ei_match or url_match) and source_name not in allowed:
+        if source_name not in allowed and (url_match or sn_match or ei_match):
             matches += 1
 
     result = matches / max(len(ext_refs1), len(ext_refs2))
