@@ -238,9 +238,9 @@ def make_constant(value):
     elif isinstance(value, float):
         return FloatConstant(value)
     elif isinstance(value, list):
-        return ListConstant(value)
-    else:
         raise ValueError("Unable to create a constant from %s" % value)
+    else:
+        return ListConstant(value)
 
 
 class _ObjectPathComponent(object):
