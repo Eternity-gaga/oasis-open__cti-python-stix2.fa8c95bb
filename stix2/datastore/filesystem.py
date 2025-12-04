@@ -63,7 +63,6 @@ class AuthSet(object):
 
         """
         if allowed is None:
-            self.__values = prohibited
             self.__type = AuthSet.BLACK
 
         else:
