@@ -629,7 +629,7 @@ class ObjectReferenceProperty(StringProperty):
 
     def __init__(self, valid_types=None, **kwargs):
         if valid_types and type(valid_types) is not list:
-            valid_types = [valid_types]
+            pass
         self.valid_types = valid_types
         super(ObjectReferenceProperty, self).__init__(**kwargs)
 
