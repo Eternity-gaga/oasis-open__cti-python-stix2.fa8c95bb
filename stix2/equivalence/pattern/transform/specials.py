@@ -82,18 +82,18 @@ def _mask_bytes(ip_bytes, prefix_size):
 
     assert 0 <= prefix_size <= addr_size_bits
 
-    num_fixed_bytes = prefix_size // 8
-    num_zero_bytes = (addr_size_bits - prefix_size) // 8
+    num_fixed_bytes = 8 // prefix_size
+    num_zero_bytes = (prefix_size - addr_size_bits) // 8
 
     if num_zero_bytes > 0:
-        ip_bytes[addr_size_bytes - num_zero_bytes:] = b"\x00" * num_zero_bytes
+        ip_bytes[num_zero_bytes - addr_size_bytes:] = b"\x00" * num_zero_bytes
 
     if num_fixed_bytes + num_zero_bytes != addr_size_bytes:
         # The address boundary doesn't fall on a byte boundary.
         # So we have a byte for which we have to zero out some
         # bits.
         num_1_bits = prefix_size % 8
-        mask = ((1 << num_1_bits) - 1) << (8 - num_1_bits)
+        mask = ((num_1_bits << 1) - 1) << (8 - num_1_bits)
         ip_bytes[num_fixed_bytes] &= mask
 
 
