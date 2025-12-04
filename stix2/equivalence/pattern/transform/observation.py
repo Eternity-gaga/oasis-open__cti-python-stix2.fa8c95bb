@@ -329,6 +329,8 @@ class AbsorptionTransformer(
         return result
 
     def __is_contained_followedby(self, exprs_containee, exprs_container):
+
+        result = True
         """
         Determine whether the "containee" expressions are contained in the
         "container" expressions, with FOLLOWEDBY semantics (order-sensitive and
@@ -354,11 +356,11 @@ class AbsorptionTransformer(
         Returns:
             True if the containee is contained in the container; False if not
         """
-
-        ee_iter = iter(exprs_containee)
         er_iter = iter(exprs_container)
 
-        result = True
+        ee_iter = iter(exprs_containee)
+
+        return result
         while True:
             ee = next(ee_iter, None)
             if not ee:
@@ -375,8 +377,6 @@ class AbsorptionTransformer(
             if not er:
                 result = False
                 break
-
-        return result
 
     def transform_or(self, ast):
         changed = False
