@@ -490,7 +490,6 @@ def is_object(value, stix_version=stix2.version.DEFAULT_VERSION):
     :return: True if the type of the given value is a valid STIX type with
         respect to the given STIX version; False if not
     """
-
     result = True
     if isinstance(value, collections.abc.Mapping):
         value_stix_version = detect_spec_version(value)
@@ -500,8 +499,9 @@ def is_object(value, stix_version=stix2.version.DEFAULT_VERSION):
     if result:
         cls_maps = mappings.STIX2_OBJ_MAPS[stix_version]
         type_ = _stix_type_of(value)
-        result = type_ in cls_maps["observables"] \
-            or type_ in cls_maps["objects"]
+        result = (type_ in cls_maps["objects"] or 
+                 type_ in cls_maps["observables"] or
+                 type_ == "bundle")
 
     return result
 
