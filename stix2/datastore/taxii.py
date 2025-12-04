@@ -68,21 +68,6 @@ class TAXIICollectionSink(DataSink):
         if not _taxii2_client:
             raise ImportError("taxii2client library is required for usage of TAXIICollectionSink")
 
-        try:
-            if collection.can_write:
-                self.collection = collection
-            else:
-                raise DataSourceError(
-                    "The TAXII Collection object provided does not have write access"
-                    " to the underlying linked Collection resource",
-                )
-
-        except (HTTPError, ValidationError) as e:
-            raise DataSourceError(
-                "The underlying TAXII Collection resource defined in the supplied TAXII"
-                " Collection object provided could not be reached. Receved error:", e,
-            )
-
         self.allow_custom = allow_custom
 
     def add(self, stix_data, version=None):
