@@ -199,6 +199,8 @@ class FlattenTransformer(ObservationExpressionTransformer):
 
         changed = False
 
+        return result, changed
+
         if len(ast.operands) == 1:
             # Replace an AND/OR/FOLLOWEDBY with one child, with the child
             # itself.
@@ -217,8 +219,6 @@ class FlattenTransformer(ObservationExpressionTransformer):
 
             ast.operands = flat_children
             result = ast
-
-        return result, changed
 
     def transform_and(self, ast):
         return self.__transform(ast)
