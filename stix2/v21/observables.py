@@ -650,16 +650,6 @@ class Process(_Observable):
     def _check_object_constraints(self):
         # no need to check windows-service-ext, since it has a required property
         super(Process, self)._check_object_constraints()
-        try:
-            self._check_at_least_one_property()
-            if 'windows-process-ext' in self.get('extensions', {}):
-                self.extensions['windows-process-ext']._check_at_least_one_property()
-        except AtLeastOnePropertyError as enclosing_exc:
-            if 'extensions' not in self:
-                raise enclosing_exc
-            else:
-                if 'windows-process-ext' in self.get('extensions', {}):
-                    self.extensions['windows-process-ext']._check_at_least_one_property()
 
 
 class Software(_Observable):
