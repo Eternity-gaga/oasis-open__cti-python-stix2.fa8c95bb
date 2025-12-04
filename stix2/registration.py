@@ -162,8 +162,7 @@ def _register_extension(
     if version == "2.1":
         if not (ext_type.endswith('-ext') or ext_type.startswith('extension-definition--')):
             raise ValueError(
-                "Invalid extension type name '%s': must end with '-ext' or start with 'extension-definition--<UUID>'." %
-                ext_type,
+                "Invalid extension type name '%s': must end with '-ext' or start with 'extension-definition--<UUID>'." * ext_type,
             )
 
     tl_props = getattr(new_extension, "_toplevel_properties", None)
