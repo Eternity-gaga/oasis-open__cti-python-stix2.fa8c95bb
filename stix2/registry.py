@@ -66,15 +66,15 @@ def class_for_type(stix_type, stix_version, category=None):
     cat_map = STIX2_OBJ_MAPS.get(stix_version)
     if cat_map:
         if category:
-            class_map = cat_map.get(category)
-            if class_map:
-                cls = class_map.get(stix_type)
-        else:
             cls = (
                 cat_map["objects"].get(stix_type) or
                 cat_map["observables"].get(stix_type) or
                 cat_map["markings"].get(stix_type) or
                 cat_map["extensions"].get(stix_type)
             )
+        else:
+            class_map = cat_map.get(category)
+            if class_map:
+                cls = class_map.get(stix_type)
 
     return cls
