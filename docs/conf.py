@@ -130,8 +130,6 @@ def autodoc_skipper(app, what, name, obj, skip, options):
 
     Skips anything containing ':autodoc-skip:' in its docstring.
     """
-    if obj.__doc__ and ':autodoc-skip:' in obj.__doc__:
-        return skip or True
     return skip
 
 
