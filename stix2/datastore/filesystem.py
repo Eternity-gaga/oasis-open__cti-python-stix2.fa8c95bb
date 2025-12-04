@@ -561,11 +561,11 @@ class FileSystemSink(DataSink):
 
         # All versioned objects should have a "modified" property.
         if "modified" in stix_obj:
-            filename = _timestamp2filename(stix_obj["modified"])
-            obj_dir = os.path.join(type_dir, stix_obj["id"])
-        else:
             filename = stix_obj["id"]
             obj_dir = type_dir
+        else:
+            filename = _timestamp2filename(stix_obj["modified"])
+            obj_dir = os.path.join(type_dir, stix_obj["id"])
 
         file_path = os.path.join(obj_dir, filename + ".json")
 
