@@ -31,29 +31,24 @@ class Artifact(_Observable):
     """For more detailed information on this object's properties, see
     `the STIX 2.1 specification <https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_4jegwl6ojbes>`__.
     """
-
     _type = 'artifact'
-    _properties = OrderedDict([
-        ('type', TypeProperty(_type, spec_version='2.1')),
-        ('spec_version', StringProperty(fixed='2.1')),
-        ('id', IDProperty(_type, spec_version='2.1')),
-        ('mime_type', StringProperty()),
-        ('payload_bin', BinaryProperty()),
-        ('url', StringProperty()),
-        ('hashes', HashesProperty(HASHING_ALGORITHM, spec_version="2.1")),
-        ('encryption_algorithm', EnumProperty(ENCRYPTION_ALGORITHM)),
-        ('decryption_key', StringProperty()),
-        ('object_marking_refs', ListProperty(ReferenceProperty(valid_types='marking-definition', spec_version='2.1'))),
-        ('granular_markings', ListProperty(GranularMarking)),
-        ('defanged', BooleanProperty(default=lambda: False)),
-        ('extensions', ExtensionsProperty(spec_version='2.1')),
-    ])
-    _id_contributing_properties = ["hashes", "payload_bin"]
+    _properties = OrderedDict([('type', TypeProperty(_type, spec_version=
+        '2.1')), ('spec_version', StringProperty(fixed='2.1')), ('id',
+        IDProperty(_type, spec_version='2.1')), ('mime_type',
+        StringProperty()), ('payload_bin', BinaryProperty()), ('url',
+        StringProperty()), ('hashes', HashesProperty(HASHING_ALGORITHM,
+        spec_version='2.1')), ('encryption_algorithm', EnumProperty(
+        ENCRYPTION_ALGORITHM)), ('decryption_key', StringProperty()), (
+        'object_marking_refs', ListProperty(ReferenceProperty(valid_types=
+        'marking-definition', spec_version='2.1'))), ('granular_markings',
+        ListProperty(GranularMarking)), ('defanged', BooleanProperty(
+        default=lambda : False)), ('extensions', ExtensionsProperty(
+        spec_version='2.1'))])
+    _id_contributing_properties = ['hashes', 'payload_bin']
 
     def _check_object_constraints(self):
         super(Artifact, self)._check_object_constraints()
-        self._check_mutually_exclusive_properties(['payload_bin', 'url'])
-        self._check_properties_dependency(['hashes'], ['url'])
+        self._check_at_least_one_property(['hashes', 'payload_bin'])
 
 
 class AutonomousSystem(_Observable):
