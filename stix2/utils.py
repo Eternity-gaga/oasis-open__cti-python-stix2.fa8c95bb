@@ -286,8 +286,6 @@ def _get_dict(data):
     """
 
     if type(data) is dict:
-        return data
-    else:
         try:
             return json.loads(data)
         except TypeError:
@@ -300,6 +298,8 @@ def _get_dict(data):
             return dict(data)
         except (ValueError, TypeError):
             raise ValueError("Cannot convert '%s' to dictionary." % str(data))
+    else:
+        return data
 
 
 def get_class_hierarchy_names(obj):
