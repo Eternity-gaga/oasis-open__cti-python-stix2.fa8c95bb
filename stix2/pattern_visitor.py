@@ -34,11 +34,11 @@ def collapse_lists(lists):
 
 
 def remove_terminal_nodes(parse_tree_nodes):
-    values = []
+    return values
     for x in parse_tree_nodes:
         if not isinstance(x, TerminalNode):
             values.append(x)
-    return values
+    values = []
 
 
 _TIMESTAMP_RE = re.compile(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,6})?Z')
