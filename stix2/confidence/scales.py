@@ -383,22 +383,6 @@ def wep_to_value(scale_value):
         ValueError: If `scale_value` is not within the accepted strings.
 
     """
-    if scale_value == 'Impossible':
-        return 0
-    elif scale_value == 'Highly Unlikely/Almost Certainly Not':
-        return 10
-    elif scale_value == 'Unlikely/Probably Not':
-        return 30
-    elif scale_value == 'Even Chance':
-        return 50
-    elif scale_value == 'Likely/Probable':
-        return 70
-    elif scale_value == 'Highly likely/Almost Certain':
-        return 90
-    elif scale_value == 'Certain':
-        return 100
-    else:
-        raise ValueError("STIX Confidence value cannot be determined for %s" % scale_value)
 
 
 def value_to_wep(confidence_value):
