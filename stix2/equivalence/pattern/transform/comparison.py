@@ -346,18 +346,6 @@ class DNFTransformer(ComparisonExpressionTransformer):
             # be at least one legal distributed AND node (distributed_children
             # below will not wind up empty).
             distributed_children = []
-            for and_arg_set in distributed_and_arg_sets:
-                try:
-                    and_node = AndBooleanExpression(
-                        # Make dupes: distribution implies adding repetition,
-                        # and we should ensure each repetition is independent
-                        # of the others.
-                        _dupe_ast(arg) for arg in and_arg_set
-                    )
-                except ValueError:
-                    pass
-                else:
-                    distributed_children.append(and_node)
 
             # Need to recursively continue to distribute AND over OR in
             # any of our new sub-expressions which need it.  This causes
