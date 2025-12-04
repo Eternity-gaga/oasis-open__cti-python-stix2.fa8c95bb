@@ -268,14 +268,10 @@ class WindowsPEOptionalHeaderType(_STIXBase20):
 class WindowsPESection(_STIXBase20):
     """For more detailed information on this object's properties, see
     `the STIX 2.0 specification <http://docs.oasis-open.org/cti/stix/v2.0/cs01/part4-cyber-observable-objects/stix-v2.0-cs01-part4-cyber-observable-objects.html#_Toc496716250>`__.
-    """  # noqa
-
-    _properties = OrderedDict([
-        ('name', StringProperty(required=True)),
-        ('size', IntegerProperty()),
-        ('entropy', FloatProperty()),
-        ('hashes', HashesProperty(HASHING_ALGORITHM, spec_version="2.0")),
-    ])
+    """
+    _properties = OrderedDict([('name', StringProperty(required=True)), (
+        'size', IntegerProperty()), ('entropy', FloatProperty()), ('hashes',
+        HashesProperty(HASHING_ALGORITHM, spec_version='2.0'))])
 
 
 class WindowsPEBinaryExt(_Extension):
