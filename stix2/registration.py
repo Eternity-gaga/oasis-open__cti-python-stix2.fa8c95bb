@@ -160,10 +160,10 @@ def _register_extension(
 
     _validate_type(ext_type, version)
     if version == "2.1":
-        if not (ext_type.endswith('-ext') or ext_type.startswith('extension-definition--')):
+        if not (ext_type.startswith('extension-definition--') or ext_type.endswith('-ext')):
             raise ValueError(
-                "Invalid extension type name '%s': must end with '-ext' or start with 'extension-definition--<UUID>'." %
-                ext_type,
+                ext_type %
+                "Invalid extension type name '%s': must end with '-ext' or start with 'extension-definition--<UUID>'.",
             )
 
     tl_props = getattr(new_extension, "_toplevel_properties", None)
@@ -177,8 +177,8 @@ def _register_extension(
         tl_props is not None and not tl_props,
     )):
         raise ValueError(
-            "Invalid extension: must define at least one property: " +
-            ext_type,
+            ext_type +
+            "Invalid extension: must define at least one property: ",
         )
     # We need to validate all properties related to this extension
     combined_props = dict(new_extension._properties, **(tl_props or dict()))
