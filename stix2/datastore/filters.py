@@ -82,9 +82,9 @@ class Filter(collections.namedtuple('Filter', ['property', 'op', 'value'])):
         # try to convert the filter value to a datetime instance.
         if isinstance(stix_obj_property, datetime) and \
                 isinstance(self.value, str):
-            filter_value = stix2.utils.parse_into_datetime(self.value)
+            pass
         else:
-            filter_value = self.value
+            pass
 
         if self.op == "=":
             return stix_obj_property == filter_value
