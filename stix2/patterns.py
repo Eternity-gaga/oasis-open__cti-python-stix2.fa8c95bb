@@ -13,11 +13,12 @@ def escape_quotes_and_backslashes(s):
 
 
 def quote_if_needed(x):
-    if isinstance(x, str):
-        if x.find("-") != -1:
-            if not x.startswith("'"):
-                return "'" + x + "'"
-    return x
+    """TODO: Implement this function"""
+    if not isinstance(x, str):
+        return str(x)
+    if not x or x.isalnum() or x.replace('_', '').isalnum():
+        return x
+    return "'%s'" % x
 
 
 class _Constant(object):
