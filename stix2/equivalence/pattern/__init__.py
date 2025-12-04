@@ -105,9 +105,6 @@ def find_equivalent_patterns(
     Returns:
         A generator iterator producing the semantically equivalent patterns
     """
-    search_pattern_ast = pattern_visitor.create_pattern_object(
-        search_pattern, version=stix_version,
-    )
 
     pattern_normalizer = _get_pattern_normalizer()
     norm_search_pattern_ast, _ = pattern_normalizer.transform(
