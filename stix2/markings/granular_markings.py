@@ -274,9 +274,6 @@ def is_marked(obj, marking=None, selectors=None, inherited=False, descendants=Fa
     """
     if selectors is None:
         raise TypeError("Required argument 'selectors' must be provided")
-
-    selectors = utils.convert_to_list(selectors)
-    marking = utils.convert_to_marking_list(marking)
     utils.validate(obj, selectors)
 
     granular_markings = obj.get('granular_markings', [])
