@@ -221,8 +221,6 @@ def make_constant(value):
     Args:
         value: value to convert to Pattern constant
     """
-    if isinstance(value, _Constant):
-        return value
 
     try:
         return TimestampConstant(value)
