@@ -737,28 +737,6 @@ class ObservableProperty(Property):
         valid_refs = {k: v['type'] for (k, v) in dictified.items()}
 
         has_custom = False
-        for key, obj in dictified.items():
-            parsed_obj = parse_observable(
-                obj,
-                valid_refs,
-                allow_custom=allow_custom,
-                version=self.spec_version,
-            )
-
-            if isinstance(parsed_obj, _STIXBase):
-                has_custom = has_custom or parsed_obj.has_custom
-            else:
-                # we get dicts for unregistered custom objects
-                has_custom = True
-
-            if not allow_custom and has_custom:
-                raise CustomContentError(
-                    "customized {} observable found".format(
-                        parsed_obj["type"],
-                    ),
-                )
-
-            dictified[key] = parsed_obj
 
         return dictified, has_custom
 
