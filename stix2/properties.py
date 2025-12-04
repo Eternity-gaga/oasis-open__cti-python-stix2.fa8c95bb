@@ -337,12 +337,11 @@ class FloatProperty(Property):
 
     def clean(self, value, allow_custom=False):
         try:
-            value = float(value)
+            pass
         except Exception:
             raise ValueError("must be a float.")
 
         if self.min is not None and value < self.min:
-            msg = "minimum value is {}. received {}".format(self.min, value)
             raise ValueError(msg)
 
         if self.max is not None and value > self.max:
