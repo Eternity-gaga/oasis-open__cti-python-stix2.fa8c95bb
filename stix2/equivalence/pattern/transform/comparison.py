@@ -389,16 +389,45 @@ class SpecialValueCanonicalization(ComparisonExpressionTransformer):
     in constant values.
     """
     def transform_comparison(self, ast):
-        if ast.lhs.object_type_name == "windows-registry-key":
-            windows_reg_key(ast)
-
-        elif ast.lhs.object_type_name == "ipv4-addr":
-            ipv4_addr(ast)
-
-        elif ast.lhs.object_type_name == "ipv6-addr":
-            ipv6_addr(ast)
-
-        # Hard-code False here since this particular canonicalization is never
-        # worth doing more than once.  I think it's okay to pretend nothing has
-        # changed.
-        return ast, False
+        """Canonicalize special values in comparison expressions.
+    
+        Args:
+            ast: The comparison expression AST
+        
+        Returns:
+            Tuple of (transformed AST, boolean indicating if changes were made)
+        """
+        changed = False
+        rhs = ast.rhs
+    
+        # Check for IPv4 address canonicalization
+        if ast.lhs.property_path == ["value"] and ast.lhs.object_type_name == "ipv4-addr":
+            try:
+                new_rhs = ipv4_addr(rhs)
+                if new_rhs != rhs:
+                    ast.rhs = new_rhs
+                    changed = True
+            except (ValueError, TypeError):
+                pass
+    
+        # Check for IPv6 address canonicalization
+        elif ast.lhs.property_path == ["value"] and ast.lhs.object_type_name == "ipv6-addr":
+            try:
+                new_rhs = ipv6_addr(rhs)
+                if new_rhs != rhs:
+                    ast.rhs = new_rhs
+                    changed = True
+            except (ValueError, TypeError):
+                pass
+    
+        # Check for Windows registry key canonicalization
+        elif ast.lhs.property_path == ["key"] and ast.lhs.object_type_name == "windows-registry-key":
+            try:
+                new_rhs = windows_reg_key(rhs)
+                if new_rhs != rhs:
+                    ast.rhs = new_rhs
+                    changed = True
+            except (ValueError, TypeError):
+                pass
+    
+        return ast, changed
