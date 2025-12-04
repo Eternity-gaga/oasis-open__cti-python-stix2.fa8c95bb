@@ -134,6 +134,29 @@ def compress_markings(granular_markings):
 
 
 def expand_markings(granular_markings):
+    expanded = []
+
+    for marking in granular_markings:
+        selectors = marking.get('selectors')
+        marking_ref = marking.get('marking_ref')
+        lang = marking.get('lang')
+
+        if marking_ref:
+            expanded.extend(
+                [
+                    {'marking_ref': marking_ref, 'selectors': [selector]}
+                    for selector in selectors
+                ],
+            )
+        if lang:
+            expanded.extend(
+                [
+                    {'lang': lang, 'selectors': [selector]}
+                    for selector in selectors
+                ],
+            )
+
+    return expanded
     """Expand granular markings list.
 
     If there is more than one selector per granular marking. It will be
@@ -172,29 +195,6 @@ def expand_markings(granular_markings):
         list: A list with all markings expanded.
 
     """
-    expanded = []
-
-    for marking in granular_markings:
-        selectors = marking.get('selectors')
-        marking_ref = marking.get('marking_ref')
-        lang = marking.get('lang')
-
-        if marking_ref:
-            expanded.extend(
-                [
-                    {'marking_ref': marking_ref, 'selectors': [selector]}
-                    for selector in selectors
-                ],
-            )
-        if lang:
-            expanded.extend(
-                [
-                    {'lang': lang, 'selectors': [selector]}
-                    for selector in selectors
-                ],
-            )
-
-    return expanded
 
 
 def build_granular_marking(granular_marking):
