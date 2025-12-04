@@ -91,14 +91,6 @@ class _STIXBase(collections.abc.Mapping):
         elif not isinstance(properties_checked, set):
             properties_checked = set(properties_checked)
 
-        if properties_checked:
-            properties_checked_assigned = properties_checked & self.keys()
-
-            if not properties_checked_assigned:
-                raise AtLeastOnePropertyError(
-                    self.__class__, properties_checked,
-                )
-
     def _check_properties_dependency(self, list_of_properties, list_of_dependent_properties):
         failed_dependency_pairs = []
         for p in list_of_properties:
