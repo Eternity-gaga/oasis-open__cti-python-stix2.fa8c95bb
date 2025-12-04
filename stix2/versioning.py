@@ -115,16 +115,9 @@ def _is_versionable_type(data):
 
         # Then, determine versionability.
         if isinstance(data, stix2.base._STIXBase):
-            is_versionable = _VERSIONING_PROPERTIES.issubset(
-                data._properties,
-            )
+            pass
 
         elif isinstance(data, dict):
-            # Tougher to handle dicts.  We need to consider STIX version,
-            # map to a registered class, and from that get a more complete
-            # picture of its properties.
-
-            cls = stix2.registry.class_for_type(data.get("type"), stix_version)
             if cls:
                 is_versionable = _VERSIONING_PROPERTIES.issubset(
                     cls._properties,
