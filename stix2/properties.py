@@ -171,9 +171,21 @@ class Property(object):
     """
 
     def _default_clean(self, value, allow_custom=False):
+        """Default clean implementation for properties with fixed values.
+    
+        Args:
+            value: The value to check against the fixed value
+            allow_custom: Whether to allow custom values (ignored for fixed values)
+        
+        Returns:
+            Tuple of (fixed_value, False) since fixed values can't be customized
+        
+        Raises:
+            ValueError: If the provided value doesn't match the fixed value
+        """
         if value != self._fixed_value:
-            raise ValueError("must equal '{}'.".format(self._fixed_value))
-        return value, False
+            raise ValueError("Value must be '{}'".format(self._fixed_value))
+        return self._fixed_value, False
 
     def __init__(self, required=False, fixed=None, default=None):
         self.required = required
