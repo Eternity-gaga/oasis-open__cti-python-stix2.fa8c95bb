@@ -164,40 +164,56 @@ class EmailMessage(_Observable):
     """For more detailed information on this object's properties, see
     `the STIX 2.1 specification <https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_grboc7sq5514>`__.
     """
-
     _type = 'email-message'
-    _properties = OrderedDict([
-        ('type', TypeProperty(_type, spec_version='2.1')),
-        ('spec_version', StringProperty(fixed='2.1')),
-        ('id', IDProperty(_type, spec_version='2.1')),
-        ('is_multipart', BooleanProperty(required=True)),
-        ('date', TimestampProperty()),
-        ('content_type', StringProperty()),
-        ('from_ref', ReferenceProperty(valid_types='email-addr', spec_version='2.1')),
-        ('sender_ref', ReferenceProperty(valid_types='email-addr', spec_version='2.1')),
-        ('to_refs', ListProperty(ReferenceProperty(valid_types='email-addr', spec_version='2.1'))),
-        ('cc_refs', ListProperty(ReferenceProperty(valid_types='email-addr', spec_version='2.1'))),
-        ('bcc_refs', ListProperty(ReferenceProperty(valid_types='email-addr', spec_version='2.1'))),
-        ('message_id', StringProperty()),
-        ('subject', StringProperty()),
-        ('received_lines', ListProperty(StringProperty)),
-        ('additional_header_fields', DictionaryProperty(spec_version='2.1')),
-        ('body', StringProperty()),
-        ('body_multipart', ListProperty(EmbeddedObjectProperty(type=EmailMIMEComponent))),
-        ('raw_email_ref', ReferenceProperty(valid_types='artifact', spec_version='2.1')),
-        ('object_marking_refs', ListProperty(ReferenceProperty(valid_types='marking-definition', spec_version='2.1'))),
-        ('granular_markings', ListProperty(GranularMarking)),
-        ('defanged', BooleanProperty(default=lambda: False)),
-        ('extensions', ExtensionsProperty(spec_version='2.1')),
-    ])
-    _id_contributing_properties = ["from_ref", "subject", "body"]
+    _properties = OrderedDict([('type', TypeProperty(_type, spec_version=
+        '2.1')), ('spec_version', StringProperty(fixed='2.1')), ('id',
+        IDProperty(_type, spec_version='2.1')), ('is_multipart',
+        BooleanProperty(required=True)), ('date', TimestampProperty()), (
+        'content_type', StringProperty()), ('from_ref', ReferenceProperty(
+        valid_types='email-addr', spec_version='2.1')), ('sender_ref',
+        ReferenceProperty(valid_types='email-addr', spec_version='2.1')), (
+        'to_refs', ListProperty(ReferenceProperty(valid_types='email-addr',
+        spec_version='2.1'))), ('cc_refs', ListProperty(ReferenceProperty(
+        valid_types='email-addr', spec_version='2.1'))), ('bcc_refs',
+        ListProperty(ReferenceProperty(valid_types='email-addr',
+        spec_version='2.1'))), ('message_id', StringProperty()), ('subject',
+        StringProperty()), ('received_lines', ListProperty(StringProperty)),
+        ('additional_header_fields', DictionaryProperty(spec_version='2.1')
+        ), ('body', StringProperty()), ('body_multipart', ListProperty(
+        EmbeddedObjectProperty(type=EmailMIMEComponent))), ('raw_email_ref',
+        ReferenceProperty(valid_types='artifact', spec_version='2.1')), (
+        'object_marking_refs', ListProperty(ReferenceProperty(valid_types=
+        'marking-definition', spec_version='2.1'))), ('granular_markings',
+        ListProperty(GranularMarking)), ('defanged', BooleanProperty(
+        default=lambda : False)), ('extensions', ExtensionsProperty(
+        spec_version='2.1'))])
+    _id_contributing_properties = ['from_ref', 'subject', 'body']
 
     def _check_object_constraints(self):
         super(EmailMessage, self)._check_object_constraints()
-        self._check_properties_dependency(['is_multipart'], ['body_multipart'])
-        if self.get('is_multipart') is True and self.get('body'):
-            # 'body' MAY only be used if is_multipart is false.
-            raise DependentPropertiesError(self.__class__, [('is_multipart', 'body')])
+        
+        is_multipart = self.get('is_multipart')
+        body = self.get('body')
+        body_multipart = self.get('body_multipart')
+        
+        # Check multipart constraints
+        if is_multipart:
+            if body:
+                raise ValueError("If is_multipart is True, body must not be present")
+            if not body_multipart:
+                raise ValueError("If is_multipart is True, body_multipart must be present")
+        else:
+            if body_multipart:
+                raise ValueError("If is_multipart is False, body_multipart must not be present")
+        
+        # Check at least one of the main properties is present
+        main_properties = [
+            'from_ref', 'sender_ref', 'to_refs', 'cc_refs', 'bcc_refs',
+            'subject', 'received_lines', 'additional_header_fields',
+            'body', 'body_multipart', 'raw_email_ref'
+        ]
+        if not any(self.get(prop) for prop in main_properties):
+            raise AtLeastOnePropertyError(main_properties)
 
 
 class ArchiveExt(_Extension):
