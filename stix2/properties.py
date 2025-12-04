@@ -230,9 +230,6 @@ class ListProperty(Property):
         except TypeError:
             raise ValueError("must be an iterable.")
 
-        if isinstance(value, (_STIXBase, str)):
-            value = [value]
-
         result = []
         has_custom = False
         if isinstance(self.contained, Property):
