@@ -440,47 +440,31 @@ class DNFTransformer(ObservationExpressionTransformer):
     """
 
     def __transform(self, ast):
-
-        # If no OR children, nothing to do
-        if any(
-            isinstance(child, OrObservationExpression)
-            for child in ast.operands
-        ):
-            # When we distribute FOLLOWEDBY over OR, it is important to
-            # preserve the original FOLLOWEDBY order!  We don't need to do that
-            # for AND, but we do it anyway because it doesn't hurt, and we can
-            # use the same code for both.
-            iterables = []
-            for child in ast.operands:
-                if isinstance(child, OrObservationExpression):
-                    iterables.append(child.operands)
-                else:
-                    iterables.append((child,))
-
-            root_type = type(ast)  # will be AST class for AND or FOLLOWEDBY
-            distributed_children = [
-                root_type([
-                    _dupe_ast(sub_ast) for sub_ast in itertools.chain(
-                        prod_seq,
-                    )
-                ])
-                for prod_seq in itertools.product(*iterables)
-            ]
-
-            # Need to recursively continue to distribute AND/FOLLOWEDBY over OR
-            # in any of our new sub-expressions which need it.
-            distributed_children = [
-                self.transform(child)[0] for child in distributed_children
-            ]
-
-            result = OrObservationExpression(distributed_children)
-            changed = True
-
-        else:
-            result = ast
-            changed = False
-
-        return result, changed
+        changed = False
+        new_operands = []
+        
+        for i, operand in enumerate(ast.operands):
+            if isinstance(operand, OrObservationExpression):
+                changed = True
+                # Distribute current operation over the OR
+                distributed = []
+                for or_operand in operand.operands:
+                    new_ast = _dupe_ast(ast)
+                    new_ast.operands = [or_operand if j == i else _dupe_ast(op) 
+                                       for j, op in enumerate(ast.operands)]
+                    distributed.append(new_ast)
+                
+                # Create new OR with distributed terms
+                new_or = OrObservationExpression(distributed)
+                return new_or, True
+            else:
+                new_operands.append(operand)
+        
+        if not changed:
+            return ast, False
+        
+        ast.operands = new_operands
+        return ast, changed
 
     def transform_and(self, ast):
         return self.__transform(ast)
