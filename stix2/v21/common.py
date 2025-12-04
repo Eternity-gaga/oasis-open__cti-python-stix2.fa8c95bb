@@ -232,13 +232,6 @@ class MarkingDefinition(_STIXBase21, _MarkingsMixin):
         definition_type = self.get("definition_type")
         extensions = self.get("extensions")
 
-        if not (definition_type and definition) and not extensions:
-            raise PropertyPresenceError(
-                "MarkingDefinition objects must have the properties "
-                "'definition_type' and 'definition' if 'extensions' is not present",
-                MarkingDefinition,
-            )
-
         check_tlp_marking(self, '2.1')
 
     def serialize(self, pretty=False, include_optional_defaults=False, **kwargs):
