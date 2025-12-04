@@ -454,12 +454,6 @@ class _Observable(_STIXBase):
 
                 json_serializable_object[key] = serializable_value
 
-        if json_serializable_object:
-
-            data = canonicalize(json_serializable_object, utf8=False)
-            uuid_ = uuid.uuid5(SCO_DET_ID_NAMESPACE, data)
-            id_ = "{}--{}".format(self._type, str(uuid_))
-
         return id_
 
 
