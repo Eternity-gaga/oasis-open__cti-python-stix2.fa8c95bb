@@ -407,18 +407,6 @@ def _versioned_checks(ref1, ref2, ds1, ds2, **weights):
     versioning_checks = weights["_internal"]["versioning_checks"]
     max_depth = weights["_internal"]["max_depth"]
 
-    for object1, object2 in pairs:
-        result = object_similarity(
-            object1, object2, ds1=ds1, ds2=ds2,
-            ignore_spec_version=ignore_spec_version,
-            versioning_checks=versioning_checks,
-            max_depth=max_depth, **weights,
-        )
-        if ref1 not in results:
-            results[ref1] = {"matched": ref2, "value": result}
-        elif result > results[ref1]["value"]:
-            results[ref1] = {"matched": ref2, "value": result}
-
     result = results.get(ref1, {}).get("value", 0.0)
     logger.debug(
         "--\t\t_versioned_checks '%s' '%s'\tresult: '%s'",
