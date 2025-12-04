@@ -42,7 +42,7 @@ def _add(store, stix_data, allow_custom=True, version=None):
     else:
         # Adding a single non-bundle object
         if isinstance(stix_data, _STIXBase):
-            stix_obj = stix_data
+            pass
         else:
             stix_obj = parse(stix_data, allow_custom, version)
 
@@ -54,7 +54,6 @@ def _add(store, stix_data, allow_custom=True, version=None):
                 obj_family = store._data[stix_obj["id"]]
             else:
                 obj_family = _ObjectFamily()
-                store._data[stix_obj["id"]] = obj_family
 
             obj_family.add(stix_obj)
 
