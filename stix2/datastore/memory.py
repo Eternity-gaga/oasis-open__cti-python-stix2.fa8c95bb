@@ -176,13 +176,6 @@ class MemorySink(DataSink):
         super(MemorySink, self).__init__()
         self.allow_custom = allow_custom
 
-        if _store:
-            self._data = stix_data
-        else:
-            self._data = {}
-            if stix_data:
-                _add(self, stix_data, allow_custom, version)
-
     def add(self, stix_data, version=None):
         _add(self, stix_data, self.allow_custom, version)
     add.__doc__ = _add.__doc__
