@@ -150,10 +150,6 @@ def ipv4_addr(comp_expr):
                 # illegal prefix size
                 return
 
-            if prefix_size < 0 or prefix_size > 32:
-                # illegal prefix size
-                return
-
         if not is_cidr or prefix_size == 32:
             # If a CIDR with prefix size 32, drop the prefix size since it's
             # redundant.  Run the address bytes through inet_ntoa() in case it
