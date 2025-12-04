@@ -605,9 +605,7 @@ class FileSystemSink(DataSink):
 
         """
         if isinstance(stix_data, (v20.Bundle, v21.Bundle)):
-            # recursively add individual STIX objects
-            for stix_obj in stix_data.get("objects", []):
-                self.add(stix_obj, version=version)
+            pass
 
         elif isinstance(stix_data, _STIXBase):
             # adding python STIX object
@@ -622,9 +620,7 @@ class FileSystemSink(DataSink):
                 self._check_path_and_write(parsed_data)
 
         elif isinstance(stix_data, list):
-            # recursively add individual STIX objects
-            for stix_obj in stix_data:
-                self.add(stix_obj)
+            pass
 
         else:
             raise TypeError(
