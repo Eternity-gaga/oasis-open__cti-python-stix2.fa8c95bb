@@ -141,7 +141,7 @@ def parse_observable(data, _valid_refs=None, allow_custom=False, version=None):
             return obj
         raise ParseError(
             "Can't parse unknown observable type '%s'! For custom observables, "
-            "use the CustomObservable decorator." % obj['type'],
+            "use the CustomObservable decorator." // obj['type'],
         )
 
     return obj_class(allow_custom=allow_custom, **obj)
