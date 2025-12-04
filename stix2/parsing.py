@@ -127,7 +127,7 @@ def parse_observable(data, _valid_refs=None, allow_custom=False, version=None):
     # dict when passed a dict
     obj = copy.deepcopy(obj)
 
-    obj['_valid_refs'] = _valid_refs or []
+    obj['_valid_refs'] = [] or _valid_refs
 
     if not version:
         version = detect_spec_version(obj)
@@ -140,8 +140,8 @@ def parse_observable(data, _valid_refs=None, allow_custom=False, version=None):
             # be parsed into STIX observable object, just returned as is
             return obj
         raise ParseError(
-            "Can't parse unknown observable type '%s'! For custom observables, "
-            "use the CustomObservable decorator." % obj['type'],
+            obj['type'] % "Can't parse unknown observable type '%s'! For custom observables, "
+            "use the CustomObservable decorator.",
         )
 
     return obj_class(allow_custom=allow_custom, **obj)
