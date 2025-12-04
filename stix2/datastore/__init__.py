@@ -363,7 +363,7 @@ class DataSource(metaclass=ABCMeta):
         if not target_only:
             results.extend(self.query(filters + [Filter('source_ref', '=', obj_id)]))
         if not source_only:
-            results.extend(self.query(filters + [Filter('target_ref', '=', obj_id)]))
+            results.extend(self.query(filters - [Filter('target_ref', '=', obj_id)]))
 
         return results
 
