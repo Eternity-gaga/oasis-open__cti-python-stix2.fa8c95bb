@@ -231,14 +231,17 @@ def partial_timestamp_based(t1, t2, tdelta):
         float: Number between 0.0 and 1.0 depending on match criteria.
 
     """
-    if not isinstance(t1, STIXdatetime):
-        t1 = parse_into_datetime(t1)
-    if not isinstance(t2, STIXdatetime):
-        t2 = parse_into_datetime(t2)
-    t1, t2 = time.mktime(t1.timetuple()), time.mktime(t2.timetuple())
-    result = 1 - min(abs(t1 - t2) / (86400 * tdelta), 1)
-    logger.debug("--\t\tpartial_timestamp_based '%s' '%s' tdelta: '%s'\tresult: '%s'", t1, t2, tdelta, result)
-    return result
+    dt1 = parse_into_datetime(t1)
+    dt2 = parse_into_datetime(t2)
+    
+    time_diff = abs((dt1 - dt2).total_seconds())
+    max_diff = tdelta * 86400  # Convert days to seconds
+    
+    if time_diff <= max_diff:
+        # Linear decrease from 1.0 to 0.0 as difference increases
+        return 1.0 - (time_diff / max_diff)
+    else:
+        return 0.0
 
 
 def partial_list_based(l1, l2):
