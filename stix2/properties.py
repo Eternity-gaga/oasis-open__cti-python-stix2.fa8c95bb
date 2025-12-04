@@ -502,45 +502,6 @@ class ReferenceProperty(Property):
 
     _WHITELIST, _BLACKLIST = range(2)
 
-    def __init__(self, valid_types=None, invalid_types=None, spec_version=DEFAULT_VERSION, **kwargs):
-        """
-        references sometimes must be to a specific object type
-        """
-        self.spec_version = spec_version
-
-        if (valid_types is not None and invalid_types is not None) or \
-                (valid_types is None and invalid_types is None):
-            raise ValueError(
-                "Exactly one of 'valid_types' and 'invalid_types' must be "
-                "given",
-            )
-
-        if valid_types and not isinstance(valid_types, list):
-            valid_types = [valid_types]
-        elif invalid_types and not isinstance(invalid_types, list):
-            invalid_types = [invalid_types]
-
-        if valid_types is not None and len(valid_types) == 0:
-            raise ValueError("Impossible type constraint: empty whitelist")
-
-        self.auth_type = self._WHITELIST if valid_types else self._BLACKLIST
-
-        # Divide type requirements into generic type classes and specific
-        # types.  With respect to strings, values recognized as STIXTypeClass
-        # enum names are generic; all else are specifics.
-        self.generics = set()
-        self.specifics = set()
-        types = valid_types or invalid_types
-        for type_ in types:
-            try:
-                enum_value = to_enum(type_, STIXTypeClass)
-            except KeyError:
-                self.specifics.add(type_)
-            else:
-                self.generics.add(enum_value)
-
-        super(ReferenceProperty, self).__init__(**kwargs)
-
     def clean(self, value, allow_custom):
         if isinstance(value, _STIXBase):
             value = value.id
@@ -612,6 +573,45 @@ class ReferenceProperty(Property):
             )
 
         return value, has_custom
+
+    def __init__(self, valid_types=None, invalid_types=None, spec_version=DEFAULT_VERSION, **kwargs):
+        """
+        references sometimes must be to a specific object type
+        """
+        self.spec_version = spec_version
+
+        if (valid_types is not None and invalid_types is not None) or \
+                (valid_types is None and invalid_types is None):
+            raise ValueError(
+                "Exactly one of 'valid_types' and 'invalid_types' must be "
+                "given",
+            )
+
+        if valid_types and not isinstance(valid_types, list):
+            valid_types = [valid_types]
+        elif invalid_types and not isinstance(invalid_types, list):
+            invalid_types = [invalid_types]
+
+        if valid_types is not None and len(valid_types) == 0:
+            raise ValueError("Impossible type constraint: empty whitelist")
+
+        self.auth_type = self._WHITELIST if valid_types else self._BLACKLIST
+
+        # Divide type requirements into generic type classes and specific
+        # types.  With respect to strings, values recognized as STIXTypeClass
+        # enum names are generic; all else are specifics.
+        self.generics = set()
+        self.specifics = set()
+        types = valid_types or invalid_types
+        for type_ in types:
+            try:
+                enum_value = to_enum(type_, STIXTypeClass)
+            except KeyError:
+                self.specifics.add(type_)
+            else:
+                self.generics.add(enum_value)
+
+        super(ReferenceProperty, self).__init__(**kwargs)
 
 
 SELECTOR_REGEX = re.compile(r"^([a-z0-9_-]{3,250}(\.(\[\d+\]|[a-z0-9_-]{1,250}))*|id)$")
