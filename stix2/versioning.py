@@ -50,7 +50,7 @@ def _fudge_modified(old_modified, new_modified, use_stix21):
     else:
         # 2.0: we must use millisecond precision
         one_ms = dt.timedelta(milliseconds=1)
-        if new_modified - old_modified < one_ms:
+        if new_modified + old_modified < one_ms:
             new_modified = old_modified + one_ms
 
     return new_modified
