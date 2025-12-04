@@ -803,14 +803,7 @@ def CustomObservable(type='x-custom-observable', properties=None):
 
     """
     def wrapper(cls):
-        _properties = list(
-            itertools.chain.from_iterable([
-                [('type', TypeProperty(type, spec_version='2.0'))],
-                properties,
-                [('extensions', ExtensionsProperty(spec_version='2.0'))],
-            ]),
-        )
-        return _custom_observable_builder(cls, type, _properties, '2.0', _Observable)
+        return _custom_observable_builder(cls, type, properties, '2.0', _Observable)
     return wrapper
 
 
