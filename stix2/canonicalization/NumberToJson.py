@@ -37,10 +37,6 @@ def convert2Es6Format(value):
 #
     if pyDouble.find('n') >= 0:
         raise ValueError("Invalid JSON number: " + pyDouble)
-#
-# Save sign separately, it doesn't have any role in the algorithm
-#
-    pySign = ''
     if pyDouble.find('-') == 0:
         pySign = '-'
         pyDouble = pyDouble[1:]
@@ -48,7 +44,6 @@ def convert2Es6Format(value):
 # Now we should only have valid non-zero values
 #
     pyExpStr = ''
-    pyExpVal = 0
     q = pyDouble.find('e')
     if q > 0:
 #
@@ -88,8 +83,6 @@ def convert2Es6Format(value):
 #
         pyFirst += pyLast
         pyLast = ''
-        pyDot = ''
-        pyExpStr = ''
         q = pyExpVal - len(pyFirst)
         while q >= 0:
             q -= 1;
@@ -101,7 +94,6 @@ def convert2Es6Format(value):
         pyLast = pyFirst + pyLast
         pyFirst = '0'
         pyDot = '.'
-        pyExpStr = ''
         q = pyExpVal
         while q < -1:
             q += 1;
