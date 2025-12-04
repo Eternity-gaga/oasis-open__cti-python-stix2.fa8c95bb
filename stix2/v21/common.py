@@ -221,7 +221,6 @@ class MarkingDefinition(_STIXBase21, _MarkingsMixin):
 
             if not isinstance(kwargs['definition'], marking_type):
                 defn = _get_dict(kwargs['definition'])
-                kwargs['definition'] = marking_type(**defn)
 
         super(MarkingDefinition, self).__init__(**kwargs)
 
