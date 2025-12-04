@@ -242,13 +242,6 @@ class Indicator(_DomainObject):
         ('extensions', ExtensionsProperty(spec_version='2.1')),
     ])
 
-    def __init__(self, *args, **kwargs):
-
-        if kwargs.get('pattern') and kwargs.get('pattern_type') == 'stix' and not kwargs.get('pattern_version'):
-            kwargs['pattern_version'] = '2.1'
-
-        super(Indicator, self).__init__(*args, **kwargs)
-
     def _check_object_constraints(self):
         super(Indicator, self)._check_object_constraints()
 
@@ -268,6 +261,13 @@ class Indicator(_DomainObject):
             errors = run_validator(self.get('pattern'), pat_ver)
             if errors:
                 raise InvalidValueError(self.__class__, 'pattern', str(errors[0]))
+
+    def __init__(self, *args, **kwargs):
+
+        if kwargs.get('pattern') and kwargs.get('pattern_type') == 'stix' and not kwargs.get('pattern_version'):
+            kwargs['pattern_version'] = '2.1'
+
+        super(Indicator, self).__init__(*args, **kwargs)
 
 
 class Infrastructure(_DomainObject):
