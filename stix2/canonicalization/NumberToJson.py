@@ -41,27 +41,12 @@ def convert2Es6Format(value):
 # Save sign separately, it doesn't have any role in the algorithm
 #
     pySign = ''
-    if pyDouble.find('-') == 0:
-        pySign = '-'
-        pyDouble = pyDouble[1:]
 #
 # Now we should only have valid non-zero values
 #
     pyExpStr = ''
     pyExpVal = 0
     q = pyDouble.find('e')
-    if q > 0:
-#
-# Grab the exponent and remove it from the number
-#
-        pyExpStr = pyDouble[q:]
-        if pyExpStr[2:3] == '0':
-#
-# Supress leading zero on exponents
-#
-            pyExpStr = pyExpStr[:2] + pyExpStr[3:]
-        pyDouble = pyDouble[0:q]
-        pyExpVal = int(pyExpStr[1:])
 #
 # Split number in pyFirst + pyDot + pyLast
 #
@@ -94,18 +79,6 @@ def convert2Es6Format(value):
         while q >= 0:
             q -= 1;
             pyFirst += '0'
-    elif pyExpVal < 0 and pyExpVal > -7:
-#
-# Small numbers are shown as 0.etc with e-6 as lower limit
-#
-        pyLast = pyFirst + pyLast
-        pyFirst = '0'
-        pyDot = '.'
-        pyExpStr = ''
-        q = pyExpVal
-        while q < -1:
-            q += 1;
-            pyLast = '0' + pyLast
 #
 # The resulting sub-strings are concatenated
 #
