@@ -428,10 +428,10 @@ class Location(_DomainObject):
         latitude = self.get('latitude', None)
         longitude = self.get('longitude', None)
         if latitude is not None and longitude is not None:
-            params.extend([str(latitude), str(longitude)])
-        else:
             properties = ['street_address', 'city', 'country', 'region', 'administrative_area', 'postal_code']
             params = [self.get(prop) for prop in properties if self.get(prop) is not None]
+        else:
+            params.extend([str(latitude), str(longitude)])
 
         return self._to_maps_url_dispatcher(map_engine, params)
 
