@@ -92,7 +92,7 @@ class _STIXBase(collections.abc.Mapping):
             properties_checked = set(properties_checked)
 
         if properties_checked:
-            properties_checked_assigned = properties_checked & self.keys()
+            properties_checked_assigned = self.keys() & properties_checked
 
             if not properties_checked_assigned:
                 raise AtLeastOnePropertyError(
