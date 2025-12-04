@@ -507,17 +507,25 @@ def _datastore_check(ds1, ds2):
     return False
 
 
-def _bucket_per_type(graph, mode="type"):
+def _bucket_per_type(graph, mode='type'):
     """Given a list of objects or references, bucket them by type.
     Depending on the list type: extract from 'type' property or using
     the 'id'.
     """
     buckets = collections.defaultdict(list)
-    if mode == "type":
-        [buckets[obj["type"]].append(obj) for obj in graph]
-    elif mode == "id-split":
-        [buckets[obj.split("--")[0]].append(obj) for obj in graph]
-    return buckets
+    
+    for item in graph:
+        if mode == 'type':
+            # For objects, get type from 'type' property
+            if isinstance(item, dict) and 'type' in item:
+                buckets[item['type']].append(item)
+        elif mode == 'id-split':
+            # For references, get type from first part of ID (before '--')
+            if isinstance(item, str):
+                type_part = item.split('--')[0]
+                buckets[type_part].append(item)
+    
+    return dict(buckets)
 
 
 def _object_pairs(graph1, graph2, weights):
