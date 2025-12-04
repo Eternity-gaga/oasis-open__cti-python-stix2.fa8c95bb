@@ -303,26 +303,25 @@ class MemorySource(DataSource):
             (list): list of STIX objects that have the supplied ID.
 
         """
-        results = []
+        stix_objs = []
+
         mapped_value = self._data.get(stix_id)
         if mapped_value:
             if isinstance(mapped_value, _ObjectFamily):
-                stix_objs_to_filter = mapped_value.all_versions.values()
+                stix_objs = list(mapped_value.all_versions.values())
             else:
-                stix_objs_to_filter = [mapped_value]
+                stix_objs = [mapped_value]
 
+        if stix_objs:
             all_filters = list(
                 itertools.chain(
                     _composite_filters or [],
                     self.filters,
                 ),
             )
+            stix_objs = list(apply_common_filters(stix_objs, all_filters))
 
-            results.extend(
-                apply_common_filters(stix_objs_to_filter, all_filters),
-            )
-
-        return results
+        return stix_objs
 
     def query(self, query=None, _composite_filters=None):
         """Search and retrieve STIX objects based on the complete query.
