@@ -156,15 +156,13 @@ def _check_versionable_object(data):
         versioning but there were insufficient properties on the object
     """
     if isinstance(data, Mapping):
+        raise TypeNotVersionableError(data)
+    else:
         if data.keys() >= _VERSIONING_PROPERTIES:
-            # If the properties all already exist in the object, assume they
-            # are either supported by the type, or are custom properties, and
-            # allow versioning.
-            stix_version = _get_stix_version(data)
-
-        else:
             is_versionable_type, stix_version = _is_versionable_type(data)
             if is_versionable_type:
+                raise TypeNotVersionableError(data)
+            else:
                 # The type supports the versioning properties (or we don't
                 # recognize it and just assume it does).  The question shifts
                 # to whether the object has sufficient properties to create a
@@ -174,11 +172,11 @@ def _check_versionable_object(data):
 
                 if not is_versionable:
                     raise ObjectNotVersionableError(data)
-            else:
-                raise TypeNotVersionableError(data)
-
-    else:
-        raise TypeNotVersionableError(data)
+        else:
+            # If the properties all already exist in the object, assume they
+            # are either supported by the type, or are custom properties, and
+            # allow versioning.
+            stix_version = _get_stix_version(data)
 
     return stix_version
 
