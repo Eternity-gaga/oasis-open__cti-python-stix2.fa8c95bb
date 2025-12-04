@@ -443,19 +443,16 @@ class Mutex(_Observable):
     """For more detailed information on this object's properties, see
     `the STIX 2.1 specification <https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_84hwlkdmev1w>`__.
     """
-
     _type = 'mutex'
-    _properties = OrderedDict([
-        ('type', TypeProperty(_type, spec_version='2.1')),
-        ('spec_version', StringProperty(fixed='2.1')),
-        ('id', IDProperty(_type, spec_version='2.1')),
-        ('name', StringProperty(required=True)),
-        ('object_marking_refs', ListProperty(ReferenceProperty(valid_types='marking-definition', spec_version='2.1'))),
-        ('granular_markings', ListProperty(GranularMarking)),
-        ('defanged', BooleanProperty(default=lambda: False)),
-        ('extensions', ExtensionsProperty(spec_version='2.1')),
-    ])
-    _id_contributing_properties = ["name"]
+    _properties = OrderedDict([('type', TypeProperty(_type, spec_version=
+        '2.1')), ('spec_version', StringProperty(fixed='2.1')), ('id',
+        IDProperty(_type, spec_version='2.1')), ('name', StringProperty(
+        required=True)), ('object_marking_refs', ListProperty(
+        ReferenceProperty(valid_types='marking-definition', spec_version=
+        '2.1'))), ('granular_markings', ListProperty(GranularMarking)), (
+        'defanged', BooleanProperty(default=lambda : False)), ('extensions',
+        ExtensionsProperty(spec_version='2.1'))])
+    _id_contributing_properties = ['name']
 
 
 class HTTPRequestExt(_Extension):
