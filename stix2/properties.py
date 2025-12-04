@@ -197,33 +197,6 @@ class Property(object):
 
 class ListProperty(Property):
 
-    def __init__(self, contained, **kwargs):
-        """
-        ``contained`` should be a Property class or instance, or a _STIXBase
-        subclass.
-        """
-        self.contained = None
-
-        if inspect.isclass(contained):
-            # Property classes are instantiated; _STIXBase subclasses are left
-            # as-is.
-            if issubclass(contained, Property):
-                self.contained = contained()
-            elif issubclass(contained, _STIXBase):
-                self.contained = contained
-
-        elif isinstance(contained, Property):
-            self.contained = contained
-
-        if not self.contained:
-            raise TypeError(
-                "Invalid list element type: {}".format(
-                    str(contained),
-                ),
-            )
-
-        super(ListProperty, self).__init__(**kwargs)
-
     def clean(self, value, allow_custom):
         try:
             iter(value)
@@ -268,6 +241,33 @@ class ListProperty(Property):
             raise ValueError("must not be empty.")
 
         return result, has_custom
+
+    def __init__(self, contained, **kwargs):
+        """
+        ``contained`` should be a Property class or instance, or a _STIXBase
+        subclass.
+        """
+        self.contained = None
+
+        if inspect.isclass(contained):
+            # Property classes are instantiated; _STIXBase subclasses are left
+            # as-is.
+            if issubclass(contained, Property):
+                self.contained = contained()
+            elif issubclass(contained, _STIXBase):
+                self.contained = contained
+
+        elif isinstance(contained, Property):
+            self.contained = contained
+
+        if not self.contained:
+            raise TypeError(
+                "Invalid list element type: {}".format(
+                    str(contained),
+                ),
+            )
+
+        super(ListProperty, self).__init__(**kwargs)
 
 
 class StringProperty(Property):
