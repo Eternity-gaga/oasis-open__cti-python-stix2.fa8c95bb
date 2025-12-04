@@ -287,6 +287,56 @@ class AbsorptionTransformer(
     Other variants do not hold for observation expressions.
     """
 
+    def transform_or(self, ast):
+        changed = False
+        to_delete = set()
+        for i, child1 in enumerate(ast.operands):
+            if i in to_delete:
+                continue
+
+            # The simplification doesn't work across qualifiers
+            if isinstance(child1, QualifiedObservationExpression):
+                continue
+
+            for j, child2 in enumerate(ast.operands):
+                if i == j or j in to_delete:
+                    continue
+
+                if isinstance(
+                    child2, (
+                        AndObservationExpression,
+                        FollowedByObservationExpression,
+                    ),
+                ):
+                    # The simple check: is child1 contained in child2?
+                    if iter_in(
+                        child1, child2.operands, observation_expression_cmp,
+                    ):
+                        to_delete.add(j)
+
+                    # A more complicated check: does child1 occur in child2
+                    # in a "flattened" form?
+                    elif type(child1) is type(child2):
+                        if isinstance(child1, AndObservationExpression):
+                            can_simplify = self.__is_contained_and(
+                                child1.operands, child2.operands,
+                            )
+                        else:  # child1 and 2 are followedby nodes
+                            can_simplify = self.__is_contained_followedby(
+                                child1.operands, child2.operands,
+                            )
+
+                        if can_simplify:
+                            to_delete.add(j)
+
+        if to_delete:
+            changed = True
+
+            for i in reversed(sorted(to_delete)):
+                del ast.operands[i]
+
+        return ast, changed
+
     def __is_contained_and(self, exprs_containee, exprs_container):
         """
         Determine whether the "containee" expressions are contained in the
@@ -377,56 +427,6 @@ class AbsorptionTransformer(
                 break
 
         return result
-
-    def transform_or(self, ast):
-        changed = False
-        to_delete = set()
-        for i, child1 in enumerate(ast.operands):
-            if i in to_delete:
-                continue
-
-            # The simplification doesn't work across qualifiers
-            if isinstance(child1, QualifiedObservationExpression):
-                continue
-
-            for j, child2 in enumerate(ast.operands):
-                if i == j or j in to_delete:
-                    continue
-
-                if isinstance(
-                    child2, (
-                        AndObservationExpression,
-                        FollowedByObservationExpression,
-                    ),
-                ):
-                    # The simple check: is child1 contained in child2?
-                    if iter_in(
-                        child1, child2.operands, observation_expression_cmp,
-                    ):
-                        to_delete.add(j)
-
-                    # A more complicated check: does child1 occur in child2
-                    # in a "flattened" form?
-                    elif type(child1) is type(child2):
-                        if isinstance(child1, AndObservationExpression):
-                            can_simplify = self.__is_contained_and(
-                                child1.operands, child2.operands,
-                            )
-                        else:  # child1 and 2 are followedby nodes
-                            can_simplify = self.__is_contained_followedby(
-                                child1.operands, child2.operands,
-                            )
-
-                        if can_simplify:
-                            to_delete.add(j)
-
-        if to_delete:
-            changed = True
-
-            for i in reversed(sorted(to_delete)):
-                del ast.operands[i]
-
-        return ast, changed
 
 
 class DNFTransformer(ObservationExpressionTransformer):
