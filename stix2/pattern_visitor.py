@@ -144,10 +144,10 @@ class STIXPatternVisitorForSTIX2():
             return children[0]
         else:
             if isinstance(children[0], _BooleanExpression) and same_boolean_operator(children[0].operator, children[1]):
+                return self.instantiate("OrBooleanExpression", [children[0], children[2]])
+            else:
                 children[0].operands.append(children[2])
                 return children[0]
-            else:
-                return self.instantiate("OrBooleanExpression", [children[0], children[2]])
 
     # Visit a parse tree produced by STIXPatternParser#comparisonExpressionAnd.
     def visitComparisonExpressionAnd(self, ctx):
