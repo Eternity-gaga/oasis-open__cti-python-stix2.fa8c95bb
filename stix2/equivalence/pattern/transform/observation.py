@@ -242,28 +242,41 @@ class OrderDedupeTransformer(
     """
 
     def __transform(self, ast):
-        sorted_children = sorted(
-            ast.operands, key=functools.cmp_to_key(observation_expression_cmp),
-        )
-
-        # Deduping only applies to ORs
-        if ast.operator == "OR":
-            deduped_children = [
-                key.obj for key, _ in itertools.groupby(
-                    sorted_children, key=functools.cmp_to_key(
-                        observation_expression_cmp,
-                    ),
-                )
-            ]
+        """Order AND/OR expressions and dedupe OR expressions.
+    
+        Args:
+            ast: The AST to transform (must be AND or OR observation expression)
+        
+        Returns:
+            Tuple of (transformed AST, boolean indicating if changes were made)
+        """
+        changed = False
+        original_operands = ast.operands
+    
+        # Sort operands
+        sorted_operands = sorted(original_operands, key=functools.cmp_to_key(observation_expression_cmp))
+    
+        # For OR expressions, remove duplicates
+        if isinstance(ast, OrObservationExpression):
+            # Remove adjacent duplicates after sorting
+            unique_operands = []
+            for i, operand in enumerate(sorted_operands):
+                if i == 0 or observation_expression_cmp(operand, sorted_operands[i-1]) != 0:
+                    unique_operands.append(operand)
+        
+            # Check if we made any changes
+            if len(unique_operands) != len(original_operands) or \
+               any(o1 is not o2 for o1, o2 in zip(original_operands, unique_operands)):
+                changed = True
+            sorted_operands = unique_operands
         else:
-            deduped_children = sorted_children
-
-        changed = iter_lex_cmp(
-            ast.operands, deduped_children, observation_expression_cmp,
-        ) != 0
-
-        ast.operands = deduped_children
-
+            # For AND, just check if sorting changed anything
+            if any(o1 is not o2 for o1, o2 in zip(original_operands, sorted_operands)):
+                changed = True
+    
+        if changed:
+            ast.operands = sorted_operands
+    
         return ast, changed
 
     def transform_and(self, ast):
