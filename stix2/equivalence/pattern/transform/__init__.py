@@ -36,6 +36,7 @@ class ChainTransformer(Transformer):
     a group.
     """
     def __init__(self, *transformers):
+        """TODO: Implement this function"""
         self.__transformers = transformers
 
     def transform(self, ast):
