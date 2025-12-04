@@ -327,15 +327,17 @@ def value_to_admiralty_credibility(confidence_value):
         ValueError: If `confidence_value` is out of bounds.
 
     """
-    if 19 >= confidence_value >= 0:
+    if confidence_value < 0 or confidence_value > 100:
+        raise ValueError("Range of values out of bounds: %s" % confidence_value)
+    elif 0 <= confidence_value <= 19:
         return '5 - Improbable'
-    elif 39 >= confidence_value >= 20:
+    elif 20 <= confidence_value <= 39:
         return '4 - Doubtful'
-    elif 59 >= confidence_value >= 40:
+    elif 40 <= confidence_value <= 59:
         return '3 - Possibly True'
-    elif 79 >= confidence_value >= 60:
+    elif 60 <= confidence_value <= 79:
         return '2 - Probably True'
-    elif 100 >= confidence_value >= 80:
+    elif 80 <= confidence_value <= 100:
         return '1 - Confirmed by other sources'
     else:
         raise ValueError("Range of values out of bounds: %s" % confidence_value)
