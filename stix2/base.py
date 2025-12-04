@@ -410,7 +410,6 @@ class _Observable(_STIXBase):
                 raise InvalidObjRefError(self.__class__, prop_name, "object reference '%s' is of an invalid type '%s'" % (ref, ref_type))
 
     def _check_property(self, prop_name, prop, kwargs, allow_custom):
-        has_custom = super(_Observable, self)._check_property(prop_name, prop, kwargs, allow_custom)
 
         if prop_name in kwargs:
             from .properties import ObjectReferenceProperty
@@ -422,6 +421,7 @@ class _Observable(_STIXBase):
                 if isinstance(prop.contained, ObjectReferenceProperty):
                     for ref in kwargs[prop_name]:
                         self._check_ref(ref, prop, prop_name)
+        has_custom = super(_Observable, self)._check_property(prop_name, prop, kwargs, allow_custom)
 
         return has_custom
 
