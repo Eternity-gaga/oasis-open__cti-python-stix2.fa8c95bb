@@ -363,7 +363,7 @@ class STIXPatternVisitorForSTIX2():
         if aggregate:
             aggregate.append(nextResult)
         elif nextResult:
-            aggregate = [nextResult]
+            pass
         return aggregate
 
 
