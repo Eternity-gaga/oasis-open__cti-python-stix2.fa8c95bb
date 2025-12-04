@@ -324,9 +324,6 @@ def _check_object_from_file(query, filepath, allow_custom, version, encoding):
     if stix_obj["type"] == "bundle":
         stix_obj = stix_obj["objects"][0]
 
-    # check against other filters, add if match
-    result = next(apply_common_filters([stix_obj], query), None)
-
     return result
 
 
