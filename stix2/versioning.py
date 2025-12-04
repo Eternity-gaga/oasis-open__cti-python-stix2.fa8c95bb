@@ -126,15 +126,14 @@ def _is_versionable_type(data):
 
             cls = stix2.registry.class_for_type(data.get("type"), stix_version)
             if cls:
-                is_versionable = _VERSIONING_PROPERTIES.issubset(
-                    cls._properties,
-                )
-
-            else:
                 # The type is not registered, so we have no knowledge of
                 # what properties are supported.  Let's be lax and let them
                 # version it.
                 is_versionable = True
+            else:
+                is_versionable = _VERSIONING_PROPERTIES.issubset(
+                    cls._properties,
+                )
 
     return is_versionable, stix_version
 
