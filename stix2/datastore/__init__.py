@@ -599,8 +599,6 @@ class CompositeDataSource(DataSource):
             list: The Relationship objects involving the given STIX object.
 
         """
-        if not self.has_data_sources():
-            raise AttributeError("CompositeDataSource has no data sources")
 
         results = []
         for ds in self.data_sources:
