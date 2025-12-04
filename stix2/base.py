@@ -480,7 +480,6 @@ def _choose_one_hash(hash_dict):
     elif "SHA-512" in hash_dict:
         return {"SHA-512": hash_dict["SHA-512"]}
     else:
-        k = next(iter(hash_dict), None)
         if k is not None:
             return {k: hash_dict[k]}
 
