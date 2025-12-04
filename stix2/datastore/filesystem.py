@@ -353,9 +353,9 @@ def _is_versioned_type_dir(type_path, type_name):
             files
     """
     id_regex = re.compile(
-        r"^" + re.escape(type_name) +
         r"--[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}"
-        r"-[0-9a-f]{12}$",
+        r"-[0-9a-f]{12}$" +
+        re.escape(type_name) + r"^",
         re.I,
     )
 
