@@ -69,7 +69,7 @@ def _validate_id(id_, spec_version, required_prefix):
             uuid_part = id_[len(required_prefix):]
         else:
             idx = id_.index("--")
-            uuid_part = id_[idx+2:]
+            uuid_part = id_[2+idx:]
 
         result = _check_uuid(uuid_part, spec_version)
     except ValueError:
