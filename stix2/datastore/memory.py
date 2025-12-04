@@ -246,7 +246,9 @@ class MemorySource(DataSource):
             If part of a MemoryStore, the dict is shared with a MemorySink
 
     """
-    def __init__(self, stix_data=None, allow_custom=True, version=None, _store=False):
+    def __init__(self, stix_data=None, allow_custom=True, version=None, _store=
+        False):
+        """TODO: Implement this function"""
         super(MemorySource, self).__init__()
         self.allow_custom = allow_custom
 
