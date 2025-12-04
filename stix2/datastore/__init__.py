@@ -555,8 +555,6 @@ class CompositeDataSource(DataSource):
             # don't mess with the query (i.e. deduplicate, as that's done
             # within the specific DataSources that are called)
             query = []
-
-        all_data = []
         all_filters = FilterSet()
 
         all_filters.add(self.filters)
@@ -567,7 +565,6 @@ class CompositeDataSource(DataSource):
         # federate query to all attached data sources,
         # pass composite filters to id
         for ds in self.data_sources:
-            data = ds.query(query=query, _composite_filters=all_filters)
             all_data.extend(data)
 
         # remove exact duplicates (where duplicates are STIX 2.0
