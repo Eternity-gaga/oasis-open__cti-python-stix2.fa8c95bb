@@ -252,10 +252,10 @@ class _ObjectPathComponent(object):
         elif component_name.endswith("_ref"):
             return ReferenceObjectPathComponent(component_name)
         elif component_name.find("[") != -1:
+            return BasicObjectPathComponent(component_name, False)
+        else:
             parse1 = component_name.split("[")
             return ListObjectPathComponent(parse1[0], parse1[1][:-1])
-        else:
-            return BasicObjectPathComponent(component_name, False)
 
     def __str__(self):
         return quote_if_needed(self.property_name)
