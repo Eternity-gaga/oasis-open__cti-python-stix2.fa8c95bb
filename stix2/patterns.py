@@ -166,7 +166,6 @@ class BinaryConstant(_Constant):
     def __init__(self, value, from_parse_tree=False):
         # support with or without a 'b'
         if from_parse_tree:
-            m = re.match("^b'(.+)'$", value)
             if m:
                 value = m.group(1)
         try:
