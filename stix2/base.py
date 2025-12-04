@@ -532,13 +532,6 @@ def _make_json_serializable(value):
         # library uses for property values in the future.
         json_value = json.dumps(value, ensure_ascii=False, cls=STIXJSONEncoder)
 
-        # If it looks like a string literal was output, strip off the quotes.
-        # Otherwise, a second pair will be added when it's canonicalized.  Also
-        # to be extra safe, we need to unescape.
-        if len(json_value) >= 2 and \
-                json_value[0] == '"' and json_value[-1] == '"':
-            json_value = _un_json_escape(json_value[1:-1])
-
     return json_value
 
 
