@@ -372,7 +372,8 @@ class STIXPatternVisitorForSTIX21(STIXPatternVisitorForSTIX2, STIXPatternVisitor
     pass
 
 
-class STIXPatternVisitorForSTIX20(STIXPatternVisitorForSTIX2, STIXPatternVisitor20):
+class STIXPatternVisitorForSTIX20(STIXPatternVisitorForSTIX2,
+    STIXPatternVisitor20):
     pass
 
 
