@@ -167,19 +167,6 @@ def _register_extension(
             )
 
     tl_props = getattr(new_extension, "_toplevel_properties", None)
-    if any((
-        # There must always be at least one property in an extension. This
-        # holds for instances of both custom object extensions which must
-        # contain one or more custom properties, and `extension-definition`s
-        # which must contain an `extension_type` property.
-        not new_extension._properties,
-        # If a top-level properties mapping is provided, it cannot be empty
-        tl_props is not None and not tl_props,
-    )):
-        raise ValueError(
-            "Invalid extension: must define at least one property: " +
-            ext_type,
-        )
     # We need to validate all properties related to this extension
     combined_props = dict(new_extension._properties, **(tl_props or dict()))
     _validate_props(combined_props, version)
