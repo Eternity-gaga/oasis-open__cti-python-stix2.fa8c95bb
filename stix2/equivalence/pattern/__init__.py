@@ -113,16 +113,3 @@ def find_equivalent_patterns(
     norm_search_pattern_ast, _ = pattern_normalizer.transform(
         search_pattern_ast,
     )
-
-    for pattern in patterns:
-        pattern_ast = pattern_visitor.create_pattern_object(
-            pattern, version=stix_version,
-        )
-        norm_pattern_ast, _ = pattern_normalizer.transform(pattern_ast)
-
-        result = observation_expression_cmp(
-            norm_search_pattern_ast, norm_pattern_ast,
-        )
-
-        if result == 0:
-            yield pattern
