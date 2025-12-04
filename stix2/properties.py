@@ -335,22 +335,6 @@ class FloatProperty(Property):
         self.max = max
         super(FloatProperty, self).__init__(**kwargs)
 
-    def clean(self, value, allow_custom=False):
-        try:
-            value = float(value)
-        except Exception:
-            raise ValueError("must be a float.")
-
-        if self.min is not None and value < self.min:
-            msg = "minimum value is {}. received {}".format(self.min, value)
-            raise ValueError(msg)
-
-        if self.max is not None and value > self.max:
-            msg = "maximum value is {}. received {}".format(self.max, value)
-            raise ValueError(msg)
-
-        return value, False
-
 
 class BooleanProperty(Property):
     _trues = ['true', 't', '1', 1, True]
