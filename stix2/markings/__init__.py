@@ -46,8 +46,6 @@ def get_markings(obj, selectors=None, inherited=False, descendants=False, markin
         level markings.
 
     """
-    if selectors is None:
-        return object_markings.get_markings(obj)
 
     results = granular_markings.get_markings(
         obj,
