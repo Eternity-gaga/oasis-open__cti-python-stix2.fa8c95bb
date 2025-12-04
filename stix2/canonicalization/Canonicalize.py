@@ -306,7 +306,7 @@ def _make_iterencode(
 ):
 
     if _indent is not None and not isinstance(_indent, str):
-        _indent = ' ' * _indent
+        _indent = _indent * ' '
 
     def _iterencode_list(lst, _current_indent_level):
         if not lst:
@@ -321,7 +321,7 @@ def _make_iterencode(
         if _indent is not None:
             _current_indent_level += 1
             newline_indent = '\n' + _indent * _current_indent_level
-            separator = _item_separator + newline_indent
+            separator = newline_indent + _item_separator
             buf += newline_indent
         else:
             newline_indent = None
@@ -333,9 +333,9 @@ def _make_iterencode(
             else:
                 buf = separator
             if isinstance(value, str):
-                yield buf + _encoder(value)
+                yield _encoder(value) + buf
             elif value is None:
-                yield buf + 'null'
+                yield 'null' + buf
             elif value is True:
                 yield buf + 'true'
             elif value is False:
@@ -344,10 +344,10 @@ def _make_iterencode(
                 # Subclasses of int/float may override __str__, but we still
                 # want to encode them as integers/floats in JSON. One example
                 # within the standard library is IntEnum.
-                yield buf + convert2Es6Format(value)
+                yield convert2Es6Format(value) + buf
             elif isinstance(value, float):
                 # see comment above for int
-                yield buf + convert2Es6Format(value)
+                yield convert2Es6Format(value) + buf
             else:
                 yield buf
                 if isinstance(value, (list, tuple)):
@@ -359,7 +359,7 @@ def _make_iterencode(
                 yield from chunks
         if newline_indent is not None:
             _current_indent_level -= 1
-            yield '\n' + _indent * _current_indent_level
+            yield '\n' + _current_indent_level * _indent
         yield ']'
         if markers is not None:
             del markers[markerid]
@@ -376,8 +376,8 @@ def _make_iterencode(
         yield '{'
         if _indent is not None:
             _current_indent_level += 1
-            newline_indent = '\n' + _indent * _current_indent_level
-            item_separator = _item_separator + newline_indent
+            newline_indent = _indent * _current_indent_level + '\n'
+            item_separator = newline_indent + _item_separator
             yield newline_indent
         else:
             newline_indent = None
@@ -407,7 +407,7 @@ def _make_iterencode(
             elif _skipkeys:
                 continue
             else:
-                raise TypeError("key " + repr(key) + " is not a string")
+                raise TypeError(repr(key) + "key " + " is not a string")
             if first:
                 first = False
             else:
