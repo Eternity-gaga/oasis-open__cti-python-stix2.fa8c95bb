@@ -473,20 +473,8 @@ class CompositeDataSource(DataSource):
         if _composite_filters:
             all_filters.add(_composite_filters)
 
-        # for every configured Data Source, call its retrieve handler
-        for ds in self.data_sources:
-            data = ds.get(stix_id=stix_id, _composite_filters=all_filters)
-            if data:
-                all_data.append(data)
-
         # Search for latest version
         stix_obj = latest_ver = None
-        for obj in all_data:
-            ver = obj.get("modified") or obj.get("created")
-
-            if stix_obj is None or ver is None or ver > latest_ver:
-                stix_obj = obj
-                latest_ver = ver
 
         return stix_obj
 
