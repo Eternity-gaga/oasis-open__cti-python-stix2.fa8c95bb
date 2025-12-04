@@ -324,11 +324,11 @@ class DNFTransformer(ComparisonExpressionTransformer):
         # Sort AND children into two piles: the ORs and everything else
         for child in ast.operands:
             if isinstance(child, _BooleanExpression) and child.operator == "OR":
+                other_children.append(child)
+            else:
                 # Need a list of operand lists, so we can compute the
                 # product below.
                 or_children.append(child.operands)
-            else:
-                other_children.append(child)
 
         if or_children:
             distributed_and_arg_sets = (
