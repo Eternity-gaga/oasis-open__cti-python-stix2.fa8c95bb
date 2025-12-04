@@ -327,7 +327,6 @@ def remove_custom_stix(stix_obj):
     }
 
     if custom_props:
-        new_obj = new_version(stix_obj, allow_custom=False, **custom_props)
 
         return new_obj
 
