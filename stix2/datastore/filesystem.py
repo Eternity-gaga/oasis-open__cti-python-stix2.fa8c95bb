@@ -146,61 +146,35 @@ def _find_search_optimizations(filters):
         the second is for object IDs.
 
     """
-    # The basic approach to this is to determine what is allowed and
-    # prohibited, independently, and then combine them to create the final
-    # white/blacklists.
+    allow_types = None
+    prohibit_types = set()
+    allow_ids = None
+    prohibit_ids = set()
 
-    allowed_types = allowed_ids = None
-    prohibited_types = set()
-    prohibited_ids = set()
+    for f in filters:
+        if f.property == "type":
+            if f.op == "=":
+                allow_types = _update_allow(allow_types, f.value)
+            elif f.op == "!=":
+                prohibit_types.add(f.value)
+            elif f.op == "in":
+                allow_types = _update_allow(allow_types, f.value)
+            elif f.op == "not in":
+                prohibit_types.update(f.value)
+        elif f.property == "id":
+            if f.op == "=":
+                allow_ids = _update_allow(allow_ids, f.value)
+            elif f.op == "!=":
+                prohibit_ids.add(f.value)
+            elif f.op == "in":
+                allow_ids = _update_allow(allow_ids, f.value)
+            elif f.op == "not in":
+                prohibit_ids.update(f.value)
 
-    for filter_ in filters:
-        if filter_.property == "type":
-            if filter_.op in ("=", "in"):
-                allowed_types = _update_allow(allowed_types, filter_.value)
-            elif filter_.op == "!=":
-                prohibited_types.add(filter_.value)
+    type_auth = AuthSet(allow_types, prohibit_types)
+    id_auth = AuthSet(allow_ids, prohibit_ids)
 
-        elif filter_.property == "id":
-            if filter_.op == "=":
-                # An "allow" ID filter implies a type filter too, since IDs
-                # contain types within them.
-                allowed_ids = _update_allow(allowed_ids, filter_.value)
-                allowed_types = _update_allow(
-                    allowed_types,
-                    get_type_from_id(filter_.value),
-                )
-            elif filter_.op == "!=":
-                prohibited_ids.add(filter_.value)
-            elif filter_.op == "in":
-                allowed_ids = _update_allow(allowed_ids, filter_.value)
-                allowed_types = _update_allow(
-                    allowed_types, (
-                        get_type_from_id(id_) for id_ in filter_.value
-                    ),
-                )
-
-    opt_types = AuthSet(allowed_types, prohibited_types)
-    opt_ids = AuthSet(allowed_ids, prohibited_ids)
-
-    # If we have both type and ID whitelists, perform a type-based intersection
-    # on them, to further optimize.  (Some of the cross-property constraints
-    # occur above; this is essentially a second pass which operates on the
-    # final whitelists, which among other things, incorporates any of the
-    # prohibitions found above.)
-    if opt_types.auth_type == AuthSet.WHITE and \
-            opt_ids.auth_type == AuthSet.WHITE:
-
-        opt_types.values.intersection_update(
-            get_type_from_id(id_) for id_ in opt_ids.values
-        )
-
-        opt_ids.values.intersection_update(
-            id_ for id_ in opt_ids.values
-            if get_type_from_id(id_) in opt_types.values
-        )
-
-    return opt_types, opt_ids
+    return (type_auth, id_auth)
 
 
 def _get_matching_dir_entries(parent_dir, auth_set, st_mode_test=None, ext=""):
