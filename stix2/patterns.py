@@ -82,7 +82,7 @@ class FloatConstant(_Constant):
         return "%s" % self.value
 
 
-class BooleanConstant(_Constant):
+class BooleanConstant():
     """Pattern boolean constant
 
     Args:
