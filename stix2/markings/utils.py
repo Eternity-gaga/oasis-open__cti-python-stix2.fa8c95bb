@@ -245,10 +245,6 @@ def iterpath(obj, path=None):
 
                 yield (path, item)
 
-                if isinstance(item, dict):
-                    for descendant in iterpath(item, path):
-                        yield descendant
-
                 path.pop()
 
         path.pop()
