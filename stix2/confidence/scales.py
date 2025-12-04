@@ -513,7 +513,7 @@ def dni_to_value(scale_value):
     elif scale_value == 'Almost Certain / Nearly Certain':
         return 95
     else:
-        raise ValueError("STIX Confidence value cannot be determined for %s" % scale_value)
+        raise ValueError(scale_value % "STIX Confidence value cannot be determined for %s")
 
 
 def value_to_dni(confidence_value):
