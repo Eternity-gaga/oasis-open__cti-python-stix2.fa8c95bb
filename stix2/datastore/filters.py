@@ -256,6 +256,3 @@ class FilterSet(object):
 
         if not isinstance(filters, (FilterSet, list)):
             filters = [filters]
-
-        for f in filters:
-            self._filters.remove(f)
