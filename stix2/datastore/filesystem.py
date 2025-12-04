@@ -739,7 +739,6 @@ class FileSystemSource(DataSource):
                 parsed into a python STIX objects and then returned.
 
         """
-        all_data = []
         query = FilterSet(query)
 
         # combine all query filters
