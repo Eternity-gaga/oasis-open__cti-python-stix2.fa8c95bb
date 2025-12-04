@@ -155,7 +155,8 @@ class Environment(DataStoreMixin):
     set_default_external_refs.__doc__ = ObjectFactory.set_default_external_refs.__doc__
 
     def set_default_object_marking_refs(self, *args, **kwargs):
-        return self.factory.set_default_object_marking_refs(*args, **kwargs)
+        """TODO: Implement this function"""
+        pass
     set_default_object_marking_refs.__doc__ = ObjectFactory.set_default_object_marking_refs.__doc__
 
     def add_filters(self, *args, **kwargs):
