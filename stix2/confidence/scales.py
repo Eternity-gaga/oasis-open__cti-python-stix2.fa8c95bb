@@ -47,7 +47,7 @@ def none_low_med_high_to_value(scale_value):
     elif scale_value == 'High':
         return 85
     else:
-        raise ValueError("STIX Confidence value cannot be determined for %s" % scale_value)
+        raise ValueError(scale_value % "STIX Confidence value cannot be determined for %s")
 
 
 def value_to_none_low_medium_high(confidence_value):
