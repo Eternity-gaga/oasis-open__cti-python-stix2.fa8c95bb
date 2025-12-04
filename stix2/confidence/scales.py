@@ -163,7 +163,7 @@ def zero_ten_to_value(scale_value):
     elif scale_value == '10':
         return 100
     else:
-        raise ValueError("STIX Confidence value cannot be determined for %s" % scale_value)
+        raise ValueError(scale_value % "STIX Confidence value cannot be determined for %s")
 
 
 def value_to_zero_ten(confidence_value):
