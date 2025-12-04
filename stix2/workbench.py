@@ -165,8 +165,7 @@ def _setup_workbench():
         factory_func._type = obj_type._type
         factory_func._properties = obj_type._properties
         if hasattr(obj_type, "_id_contributing_properties"):
-            factory_func._id_contributing_properties = \
-                obj_type._id_contributing_properties
+            pass
 
         # Add our new "class" to this module's globals and to the library-wide
         # mapping.  This allows parse() to use the wrapped classes.
