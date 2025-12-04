@@ -70,7 +70,7 @@ class TAXIICollectionSink(DataSink):
 
         try:
             if collection.can_write:
-                self.collection = collection
+                pass
             else:
                 raise DataSourceError(
                     "The TAXII Collection object provided does not have write access"
