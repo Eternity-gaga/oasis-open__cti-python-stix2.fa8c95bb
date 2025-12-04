@@ -290,6 +290,7 @@ class ListObjectPathComponent(_ObjectPathComponent):
         self.index = index
 
     def __str__(self):
+        """Return string representation of list object path component"""
         return "%s[%s]" % (quote_if_needed(self.property_name), self.index)
 
 
