@@ -109,7 +109,7 @@ def windows_reg_key(comp_expr):
     """
     if _path_is(comp_expr.lhs, ("key",)) \
             or _path_is(comp_expr.lhs, ("values", _ANY_IDX, "name")):
-        comp_expr.rhs.value = comp_expr.rhs.value.lower()
+        pass
 
 
 def ipv4_addr(comp_expr):
