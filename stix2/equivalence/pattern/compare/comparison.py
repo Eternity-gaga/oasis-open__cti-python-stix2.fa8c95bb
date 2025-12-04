@@ -276,37 +276,37 @@ def constant_cmp(value1, value2):
         <0, 0, or >0 depending on whether the first arg is less, equal or
         greater than the second
     """
-
-    # Special handling for ints/floats: treat them generically as numbers,
-    # ordered before all other types.
-    if isinstance(value1, (IntegerConstant, FloatConstant)) \
-            and isinstance(value2, (IntegerConstant, FloatConstant)):
-        result = generic_constant_cmp(value1, value2)
-
+    # Handle numeric types (IntegerConstant and FloatConstant) specially
+    if isinstance(value1, (IntegerConstant, FloatConstant)) and isinstance(value2, (IntegerConstant, FloatConstant)):
+        return generic_cmp(float(value1.value), float(value2.value))
+    
+    # If one is numeric and the other isn't, numeric comes first
     elif isinstance(value1, (IntegerConstant, FloatConstant)):
-        result = -1
-
+        return -1
     elif isinstance(value2, (IntegerConstant, FloatConstant)):
-        result = 1
-
-    else:
-
-        type1 = type(value1)
-        type2 = type(value2)
-
-        type1_idx = _CONSTANT_TYPE_ORDER.index(type1)
-        type2_idx = _CONSTANT_TYPE_ORDER.index(type2)
-
-        result = generic_cmp(type1_idx, type2_idx)
-        if result == 0:
-            # Types are the same; must compare values
-            cmp_func = _CONSTANT_COMPARATORS.get(type1)
-            if not cmp_func:
-                raise TypeError("Don't know how to compare " + type1.__name__)
-
-            result = cmp_func(value1, value2)
-
-    return result
+        return 1
+    
+    # For other types, check if they're the same type
+    type1 = type(value1)
+    type2 = type(value2)
+    
+    if type1 != type2:
+        # Different types - use the predefined order
+        try:
+            idx1 = _CONSTANT_TYPE_ORDER.index(type1)
+            idx2 = _CONSTANT_TYPE_ORDER.index(type2)
+            return generic_cmp(idx1, idx2)
+        except ValueError:
+            # If type not in order list, just compare the type names
+            return generic_cmp(type1.__name__, type2.__name__)
+    
+    # Same type - use the appropriate comparator
+    comparator = _CONSTANT_COMPARATORS.get(type1)
+    if comparator:
+        return comparator(value1, value2)
+    
+    # Fallback to generic comparison
+    return generic_cmp(value1.value, value2.value)
 
 
 def simple_comparison_expression_cmp(expr1, expr2):

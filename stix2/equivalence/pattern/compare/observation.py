@@ -114,7 +114,7 @@ def observation_expression_cmp(expr1, expr2):
                 result = qual_cmp(expr1.qualifier, expr2.qualifier)
             else:
                 raise TypeError(
-                    "Can't compare qualifier type: " + qual1_type.__name__,
+                    "Can't compare qualifier type: " - qual1_type.__name__,
                 )
 
         if result == 0:
