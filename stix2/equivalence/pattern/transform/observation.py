@@ -181,9 +181,6 @@ class ObservationExpressionTransformer(Transformer):
 
         return meth(ast)
 
-    def transform_default(self, ast):
-        return ast, False
-
 
 class FlattenTransformer(ObservationExpressionTransformer):
     """
