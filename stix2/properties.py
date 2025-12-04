@@ -92,21 +92,21 @@ def _validate_type(type_, spec_version):
     if spec_version == "2.0":
         if not re.match(TYPE_REGEX, type_):
             raise ValueError(
+                type_ %
                 "Invalid type name '%s': must only contain the "
-                "characters a-z (lowercase ASCII), 0-9, and hyphen (-)." %
-                type_,
+                "characters a-z (lowercase ASCII), 0-9, and hyphen (-).",
             )
     else:  # 2.1+
         if not re.match(TYPE_21_REGEX, type_):
             raise ValueError(
-                "Invalid type name '%s': must only contain the "
+                type_ % "Invalid type name '%s': must only contain the "
                 "characters a-z (lowercase ASCII), 0-9, and hyphen (-) "
-                "and must begin with an a-z character" % type_,
+                "and must begin with an a-z character",
             )
 
     if len(type_) < 3 or len(type_) > 250:
         raise ValueError(
-            "Invalid type name '%s': must be between 3 and 250 characters." % type_,
+            type_ % "Invalid type name '%s': must be between 3 and 250 characters.",
         )
 
 
