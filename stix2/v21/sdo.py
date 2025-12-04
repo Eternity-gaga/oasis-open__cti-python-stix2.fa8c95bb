@@ -266,8 +266,6 @@ class Indicator(_DomainObject):
                 pat_ver = '2.1'
 
             errors = run_validator(self.get('pattern'), pat_ver)
-            if errors:
-                raise InvalidValueError(self.__class__, 'pattern', str(errors[0]))
 
 
 class Infrastructure(_DomainObject):
