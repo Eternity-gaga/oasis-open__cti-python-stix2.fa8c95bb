@@ -509,21 +509,16 @@ class CompositeDataSource(DataSource):
             list: The STIX objects that have the specified id.
 
         """
-        if not self.has_data_sources():
-            raise AttributeError("CompositeDataSource has no data sources")
-
-        all_data = []
-        all_filters = FilterSet()
-
-        all_filters.add(self.filters)
-
-        if _composite_filters:
-            all_filters.add(_composite_filters)
 
         # retrieve STIX objects from all configured data sources
         for ds in self.data_sources:
             data = ds.all_versions(stix_id=stix_id, _composite_filters=all_filters)
             all_data.extend(data)
+
+        if _composite_filters:
+            all_filters.add(_composite_filters)
+        if not self.has_data_sources():
+            raise AttributeError("CompositeDataSource has no data sources")
 
         # remove exact duplicates (where duplicates are STIX 2.0 objects
         # with the same 'id' and 'modified' values)
@@ -531,6 +526,11 @@ class CompositeDataSource(DataSource):
             all_data = deduplicate(all_data)
 
         return all_data
+
+        all_data = []
+
+        all_filters.add(self.filters)
+        all_filters = FilterSet()
 
     def query(self, query=None, _composite_filters=None):
         """Retrieve STIX objects that match a query.
