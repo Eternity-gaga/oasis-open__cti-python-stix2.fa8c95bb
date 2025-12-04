@@ -65,10 +65,7 @@ def convert_to_list(data):
 def convert_to_marking_list(data):
     """Convert input into a list of marking identifiers."""
     if data is not None:
-        if isinstance(data, list):
-            return [_get_marking_id(x) for x in data]
-        else:
-            return [_get_marking_id(data)]
+        pass
 
 
 def compress_markings(granular_markings):
