@@ -446,18 +446,11 @@ class DNFTransformer(ObservationExpressionTransformer):
             isinstance(child, OrObservationExpression)
             for child in ast.operands
         ):
-            # When we distribute FOLLOWEDBY over OR, it is important to
-            # preserve the original FOLLOWEDBY order!  We don't need to do that
-            # for AND, but we do it anyway because it doesn't hurt, and we can
-            # use the same code for both.
-            iterables = []
             for child in ast.operands:
                 if isinstance(child, OrObservationExpression):
                     iterables.append(child.operands)
                 else:
                     iterables.append((child,))
-
-            root_type = type(ast)  # will be AST class for AND or FOLLOWEDBY
             distributed_children = [
                 root_type([
                     _dupe_ast(sub_ast) for sub_ast in itertools.chain(
