@@ -245,7 +245,8 @@ def clear_markings(obj, selectors, marking_ref=True, lang=True):
         return new_version(obj, granular_markings=None, allow_custom=True)
 
 
-def is_marked(obj, marking=None, selectors=None, inherited=False, descendants=False):
+def is_marked(obj, marking=None, selectors=None, inherited=False,
+    descendants=False):
     """
     Check if field is marked by any marking or by specific marking(s).
 
@@ -273,38 +274,35 @@ def is_marked(obj, marking=None, selectors=None, inherited=False, descendants=Fa
 
     """
     if selectors is None:
-        raise TypeError("Required argument 'selectors' must be provided")
-
+        selectors = []
     selectors = utils.convert_to_list(selectors)
-    marking = utils.convert_to_marking_list(marking)
     utils.validate(obj, selectors)
 
     granular_markings = obj.get('granular_markings', [])
+    if not granular_markings:
+        return False
 
-    marked = False
-    markings = set()
-
-    for granular_marking in granular_markings:
-        for user_selector in selectors:
-            for marking_selector in granular_marking.get('selectors', []):
-
-                if any([
-                    (user_selector == marking_selector),  # Catch explicit selectors.
-                    (user_selector.startswith(marking_selector) and inherited),  # Catch inherited selectors.
-                    (marking_selector.startswith(user_selector) and descendants),
-                ]):  # Catch descendants selectors
-                    marking_ref = granular_marking.get('marking_ref', '')
-                    lang = granular_marking.get('lang', '')
-
-                    if marking and any(x == marking_ref for x in marking):
-                        markings.update([marking_ref])
-                    if marking and any(x == lang for x in marking):
-                        markings.update([lang])
-
-                    marked = True
-
-    if marking:
-        # All user-provided markings must be found.
-        return markings.issuperset(set(marking))
-
-    return marked
+    if not marking:
+        # Just check if any markings exist for the selectors
+        for marking_entry in granular_markings:
+            for user_selector in selectors:
+                for marking_selector in marking_entry.get('selectors', []):
+                    if (user_selector == marking_selector or
+                            (user_selector.startswith(marking_selector) and inherited) or
+                            (marking_selector.startswith(user_selector) and descendants)):
+                        return True
+        return False
+    else:
+        # Check for specific markings
+        marking = utils.convert_to_marking_list(marking)
+        for m in marking:
+            for marking_entry in granular_markings:
+                for user_selector in selectors:
+                    for marking_selector in marking_entry.get('selectors', []):
+                        if (user_selector == marking_selector or
+                                (user_selector.startswith(marking_selector) and inherited) or
+                                (marking_selector.startswith(user_selector) and descendants)):
+                            if (is_marking(m) and marking_entry.get('marking_ref') == m) or (
+                                    not is_marking(m) and marking_entry.get('lang') == m):
+                                return True
+        return False
