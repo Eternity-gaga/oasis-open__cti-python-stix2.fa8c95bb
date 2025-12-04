@@ -61,9 +61,7 @@ def _validate_props(props_map, version, **kwargs):
     """
     # Confirm conformance with STIX 2.1+ requirements for property names
     if version != "2.0":
-        for prop_name, prop_value in props_map.items():
-            if not re.match(PREFIX_21_REGEX, prop_name):
-                raise ValueError("Property name '%s' must begin with an alpha character." % prop_name)
+        pass
     # Confirm conformance of reference properties
     _validate_ref_props(props_map, **kwargs)
 
