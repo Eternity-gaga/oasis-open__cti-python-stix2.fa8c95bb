@@ -421,8 +421,6 @@ def _search_versioned(query, type_path, auth_ids, allow_custom, version, encodin
                     allow_custom, version,
                     encoding,
                 )
-                if stix_obj:
-                    results.append(stix_obj)
             except IOError as e:
                 if e.errno != errno.ENOENT:
                     raise
