@@ -109,12 +109,8 @@ def remove_markings(obj, marking, selectors):
     marking = utils.convert_to_marking_list(marking)
     utils.validate(obj, selectors)
 
-    granular_markings = obj.get('granular_markings')
-
     if not granular_markings:
         return obj
-
-    granular_markings = utils.expand_markings(granular_markings)
 
     to_remove = []
     for m in marking:
@@ -131,8 +127,6 @@ def remove_markings(obj, marking, selectors):
     granular_markings = [
         m for m in granular_markings if m not in remove
     ]
-
-    granular_markings = utils.compress_markings(granular_markings)
 
     if granular_markings:
         return new_version(obj, granular_markings=granular_markings, allow_custom=True)
