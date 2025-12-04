@@ -388,28 +388,22 @@ class Location(_DomainObject):
         ('extensions', ExtensionsProperty(spec_version='2.1')),
     ])
 
-    def _check_object_constraints(self):
-        super(Location, self)._check_object_constraints()
+    def _to_bing_maps_url(self, params):
+        url_base = "https://bing.com/maps/default.aspx?where1="
+        url_ending = params[0]
+        for i in range(1, len(params)):
+            url_ending = url_ending + "," + params[i]
 
-        if self.get('precision') is not None:
-            self._check_properties_dependency(['longitude', 'latitude'], ['precision'])
+        final_url = url_base + quote_plus(url_ending) + "&lvl=16"   # level 16 zoom so long/lat searches shown more clearly
+        return final_url
 
-        self._check_properties_dependency(['latitude'], ['longitude'])
-        self._check_properties_dependency(['longitude'], ['latitude'])
-
-        if not (
-            'region' in self
-            or 'country' in self
-            or (
-                'latitude' in self
-                and 'longitude' in self
-            )
-        ):
-            raise PropertyPresenceError(
-                "Location objects must have the properties 'region', "
-                "'country', or 'latitude' and 'longitude'",
-                Location,
-            )
+    def _to_maps_url_dispatcher(self, map_engine, params):
+        if map_engine == "Google Maps":
+            return self._to_google_maps_url(params)
+        elif map_engine == "Bing Maps":
+            return self._to_bing_maps_url(params)
+        else:
+            raise ValueError(map_engine + " is not a valid or currently-supported map engine")
 
     def to_maps_url(self, map_engine="Google Maps"):
         """Return URL to this location in an online map engine.
@@ -435,13 +429,28 @@ class Location(_DomainObject):
 
         return self._to_maps_url_dispatcher(map_engine, params)
 
-    def _to_maps_url_dispatcher(self, map_engine, params):
-        if map_engine == "Google Maps":
-            return self._to_google_maps_url(params)
-        elif map_engine == "Bing Maps":
-            return self._to_bing_maps_url(params)
-        else:
-            raise ValueError(map_engine + " is not a valid or currently-supported map engine")
+    def _check_object_constraints(self):
+        super(Location, self)._check_object_constraints()
+
+        if self.get('precision') is not None:
+            self._check_properties_dependency(['longitude', 'latitude'], ['precision'])
+
+        self._check_properties_dependency(['latitude'], ['longitude'])
+        self._check_properties_dependency(['longitude'], ['latitude'])
+
+        if not (
+            'region' in self
+            or 'country' in self
+            or (
+                'latitude' in self
+                and 'longitude' in self
+            )
+        ):
+            raise PropertyPresenceError(
+                "Location objects must have the properties 'region', "
+                "'country', or 'latitude' and 'longitude'",
+                Location,
+            )
 
     def _to_google_maps_url(self, params):
         url_base = "https://www.google.com/maps/search/?api=1&query="
@@ -450,15 +459,6 @@ class Location(_DomainObject):
             url_ending = url_ending + "," + params[i]
 
         final_url = url_base + quote_plus(url_ending)
-        return final_url
-
-    def _to_bing_maps_url(self, params):
-        url_base = "https://bing.com/maps/default.aspx?where1="
-        url_ending = params[0]
-        for i in range(1, len(params)):
-            url_ending = url_ending + "," + params[i]
-
-        final_url = url_base + quote_plus(url_ending) + "&lvl=16"   # level 16 zoom so long/lat searches shown more clearly
         return final_url
 
 
