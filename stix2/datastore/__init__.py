@@ -473,22 +473,20 @@ class CompositeDataSource(DataSource):
         if _composite_filters:
             all_filters.add(_composite_filters)
 
-        # for every configured Data Source, call its retrieve handler
+        # retrieve STIX objects from all configured data sources
         for ds in self.data_sources:
             data = ds.get(stix_id=stix_id, _composite_filters=all_filters)
             if data:
                 all_data.append(data)
 
-        # Search for latest version
-        stix_obj = latest_ver = None
-        for obj in all_data:
-            ver = obj.get("modified") or obj.get("created")
-
-            if stix_obj is None or ver is None or ver > latest_ver:
-                stix_obj = obj
-                latest_ver = ver
-
-        return stix_obj
+        # remove exact duplicates (where duplicates are STIX 2.0 objects
+        # with the same 'id' and 'modified' values)
+        if len(all_data) > 0:
+            all_data = deduplicate(all_data)
+            # Return the most recent version (highest modified timestamp)
+            return max(all_data, key=lambda x: x['modified'])
+    
+        return None
 
     def all_versions(self, stix_id, _composite_filters=None):
         """Retrieve all versions of a STIX object by STIX ID.
