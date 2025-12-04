@@ -26,7 +26,6 @@ class Precision(enum.Enum):
     """
     Timestamp format precisions.
     """
-    # auto() wasn't introduced until Python 3.6.
     ANY = 1
     SECOND = 2
     MILLISECOND = 3
