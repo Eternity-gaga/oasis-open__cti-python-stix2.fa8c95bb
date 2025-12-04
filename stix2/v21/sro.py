@@ -64,10 +64,6 @@ class Relationship(_RelationshipObject):
         start_time = self.get('start_time')
         stop_time = self.get('stop_time')
 
-        if start_time and stop_time and stop_time <= start_time:
-            msg = "{0.id} 'stop_time' must be later than 'start_time'"
-            raise ValueError(msg.format(self))
-
 
 class Sighting(_RelationshipObject):
     """For more detailed information on this object's properties, see
