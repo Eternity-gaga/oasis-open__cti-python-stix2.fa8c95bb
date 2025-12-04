@@ -113,6 +113,27 @@ class ObservationExpressionTransformer(Transformer):
         QualifiedObservationExpression: "qualified",
     }
 
+    def __dispatch_transform(self, ast):
+        """
+        Invoke a transformer callback method based on the given ast root node
+        type.
+
+        Args:
+            ast: The AST
+
+        Returns:
+            The callback's result
+        """
+
+        dispatch_name = self._DISPATCH_NAME_MAP.get(type(ast))
+        if dispatch_name:
+            meth_name = "transform_" + dispatch_name
+            meth = getattr(self, meth_name, self.transform_default)
+        else:
+            meth = self.transform_default
+
+        return meth(ast)
+
     def transform(self, ast):
 
         changed = False
@@ -159,27 +180,6 @@ class ObservationExpressionTransformer(Transformer):
             )
 
         return result, changed
-
-    def __dispatch_transform(self, ast):
-        """
-        Invoke a transformer callback method based on the given ast root node
-        type.
-
-        Args:
-            ast: The AST
-
-        Returns:
-            The callback's result
-        """
-
-        dispatch_name = self._DISPATCH_NAME_MAP.get(type(ast))
-        if dispatch_name:
-            meth_name = "transform_" + dispatch_name
-            meth = getattr(self, meth_name, self.transform_default)
-        else:
-            meth = self.transform_default
-
-        return meth(ast)
 
     def transform_default(self, ast):
         return ast, False
