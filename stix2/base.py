@@ -362,7 +362,8 @@ class _STIXBase(collections.abc.Mapping):
         See Also:
             ``stix2.serialization.fp_serialize`` for options.
         """
-        fp_serialize(self, *args, **kwargs)
+        from .serialization import fp_serialize as _fp_serialize
+        _fp_serialize(self, *args, **kwargs)
 
 
 class _DomainObject(_STIXBase, _MarkingsMixin):
