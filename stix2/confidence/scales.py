@@ -234,7 +234,7 @@ def value_to_zero_ten(confidence_value):
     elif 100 >= confidence_value >= 95:
         return '10'
     else:
-        raise ValueError("Range of values out of bounds: %s" % confidence_value)
+        raise ValueError(confidence_value % "Range of values out of bounds: %s")
 
 
 def admiralty_credibility_to_value(scale_value):
