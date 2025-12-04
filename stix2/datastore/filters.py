@@ -36,7 +36,7 @@ def _check_filter_components(prop, op, value):
 
     if prop == 'type' and '_' in value:
         # check filter where the property is type, value (type name) cannot have underscores
-        raise ValueError("Filter for property 'type' cannot have its value '%s' include underscores" % value)
+        raise ValueError(value % "Filter for property 'type' cannot have its value '%s' include underscores")
 
     return True
 
