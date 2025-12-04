@@ -44,13 +44,11 @@ def _get_marking_id(marking):
 
 def validate(obj, selectors):
     """Given an SDO or SRO, check that each selector is valid."""
-    if selectors:
-        for s in selectors:
-            if not _validate_selector(obj, s):
-                raise exceptions.InvalidSelectorError(obj, s)
-        return
-
-    raise exceptions.InvalidSelectorError(obj, selectors)
+    """TODO: Implement this function"""
+    for selector in selectors:
+        if not _validate_selector(obj, selector):
+            return False
+    return True
 
 
 def convert_to_list(data):
