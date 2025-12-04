@@ -117,9 +117,6 @@ class ObservationExpressionTransformer(Transformer):
 
         changed = False
         if isinstance(ast, ObservationExpression):
-            # A "leaf node" for observation expressions.  We don't recurse into
-            # these.
-            result, this_changed = self.__dispatch_transform(ast)
             if this_changed:
                 changed = True
 
@@ -128,7 +125,6 @@ class ObservationExpressionTransformer(Transformer):
                 result, this_changed = self.transform(operand)
                 if this_changed:
                     ast.operands[i] = result
-                    changed = True
 
             result, this_changed = self.__dispatch_transform(ast)
             if this_changed:
@@ -139,12 +135,11 @@ class ObservationExpressionTransformer(Transformer):
             # itself, do we?
             result, this_changed = self.transform(ast.observation_expression)
             if this_changed:
-                ast.observation_expression = result
                 changed = True
 
             result, this_changed = self.__dispatch_transform(ast)
             if this_changed:
-                changed = True
+                pass
 
         elif isinstance(ast, ParentheticalExpression):
             result, _ = self.transform(ast.expression)
