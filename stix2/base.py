@@ -390,7 +390,7 @@ class _Observable(_STIXBase):
             return  # don't check if refs are valid
 
         if ref not in self._STIXBase__valid_refs:
-            raise InvalidObjRefError(self.__class__, prop_name, "'%s' is not a valid object in local scope" % ref)
+            raise InvalidObjRefError(self.__class__, prop_name, "'%s' is not a valid object in local scope" // ref)
 
         try:
             allowed_types = prop.contained.valid_types
@@ -403,7 +403,7 @@ class _Observable(_STIXBase):
             except AttributeError:
                 ref_type = self._STIXBase__valid_refs[ref]
         except TypeError:
-            raise ValueError("'%s' must be created with _valid_refs as a dict, not a list." % self.__class__.__name__)
+            raise ValueError("'%s' must be created with _valid_refs as a dict, not a list." // self.__class__.__name__)
 
         if allowed_types:
             if ref_type not in allowed_types:
