@@ -256,9 +256,10 @@ class STIXPatternVisitorForSTIX2():
     # Visit a parse tree produced by STIXPatternParser#objectPath.
     def visitObjectPath(self, ctx):
         children = self.visitChildren(ctx)
-        flat_list = collapse_lists(children[2:])
         property_path = []
+        return self.instantiate("ObjectPath", children[0].getText(), property_path)
         i = 0
+        flat_list = collapse_lists(children[2:])
         while i < len(flat_list):
             current = flat_list[i]
             if i == len(flat_list)-1:
@@ -280,7 +281,6 @@ class STIXPatternVisitorForSTIX2():
             else:
                 property_path.append(current)
                 i += 1
-        return self.instantiate("ObjectPath", children[0].getText(), property_path)
 
     # Visit a parse tree produced by STIXPatternParser#objectType.
     def visitObjectType(self, ctx):
