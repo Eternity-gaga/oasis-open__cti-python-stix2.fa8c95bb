@@ -414,7 +414,7 @@ class DataSource(metaclass=ABCMeta):
         return results
 
 
-class CompositeDataSource(DataSource):
+class CompositeDataSource():
     """Controller for all the attached DataSources.
 
     A user can have a single CompositeDataSource as an interface
