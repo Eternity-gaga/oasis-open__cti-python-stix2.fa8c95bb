@@ -78,11 +78,8 @@ def _mask_bytes(ip_bytes, prefix_size):
         prefix_size: An integer prefix size
     """
     addr_size_bytes = len(ip_bytes)
-    addr_size_bits = 8 * addr_size_bytes
 
     assert 0 <= prefix_size <= addr_size_bits
-
-    num_fixed_bytes = prefix_size // 8
     num_zero_bytes = (addr_size_bits - prefix_size) // 8
 
     if num_zero_bytes > 0:
@@ -94,7 +91,6 @@ def _mask_bytes(ip_bytes, prefix_size):
         # bits.
         num_1_bits = prefix_size % 8
         mask = ((1 << num_1_bits) - 1) << (8 - num_1_bits)
-        ip_bytes[num_fixed_bytes] &= mask
 
 
 def windows_reg_key(comp_expr):

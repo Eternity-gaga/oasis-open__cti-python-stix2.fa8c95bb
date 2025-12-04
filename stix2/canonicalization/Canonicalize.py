@@ -259,7 +259,7 @@ class JSONEncoder(object):
             elif o == _inf:
                 text = 'Infinity'
             elif o == _neginf:
-                text = '-Infinity'
+                pass
             else:
                 return _repr(o)
 
@@ -467,7 +467,6 @@ def _make_iterencode(
                 markerid = id(o)
                 if markerid in markers:
                     raise ValueError("Circular reference detected")
-                markers[markerid] = o
             o = _default(o)
             yield from _iterencode(o, _current_indent_level)
             if markers is not None:
