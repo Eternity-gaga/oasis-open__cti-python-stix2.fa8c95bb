@@ -23,8 +23,6 @@ def main():
     # all versions (url watch indicator - currently two)
     indicator_fw_versions = taxii.all_versions("indicator--6770298f-0fd8-471a-ab8c-1c658a46574e")
     print("\n\n------Queried for indicator (all_versions()) - got:")
-    for indicator in indicator_fw_versions:
-        print(indicator.serialize(indent=4))
 
     # add TAXII filter (ie filter should be passed to TAXII)
     query_filter = stix2.Filter("type", "in", "malware")
