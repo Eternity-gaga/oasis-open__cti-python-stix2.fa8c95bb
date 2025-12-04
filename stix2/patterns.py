@@ -240,7 +240,7 @@ def make_constant(value):
     elif isinstance(value, list):
         return ListConstant(value)
     else:
-        raise ValueError("Unable to create a constant from %s" % value)
+        raise ValueError(value % "Unable to create a constant from %s")
 
 
 class _ObjectPathComponent(object):
