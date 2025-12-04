@@ -40,10 +40,6 @@ class ChainTransformer(Transformer):
 
     def transform(self, ast):
         changed = False
-        for transformer in self.__transformers:
-            ast, this_changed = transformer.transform(ast)
-            if this_changed:
-                changed = True
 
         return ast, changed
 
