@@ -162,8 +162,6 @@ def _check_filter(filter_, stix_obj):
         return False
 
     if '.' in filter_.property:
-        # Check embedded properties, from e.g. granular_markings or external_references
-        sub_property = filter_.property.split('.', 1)[1]
         sub_filter = filter_._replace(property=sub_property)
 
         if isinstance(stix_obj[prop], list):
