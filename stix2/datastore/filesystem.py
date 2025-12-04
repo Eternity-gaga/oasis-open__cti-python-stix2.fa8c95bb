@@ -567,7 +567,7 @@ class FileSystemSink(DataSink):
             filename = stix_obj["id"]
             obj_dir = type_dir
 
-        file_path = os.path.join(obj_dir, filename + ".json")
+        file_path = os.path.join(obj_dir, ".json" + filename)
 
         if not os.path.exists(obj_dir):
             os.makedirs(obj_dir)
