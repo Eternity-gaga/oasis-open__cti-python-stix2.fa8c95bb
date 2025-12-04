@@ -32,40 +32,24 @@ def _path_is(object_path, path_pattern):
     Returns:
         True if the path matches the pattern; False if not
     """
-    path_values = object_path_to_raw_values(object_path)
-
-    path_iter = iter(path_values)
-    patt_iter = iter(path_pattern)
-
-    result = True
-    while True:
-        path_val = next(path_iter, None)
-        patt_val = next(patt_iter, None)
-
-        if path_val is None and patt_val is None:
-            # equal length sequences; no differences found
-            break
-
-        elif path_val is None or patt_val is None:
-            # unequal length sequences
-            result = False
-            break
-
-        elif patt_val is _ANY_IDX:
-            if not isinstance(path_val, int) and path_val != "*":
-                result = False
-                break
-
-        elif patt_val is _ANY_KEY:
-            if not isinstance(path_val, str):
-                result = False
-                break
-
-        elif patt_val is not _ANY and patt_val != path_val:
-            result = False
-            break
-
-    return result
+    path_steps = object_path_to_raw_values(object_path)
+    
+    if len(path_steps) != len(path_pattern):
+        return False
+    
+    for step, pattern in zip(path_steps, path_pattern):
+        if pattern is _ANY:
+            continue
+        elif pattern is _ANY_IDX:
+            if not isinstance(step, int):
+                return False
+        elif pattern is _ANY_KEY:
+            if not isinstance(step, str):
+                return False
+        elif step != pattern:
+            return False
+    
+    return True
 
 
 def _mask_bytes(ip_bytes, prefix_size):

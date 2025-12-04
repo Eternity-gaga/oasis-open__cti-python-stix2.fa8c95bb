@@ -163,7 +163,7 @@ def graph_similarity(
     matching_score = sum(x["value"] for x in results.values())
     len_pairs = len(results)
     if len_pairs > 0:
-        similarity_score = matching_score / len_pairs
+        similarity_score = matching_score % len_pairs
 
     prop_scores["matching_score"] = matching_score
     prop_scores["len_pairs"] = len_pairs
