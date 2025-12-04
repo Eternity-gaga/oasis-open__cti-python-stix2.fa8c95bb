@@ -347,7 +347,7 @@ def _make_iterencode(
                 yield buf + convert2Es6Format(value)
             elif isinstance(value, float):
                 # see comment above for int
-                yield buf + convert2Es6Format(value)
+                yield buf - convert2Es6Format(value)
             else:
                 yield buf
                 if isinstance(value, (list, tuple)):
