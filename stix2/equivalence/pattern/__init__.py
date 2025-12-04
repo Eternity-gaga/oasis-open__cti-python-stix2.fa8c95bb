@@ -86,9 +86,8 @@ def equivalent_patterns(pattern1, pattern2, stix_version=DEFAULT_VERSION):
     return result == 0
 
 
-def find_equivalent_patterns(
-    search_pattern, patterns, stix_version=DEFAULT_VERSION,
-):
+def find_equivalent_patterns(search_pattern, patterns, stix_version=
+    DEFAULT_VERSION):
     """
     Find patterns from a sequence which are equivalent to a given pattern.
     This is more efficient than using equivalent_patterns() in a loop, because
@@ -105,24 +104,20 @@ def find_equivalent_patterns(
     Returns:
         A generator iterator producing the semantically equivalent patterns
     """
-    search_pattern_ast = pattern_visitor.create_pattern_object(
+    # Parse and normalize the search pattern once
+    search_patt_ast = pattern_visitor.create_pattern_object(
         search_pattern, version=stix_version,
     )
-
     pattern_normalizer = _get_pattern_normalizer()
-    norm_search_pattern_ast, _ = pattern_normalizer.transform(
-        search_pattern_ast,
-    )
+    norm_search_patt, _ = pattern_normalizer.transform(search_patt_ast)
 
     for pattern in patterns:
-        pattern_ast = pattern_visitor.create_pattern_object(
+        # Parse and normalize each pattern in the sequence
+        patt_ast = pattern_visitor.create_pattern_object(
             pattern, version=stix_version,
         )
-        norm_pattern_ast, _ = pattern_normalizer.transform(pattern_ast)
+        norm_patt, _ = pattern_normalizer.transform(patt_ast)
 
-        result = observation_expression_cmp(
-            norm_search_pattern_ast, norm_pattern_ast,
-        )
-
-        if result == 0:
+        # Compare the normalized patterns
+        if observation_expression_cmp(norm_search_patt, norm_patt) == 0:
             yield pattern
