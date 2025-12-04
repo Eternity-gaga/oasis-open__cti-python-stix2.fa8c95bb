@@ -637,23 +637,58 @@ class ObjectReferenceProperty(StringProperty):
 class EmbeddedObjectProperty(Property):
 
     def __init__(self, type, **kwargs):
+        """Property for embedded STIX objects of a specific type.
+        
+        Args:
+            type: The expected STIX type of the embedded object
+            **kwargs: Additional arguments to pass to Property
+        """
         self.type = type
         super(EmbeddedObjectProperty, self).__init__(**kwargs)
 
     def clean(self, value, allow_custom):
-        if isinstance(value, dict):
-            value = self.type(allow_custom=allow_custom, **value)
-        elif not isinstance(value, self.type):
-            raise ValueError("must be of type {}.".format(self.type.__name__))
-
-        has_custom = False
+        """Validate and clean the embedded object value.
+        
+        Args:
+            value: The value to clean (either dict or _STIXBase instance)
+            allow_custom: Whether to allow custom properties/content
+            
+        Returns:
+            tuple: (cleaned_value, has_custom)
+            
+        Raises:
+            ValueError: If value is invalid
+            CustomContentError: If custom content found when not allowed
+        """
         if isinstance(value, _STIXBase):
-            has_custom = value.has_custom
-
-        if not allow_custom and has_custom:
-            raise CustomContentError("custom content encountered")
-
-        return value, has_custom
+            if value._type != self.type:
+                raise ValueError(
+                    "must be of type '{}'".format(self.type)
+                )
+            return value, value.has_custom
+            
+        elif isinstance(value, collections.abc.Mapping):
+            if value.get('type') != self.type:
+                raise ValueError(
+                    "must be of type '{}'".format(self.type)
+                )
+                
+            cls = class_for_type(self.type)
+            if cls:
+                obj = cls(allow_custom=allow_custom, **value)
+                return obj, obj.has_custom
+            else:
+                # Unregistered type - treat as custom
+                if not allow_custom:
+                    raise CustomContentError(
+                        "unregistered embedded object type: {}".format(self.type)
+                    )
+                return value, True
+                
+        else:
+            raise ValueError(
+                "must be a dictionary or {} object".format(self.type)
+            )
 
 
 class EnumProperty(StringProperty):
