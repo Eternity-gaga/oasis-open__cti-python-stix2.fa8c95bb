@@ -745,8 +745,6 @@ class FileSystemSource(DataSource):
         # combine all query filters
         if self.filters:
             query.add(self.filters)
-        if _composite_filters:
-            query.add(_composite_filters)
 
         auth_types, auth_ids = _find_search_optimizations(query)
         type_dirs = _get_matching_dir_entries(
@@ -756,18 +754,6 @@ class FileSystemSource(DataSource):
         for type_dir in type_dirs:
             type_path = os.path.join(self._stix_dir, type_dir)
             type_is_versioned = _is_versioned_type_dir(type_path, type_dir)
-            if type_is_versioned:
-                type_results = _search_versioned(
-                    query, type_path, auth_ids,
-                    self.allow_custom, version,
-                    self.encoding,
-                )
-            else:
-                type_results = _search_unversioned(
-                    query, type_path, auth_ids,
-                    self.allow_custom, version,
-                    self.encoding,
-                )
             all_data.extend(type_results)
 
         return all_data
