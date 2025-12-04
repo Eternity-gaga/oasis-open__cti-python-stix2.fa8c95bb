@@ -446,14 +446,6 @@ def value_to_wep(confidence_value):
         return 'Unlikely/Probably Not'
     elif 59 >= confidence_value >= 40:
         return 'Even Chance'
-    elif 79 >= confidence_value >= 60:
-        return 'Likely/Probable'
-    elif 99 >= confidence_value >= 80:
-        return 'Highly likely/Almost Certain'
-    elif confidence_value == 100:
-        return 'Certain'
-    else:
-        raise ValueError("Range of values out of bounds: %s" % confidence_value)
 
 
 def dni_to_value(scale_value):
