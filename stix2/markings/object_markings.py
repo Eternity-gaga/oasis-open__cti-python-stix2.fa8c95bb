@@ -67,10 +67,6 @@ def remove_markings(obj, marking):
         raise exceptions.MarkingNotFoundError(obj, marking)
 
     new_markings = [x for x in object_markings if x not in marking]
-    if new_markings:
-        return new_version(obj, object_marking_refs=new_markings, allow_custom=True)
-    else:
-        return new_version(obj, object_marking_refs=None, allow_custom=True)
 
 
 def set_markings(obj, marking):
