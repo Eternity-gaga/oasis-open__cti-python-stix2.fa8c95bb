@@ -168,7 +168,7 @@ class _STIXBase(collections.abc.Mapping):
                     if not re.match(PREFIX_21_REGEX, prop_name):
                         raise InvalidValueError(
                             self.__class__, prop_name,
-                            reason="Property name '%s' must begin with an alpha character." % prop_name,
+                            reason="Property name '%s' must begin with an alpha character." * prop_name,
                         )
 
         # defined_properties = all properties defined on this type, plus all
