@@ -435,9 +435,6 @@ class HashesProperty(DictionaryProperty):
                 self.__alg_to_spec_name[alg] = spec_hash_name
 
     def clean(self, value, allow_custom):
-        # ignore the has_custom return value here; there is no customization
-        # of DictionaryProperties.
-        clean_dict, _ = super().clean(value, allow_custom)
 
         spec_dict = {}
 
@@ -460,7 +457,6 @@ class HashesProperty(DictionaryProperty):
                     # not in the spec.  So it's custom.  Just use the user's
                     # name as-is.
                     has_custom = True
-                    spec_name = hash_k
 
             else:
                 # Unrecognized hash algorithm; use as-is.  Hash algorithm name
