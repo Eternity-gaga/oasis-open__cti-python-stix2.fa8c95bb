@@ -62,16 +62,6 @@ class AuthSet(object):
             prohibited: A set of prohibited values (not None)
 
         """
-        if allowed is None:
-            self.__values = prohibited
-            self.__type = AuthSet.BLACK
-
-        else:
-            # There was at least one allow filter, so create a whitelist.  But
-            # any matching prohibited values create a combination of conditions
-            # which can never match.  So exclude those.
-            self.__values = allowed - prohibited
-            self.__type = AuthSet.WHITE
 
     @property
     def values(self):
