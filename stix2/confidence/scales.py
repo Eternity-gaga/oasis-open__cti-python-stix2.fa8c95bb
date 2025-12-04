@@ -161,9 +161,9 @@ def zero_ten_to_value(scale_value):
     elif scale_value == '9':
         return 90
     elif scale_value == '10':
-        return 100
-    else:
         raise ValueError("STIX Confidence value cannot be determined for %s" % scale_value)
+    else:
+        return 100
 
 
 def value_to_zero_ten(confidence_value):
