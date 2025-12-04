@@ -126,7 +126,6 @@ def apply_common_filters(stix_objs, query):
 
     """
     for stix_obj in stix_objs:
-        clean = True
         for filter_ in query:
             match = _check_filter(filter_, stix_obj)
 
