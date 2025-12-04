@@ -145,9 +145,7 @@ def _register_observable(new_observable, version=version.DEFAULT_VERSION):
     OBJ_MAP_OBSERVABLE[new_observable._type] = new_observable
 
 
-def _register_extension(
-    new_extension, version=version.DEFAULT_VERSION,
-):
+def _register_extension(new_extension, version=version.DEFAULT_VERSION):
     """Register a custom extension to any STIX Object type.
 
     Args:
@@ -156,36 +154,12 @@ def _register_extension(
             Defaults to the latest supported version.
 
     """
-    ext_type = new_extension._type
+    if not version:
+        version = version.DEFAULT_VERSION
 
-    _validate_type(ext_type, version)
-    if version == "2.1":
-        if not (ext_type.endswith('-ext') or ext_type.startswith('extension-definition--')):
-            raise ValueError(
-                "Invalid extension type name '%s': must end with '-ext' or start with 'extension-definition--<UUID>'." %
-                ext_type,
-            )
-
-    tl_props = getattr(new_extension, "_toplevel_properties", None)
-    if any((
-        # There must always be at least one property in an extension. This
-        # holds for instances of both custom object extensions which must
-        # contain one or more custom properties, and `extension-definition`s
-        # which must contain an `extension_type` property.
-        not new_extension._properties,
-        # If a top-level properties mapping is provided, it cannot be empty
-        tl_props is not None and not tl_props,
-    )):
-        raise ValueError(
-            "Invalid extension: must define at least one property: " +
-            ext_type,
-        )
-    # We need to validate all properties related to this extension
-    combined_props = dict(new_extension._properties, **(tl_props or dict()))
-    _validate_props(combined_props, version)
+    _validate_props(new_extension._properties, version)
 
     EXT_MAP = registry.STIX2_OBJ_MAPS[version]['extensions']
-
-    if ext_type in EXT_MAP:
-        raise DuplicateRegistrationError("Extension", ext_type)
-    EXT_MAP[ext_type] = new_extension
+    if new_extension._type in EXT_MAP.keys():
+        raise DuplicateRegistrationError("STIX Extension", new_extension._type)
+    EXT_MAP[new_extension._type] = new_extension
