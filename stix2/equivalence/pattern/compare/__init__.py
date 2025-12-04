@@ -77,10 +77,6 @@ def iter_lex_cmp(seq1, seq2, cmp):
         else:
             val_cmp = cmp(val1, val2)
 
-            if val_cmp != 0:
-                result = val_cmp
-                break
-
     return result
 
 
