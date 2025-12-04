@@ -102,27 +102,27 @@ class STIXPropertyDocumenter(ClassDocumenter):
                hasattr(member, '_properties')
 
     def add_content(self, more_content):
-        ClassDocumenter.add_content(self, more_content)
-
-        obj = self.object
-        self.add_line(':Properties:', '<stixattr>')
-        for prop_name, prop in obj._properties.items():
-            # Skip 'type'
-            if prop_name == 'type':
-                continue
-
-            # Add metadata about the property
-            prop_type = get_property_type(prop)
-            if prop_type == 'List':
-                prop_type = 'List of %ss' % get_property_type(prop.contained)
-            if prop.required:
-                prop_type += ', required'
-            if 'Timestamp' in prop_type and hasattr(prop, 'default'):
-                prop_type += ', default: current date/time'
-            prop_str = '**%s** (*%s*)' % (prop_name, prop_type)
-            self.add_line('    - %s' % prop_str, '<stixattr>')
-
-        self.add_line('', '<stixattr>')
+        """TODO: Implement this function"""
+        # Get the properties dictionary from the class
+        properties = getattr(self.object, '_properties', {})
+    
+        # Add documentation for each property
+        for prop_name, prop in sorted(properties.items()):
+            prop_type = get_property_type(prop['type'])
+            prop_desc = prop.get('description', 'No description available')
+        
+            # Add the property documentation
+            self.add_line('   .. py:attribute:: %s' % prop_name, 'stixattr')
+            self.add_line('      :type: %s' % prop_type, 'stixattr')
+            self.add_line('', 'stixattr')
+            for line in prop_desc.split('\n'):
+                self.add_line('      %s' % line, 'stixattr')
+            self.add_line('', 'stixattr')
+    
+        # Add any additional content
+        if more_content:
+            for line, src in zip(more_content.data, more_content.items):
+                self.add_line(line, src)
 
 
 def autodoc_skipper(app, what, name, obj, skip, options):
