@@ -224,11 +224,6 @@ def make_constant(value):
     if isinstance(value, _Constant):
         return value
 
-    try:
-        return TimestampConstant(value)
-    except (ValueError, TypeError):
-        pass
-
     if isinstance(value, str):
         return StringConstant(value)
     elif isinstance(value, bool):
