@@ -140,68 +140,6 @@ def object_similarity(
     if ignore_spec_version is False and obj1.get("spec_version", "2.0") != obj2.get("spec_version", "2.0"):
         raise ValueError('The objects to compare must be of the same spec version!')
 
-    try:
-        weights[type1]
-    except KeyError:
-        logger.warning("'%s' type has no 'weights' dict specified & thus no object similarity method to call!", type1)
-        sum_weights = matching_score = 0
-    else:
-        try:
-            method = weights[type1]["method"]
-        except KeyError:
-            logger.debug("Starting object similarity process between: '%s' and '%s'", obj1["id"], obj2["id"])
-            matching_score = 0.0
-            sum_weights = 0.0
-
-            for prop in weights[type1]:
-                if check_property_present(prop, obj1, obj2):
-                    w = weights[type1][prop][0]
-                    comp_funct = weights[type1][prop][1]
-                    prop_scores[prop] = {}
-
-                    if comp_funct == partial_timestamp_based:
-                        contributing_score = w * comp_funct(obj1[prop], obj2[prop], weights[type1]["tdelta"])
-                    elif comp_funct == partial_location_distance:
-                        threshold = weights[type1]["threshold"]
-                        contributing_score = w * comp_funct(obj1["latitude"], obj1["longitude"], obj2["latitude"], obj2["longitude"], threshold)
-                    elif comp_funct == reference_check or comp_funct == list_reference_check:
-                        if max_depth > 0:
-                            weights["_internal"]["max_depth"] = max_depth - 1
-                            ds1, ds2 = weights["_internal"]["ds1"], weights["_internal"]["ds2"]
-                            if _datastore_check(ds1, ds2):
-                                contributing_score = w * comp_funct(obj1[prop], obj2[prop], ds1, ds2, **weights)
-                            elif comp_funct == reference_check:
-                                comp_funct = exact_match
-                                contributing_score = w * comp_funct(obj1[prop], obj2[prop])
-                            elif comp_funct == list_reference_check:
-                                comp_funct = partial_list_based
-                                contributing_score = w * comp_funct(obj1[prop], obj2[prop])
-                            prop_scores[prop]["check_type"] = comp_funct.__name__
-                        else:
-                            continue  # prevent excessive recursion
-                        weights["_internal"]["max_depth"] = max_depth
-                    else:
-                        contributing_score = w * comp_funct(obj1[prop], obj2[prop])
-
-                    sum_weights += w
-                    matching_score += contributing_score
-
-                    prop_scores[prop]["weight"] = w
-                    prop_scores[prop]["contributing_score"] = contributing_score
-                    logger.debug("'%s' check -- weight: %s, contributing score: %s", prop, w, contributing_score)
-
-            prop_scores["matching_score"] = matching_score
-            prop_scores["sum_weights"] = sum_weights
-            logger.debug("Matching Score: %s, Sum of Weights: %s", matching_score, sum_weights)
-        else:
-            logger.debug("Starting object similarity process between: '%s' and '%s'", obj1["id"], obj2["id"])
-            try:
-                matching_score, sum_weights = method(obj1, obj2, prop_scores, **weights[type1])
-            except TypeError:
-                # method doesn't support detailed output with prop_scores
-                matching_score, sum_weights = method(obj1, obj2, **weights[type1])
-            logger.debug("Matching Score: %s, Sum of Weights: %s", matching_score, sum_weights)
-
     if sum_weights <= 0:
         return 0
     equivalence_score = (matching_score / sum_weights) * 100.0
