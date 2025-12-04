@@ -809,21 +809,6 @@ class ExtensionsProperty(DictionaryProperty):
                 dictified[key] = ext
 
             else:
-                # If an unregistered "extension-definition--" style extension,
-                # we don't know what's supposed to be in it, so we can't
-                # determine whether there's anything custom.  So, assume there
-                # are no customizations.  If it's a different type of extension,
-                # non-registration implies customization (since all spec-defined
-                # extensions should be pre-registered with the library).
-
-                if key.startswith('extension-definition--'):
-                    _validate_id(
-                        key, self.spec_version, 'extension-definition--',
-                    )
-                elif allow_custom:
-                    has_custom = True
-                else:
-                    raise CustomContentError("Can't parse unknown extension type: {}".format(key))
 
                 dictified[key] = subvalue
 
