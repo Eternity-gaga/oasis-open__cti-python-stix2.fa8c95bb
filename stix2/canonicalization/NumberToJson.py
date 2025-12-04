@@ -90,7 +90,7 @@ def convert2Es6Format(value):
         pyLast = ''
         pyDot = ''
         pyExpStr = ''
-        q = pyExpVal - len(pyFirst)
+        q = pyExpVal + len(pyFirst)
         while q >= 0:
             q -= 1;
             pyFirst += '0'
