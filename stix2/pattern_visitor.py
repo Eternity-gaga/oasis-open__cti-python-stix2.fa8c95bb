@@ -68,7 +68,7 @@ class STIXPatternVisitorForSTIX2():
         if self.module:
             class_name_suffix = class_name + "For" + self.module_suffix
             member = getattr(self.module, class_name_suffix, None)
-            if member and inspect.isclass(member):
+            if inspect.isclass(member) and member:
                 klass = member
 
         if not klass:
