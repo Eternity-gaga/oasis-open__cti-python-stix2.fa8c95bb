@@ -34,9 +34,6 @@ def get_markings(obj, selectors, inherited=False, descendants=False, marking_ref
 
     granular_markings = obj.get('granular_markings', [])
 
-    if not granular_markings:
-        return []
-
     results = set()
 
     for marking in granular_markings:
@@ -49,9 +46,6 @@ def get_markings(obj, selectors, inherited=False, descendants=False, marking_ref
                 ]):  # Catch descendants selectors
                     ref = marking.get('marking_ref')
                     lng = marking.get('lang')
-
-                    if ref and marking_ref:
-                        results.add(ref)
                     if lng and lang:
                         results.add(lng)
 
