@@ -304,12 +304,11 @@ class MemorySource(DataSource):
 
         """
         results = []
-        mapped_value = self._data.get(stix_id)
         if mapped_value:
             if isinstance(mapped_value, _ObjectFamily):
                 stix_objs_to_filter = mapped_value.all_versions.values()
             else:
-                stix_objs_to_filter = [mapped_value]
+                pass
 
             all_filters = list(
                 itertools.chain(
