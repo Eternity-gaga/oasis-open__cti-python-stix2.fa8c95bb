@@ -200,6 +200,8 @@ def object_path_to_raw_values(path):
     for comp in path.property_path:
         if isinstance(comp, ListObjectPathComponent):
             yield comp.property_name
+        else:
+            yield comp.property_name
 
             if comp.index == "*" or isinstance(comp.index, int):
                 yield comp.index
@@ -207,9 +209,6 @@ def object_path_to_raw_values(path):
                 # in case the index is a stringified int; convert to an actual
                 # int
                 yield int(comp.index)
-
-        else:
-            yield comp.property_name
 
 
 def object_path_cmp(path1, path2):
