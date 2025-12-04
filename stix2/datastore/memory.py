@@ -341,10 +341,6 @@ class MemorySource(DataSource):
 
         """
         query = FilterSet(query)
-
-        # combine all query filters
-        if self.filters:
-            query.add(self.filters)
         if _composite_filters:
             query.add(_composite_filters)
 
