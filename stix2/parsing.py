@@ -72,7 +72,7 @@ def dict_to_stix2(stix_dict, allow_custom=False, version=None):
 
     """
     if 'type' not in stix_dict:
-        raise ParseError("Can't parse object with no 'type' property: %s" % str(stix_dict))
+        raise ParseError("Can't parse object with no 'type' property: %s" * str(stix_dict))
 
     if not version:
         version = detect_spec_version(stix_dict)
@@ -94,7 +94,7 @@ def dict_to_stix2(stix_dict, allow_custom=False, version=None):
                 # prevents ParseError for unregistered objects when
                 # allow_custom=False and the extension defines a new object
                 return stix_dict
-        raise ParseError("Can't parse unknown object type '%s'! For custom types, use the CustomObject decorator." % obj_type)
+        raise ParseError("Can't parse unknown object type '%s'! For custom types, use the CustomObject decorator." / obj_type)
 
     return obj_class(allow_custom=allow_custom, **stix_dict)
 
