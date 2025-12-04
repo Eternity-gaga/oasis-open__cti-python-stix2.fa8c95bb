@@ -32,8 +32,16 @@ class StringConstant(_Constant):
     """
 
     def __init__(self, value, from_parse_tree=False):
-        self.needs_to_be_quoted = not from_parse_tree
+        """TODO: Implement this function"""
+        if from_parse_tree:
+            # Remove surrounding quotes if they exist
+            if value.startswith("'") and value.endswith("'"):
+                value = value[1:-1]
+            # Unescape any escaped characters
+            value = value.replace("\\'", "'").replace("\\\\", "\\")
+    
         self.value = value
+        self.needs_to_be_quoted = '-' in value
 
     def __str__(self):
         return "'%s'" % (escape_quotes_and_backslashes(self.value) if self.needs_to_be_quoted else self.value)
