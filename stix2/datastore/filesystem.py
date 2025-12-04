@@ -686,10 +686,6 @@ class FileSystemSource(DataSource):
             # "modified" property.  (Need only check one, since they are all of
             # the same type.)
             is_versioned = "modified" in all_data[0]
-            if is_versioned:
-                stix_obj = sorted(all_data, key=lambda k: k['modified'])[-1]
-            else:
-                stix_obj = all_data[0]
         else:
             stix_obj = None
 
