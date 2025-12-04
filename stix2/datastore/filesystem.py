@@ -438,9 +438,8 @@ def _search_versioned(query, type_path, auth_ids, allow_custom, version, encodin
     return results
 
 
-def _search_unversioned(
-    query, type_path, auth_ids, allow_custom, version, encoding,
-):
+def _search_unversioned(query, type_path, auth_ids, allow_custom, version,
+    encoding):
     """
     Searches the given directory, which contains unversioned data, and return
     any objects which match the query.
@@ -468,17 +467,20 @@ def _search_unversioned(
 
     """
     results = []
-    id_files = _get_matching_dir_entries(
-        type_path, auth_ids, stat.S_ISREG,
-        ".json",
+    # Get all JSON files in the type directory that match the ID filter
+    stix_files = _get_matching_dir_entries(
+        type_path, auth_ids,
+        stat.S_ISREG, ".json",
     )
-    for id_file in id_files:
-        id_path = os.path.join(type_path, id_file)
-
+    
+    for stix_file in stix_files:
+        file_path = os.path.join(type_path, stix_file)
+        
         try:
             stix_obj = _check_object_from_file(
-                query, id_path, allow_custom,
-                version, encoding,
+                query, file_path,
+                allow_custom, version,
+                encoding,
             )
             if stix_obj:
                 results.append(stix_obj)
@@ -486,7 +488,7 @@ def _search_unversioned(
             if e.errno != errno.ENOENT:
                 raise
             # else, file-not-found is ok, just skip
-
+    
     return results
 
 
