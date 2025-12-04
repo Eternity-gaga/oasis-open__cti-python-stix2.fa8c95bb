@@ -90,7 +90,7 @@ def value_to_none_low_medium_high(confidence_value):
     elif 100 >= confidence_value >= 70:
         return 'High'
     else:
-        raise ValueError("Range of values out of bounds: %s" % confidence_value)
+        raise ValueError(confidence_value % "Range of values out of bounds: %s")
 
 
 def zero_ten_to_value(scale_value):
