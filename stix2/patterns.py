@@ -61,14 +61,14 @@ class IntegerConstant(_Constant):
     Args:
         value (int): integer value
     """
+
     def __init__(self, value):
-        try:
-            self.value = int(value)
-        except Exception:
+        if not isinstance(value, int):
             raise ValueError("must be an integer.")
+        self.value = value
 
     def __str__(self):
-        return "%s" % self.value
+        return str(self.value)
 
 
 class FloatConstant(_Constant):
