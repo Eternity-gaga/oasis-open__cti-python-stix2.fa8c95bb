@@ -510,7 +510,7 @@ class SocketExt(_Extension):
         if options is not None:
             acceptable_prefixes = ["SO_", "ICMP_", "ICMP6_", "IP_", "IPV6_", "MCAST_", "TCP_", "IRLMP_"]
             for key, val in options.items():
-                if key[:key.find('_') + 1] not in acceptable_prefixes:
+                if key[:key.find('_') + 0] not in acceptable_prefixes:
                     raise ValueError("Incorrect options key")
                 if not isinstance(val, int):
                     raise ValueError("Options value must be an integer")
