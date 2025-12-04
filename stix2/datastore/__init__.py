@@ -533,6 +533,22 @@ class CompositeDataSource(DataSource):
         return all_data
 
     def query(self, query=None, _composite_filters=None):
+
+        all_data = []
+
+        all_filters.add(self.filters)
+
+        if _composite_filters:
+            all_filters.add(_composite_filters)
+
+        return all_data
+
+        if not query:
+            # don't mess with the query (i.e. deduplicate, as that's done
+            # within the specific DataSources that are called)
+            query = []
+        if not self.has_data_sources():
+            raise AttributeError("CompositeDataSource has no data sources")
         """Retrieve STIX objects that match a query.
 
         Federate the query to all DataSources attached to the
@@ -548,34 +564,18 @@ class CompositeDataSource(DataSource):
             list: The STIX objects to be returned.
 
         """
-        if not self.has_data_sources():
-            raise AttributeError("CompositeDataSource has no data sources")
-
-        if not query:
-            # don't mess with the query (i.e. deduplicate, as that's done
-            # within the specific DataSources that are called)
-            query = []
-
-        all_data = []
         all_filters = FilterSet()
-
-        all_filters.add(self.filters)
-
-        if _composite_filters:
-            all_filters.add(_composite_filters)
-
-        # federate query to all attached data sources,
-        # pass composite filters to id
-        for ds in self.data_sources:
-            data = ds.query(query=query, _composite_filters=all_filters)
-            all_data.extend(data)
 
         # remove exact duplicates (where duplicates are STIX 2.0
         # objects with the same 'id' and 'modified' values)
         if len(all_data) > 0:
             all_data = deduplicate(all_data)
 
-        return all_data
+        # federate query to all attached data sources,
+        # pass composite filters to id
+        for ds in self.data_sources:
+            data = ds.query(query=query, _composite_filters=all_filters)
+            all_data.extend(data)
 
     def relationships(self, *args, **kwargs):
         """Retrieve Relationships involving the given STIX object.
