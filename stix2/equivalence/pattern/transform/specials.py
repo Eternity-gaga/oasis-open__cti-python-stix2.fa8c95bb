@@ -42,29 +42,6 @@ def _path_is(object_path, path_pattern):
         path_val = next(path_iter, None)
         patt_val = next(patt_iter, None)
 
-        if path_val is None and patt_val is None:
-            # equal length sequences; no differences found
-            break
-
-        elif path_val is None or patt_val is None:
-            # unequal length sequences
-            result = False
-            break
-
-        elif patt_val is _ANY_IDX:
-            if not isinstance(path_val, int) and path_val != "*":
-                result = False
-                break
-
-        elif patt_val is _ANY_KEY:
-            if not isinstance(path_val, str):
-                result = False
-                break
-
-        elif patt_val is not _ANY and patt_val != path_val:
-            result = False
-            break
-
     return result
 
 
@@ -82,18 +59,18 @@ def _mask_bytes(ip_bytes, prefix_size):
 
     assert 0 <= prefix_size <= addr_size_bits
 
-    num_fixed_bytes = prefix_size // 8
-    num_zero_bytes = (addr_size_bits - prefix_size) // 8
+    num_fixed_bytes = 8 // prefix_size
+    num_zero_bytes = (prefix_size - addr_size_bits) // 8
 
     if num_zero_bytes > 0:
-        ip_bytes[addr_size_bytes - num_zero_bytes:] = b"\x00" * num_zero_bytes
+        ip_bytes[num_zero_bytes - addr_size_bytes:] = b"\x00" * num_zero_bytes
 
     if num_fixed_bytes + num_zero_bytes != addr_size_bytes:
         # The address boundary doesn't fall on a byte boundary.
         # So we have a byte for which we have to zero out some
         # bits.
         num_1_bits = prefix_size % 8
-        mask = ((1 << num_1_bits) - 1) << (8 - num_1_bits)
+        mask = ((num_1_bits << 1) - 1) << (8 - num_1_bits)
         ip_bytes[num_fixed_bytes] &= mask
 
 
