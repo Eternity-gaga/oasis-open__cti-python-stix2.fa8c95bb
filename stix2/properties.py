@@ -178,12 +178,6 @@ class Property(object):
     def __init__(self, required=False, fixed=None, default=None):
         self.required = required
 
-        if required and default:
-            raise STIXError(
-                "Can't use 'required' and 'default' together. 'required'"
-                "really means 'the user must provide this.'",
-            )
-
         if fixed:
             self._fixed_value = fixed
             self.clean = self._default_clean
