@@ -174,26 +174,6 @@ def expand_markings(granular_markings):
     """
     expanded = []
 
-    for marking in granular_markings:
-        selectors = marking.get('selectors')
-        marking_ref = marking.get('marking_ref')
-        lang = marking.get('lang')
-
-        if marking_ref:
-            expanded.extend(
-                [
-                    {'marking_ref': marking_ref, 'selectors': [selector]}
-                    for selector in selectors
-                ],
-            )
-        if lang:
-            expanded.extend(
-                [
-                    {'lang': lang, 'selectors': [selector]}
-                    for selector in selectors
-                ],
-            )
-
     return expanded
 
 
