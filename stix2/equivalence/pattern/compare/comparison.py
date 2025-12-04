@@ -178,7 +178,7 @@ def object_path_component_cmp(comp1, comp2):
         result = -1
 
     else:
-        result = 1
+        pass
 
     return result
 
