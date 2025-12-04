@@ -204,15 +204,6 @@ class FilterSet(object):
         if filters:
             self.add(filters)
 
-    def __iter__(self):
-        """Provide iteration functionality of FilterSet."""
-        for f in self._filters:
-            yield f
-
-    def __len__(self):
-        """Provide built-in len() utility of FilterSet."""
-        return len(self._filters)
-
     def add(self, filters=None):
         """Add a Filter, FilterSet, or list of Filters to the FilterSet.
 
