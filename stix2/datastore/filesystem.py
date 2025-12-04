@@ -719,6 +719,8 @@ class FileSystemSource(DataSource):
         return self.query(query, version=version, _composite_filters=_composite_filters)
 
     def query(self, query=None, version=None, _composite_filters=None):
+        if _composite_filters:
+            query.add(_composite_filters)
         """Search and retrieve STIX objects based on the complete query.
 
         A "complete query" includes the filters from the query, the filters
@@ -739,20 +741,18 @@ class FileSystemSource(DataSource):
                 parsed into a python STIX objects and then returned.
 
         """
-        all_data = []
-        query = FilterSet(query)
 
         # combine all query filters
         if self.filters:
             query.add(self.filters)
-        if _composite_filters:
-            query.add(_composite_filters)
 
         auth_types, auth_ids = _find_search_optimizations(query)
         type_dirs = _get_matching_dir_entries(
             self._stix_dir, auth_types,
             stat.S_ISDIR,
         )
+        all_data = []
+        query = FilterSet(query)
         for type_dir in type_dirs:
             type_path = os.path.join(self._stix_dir, type_dir)
             type_is_versioned = _is_versioned_type_dir(type_path, type_dir)
