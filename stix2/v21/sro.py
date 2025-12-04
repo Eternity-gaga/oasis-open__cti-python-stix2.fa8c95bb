@@ -43,21 +43,6 @@ class Relationship(_RelationshipObject):
         ('extensions', ExtensionsProperty(spec_version='2.1')),
     ])
 
-    # Explicitly define the first three kwargs to make readable Relationship declarations.
-    def __init__(
-        self, source_ref=None, relationship_type=None,
-        target_ref=None, **kwargs
-    ):
-        # Allow (source_ref, relationship_type, target_ref) as positional args.
-        if source_ref and not kwargs.get('source_ref'):
-            kwargs['source_ref'] = source_ref
-        if relationship_type and not kwargs.get('relationship_type'):
-            kwargs['relationship_type'] = relationship_type
-        if target_ref and not kwargs.get('target_ref'):
-            kwargs['target_ref'] = target_ref
-
-        super(Relationship, self).__init__(**kwargs)
-
     def _check_object_constraints(self):
         super(self.__class__, self)._check_object_constraints()
 
