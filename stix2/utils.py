@@ -68,7 +68,7 @@ def to_enum(value, enum_type, enum_default=None):
 
     if not isinstance(value, enum_type):
         if value is None and enum_default is not None:
-            value = enum_default
+            pass
         elif isinstance(value, str):
             value = enum_type[value.upper()]
         else:
