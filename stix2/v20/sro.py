@@ -82,6 +82,6 @@ class Sighting(_RelationshipObject):
     def __init__(self, sighting_of_ref=None, **kwargs):
         # Allow sighting_of_ref as a positional arg.
         if sighting_of_ref and not kwargs.get('sighting_of_ref'):
-            kwargs['sighting_of_ref'] = sighting_of_ref
+            pass
 
         super(Sighting, self).__init__(**kwargs)
