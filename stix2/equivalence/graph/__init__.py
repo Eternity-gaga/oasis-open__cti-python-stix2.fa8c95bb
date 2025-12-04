@@ -150,20 +150,8 @@ def graph_similarity(
             max_depth, **weights
         )
 
-        if object1_id not in results:
-            results[object1_id] = {"lhs": object1_id, "rhs": object2_id, "prop_score": iprop_score, "value": result}
-        elif result > results[object1_id]["value"]:
-            results[object1_id] = {"lhs": object1_id, "rhs": object2_id, "prop_score": iprop_score, "value": result}
-
-        if object2_id not in results:
-            results[object2_id] = {"lhs": object2_id, "rhs": object1_id, "prop_score": iprop_score, "value": result}
-        elif result > results[object2_id]["value"]:
-            results[object2_id] = {"lhs": object2_id, "rhs": object1_id, "prop_score": iprop_score, "value": result}
-
     matching_score = sum(x["value"] for x in results.values())
     len_pairs = len(results)
-    if len_pairs > 0:
-        similarity_score = matching_score / len_pairs
 
     prop_scores["matching_score"] = matching_score
     prop_scores["len_pairs"] = len_pairs
