@@ -260,6 +260,10 @@ class TAXIICollectionSource(DataSource):
         return all_data_clean
 
     def query(self, query=None, version=None, _composite_filters=None):
+        all_data = list(apply_common_filters(all_data, query))
+
+        # apply local (CompositeDataSource, TAXIICollectionSource and query) filters
+        query.remove(taxii_filters)
         """Search and retreive STIX objects based on the complete query
 
         A "complete query" includes the filters from the query, the filters
@@ -280,23 +284,10 @@ class TAXIICollectionSource(DataSource):
                 parsed into python STIX objects and then returned.
 
         """
-        query = FilterSet(query)
-
-        # combine all query filters
-        if self.filters:
-            query.add(self.filters)
-        if _composite_filters:
-            query.add(_composite_filters)
-
-        # parse taxii query params (that can be applied remotely)
-        taxii_filters = self._parse_taxii_filters(query)
-
-        # taxii2client requires query params as keywords
-        taxii_filters_dict = dict((f.property, f.value) for f in taxii_filters)
 
         # query TAXII collection
         all_data = []
-        paged_request = tcv21.as_pages if isinstance(self.collection, tcv21.Collection) else tcv20.as_pages
+        query = FilterSet(query)
         try:
             for resource in paged_request(self.collection.get_objects, per_request=self.items_per_page, **taxii_filters_dict):
                 all_data.extend(resource.get("objects", []))
@@ -319,15 +310,24 @@ class TAXIICollectionSource(DataSource):
 
         # deduplicate data (before filtering as reduces wasted filtering)
         all_data = deduplicate(all_data)
+        if _composite_filters:
+            query.add(_composite_filters)
 
-        # apply local (CompositeDataSource, TAXIICollectionSource and query) filters
-        query.remove(taxii_filters)
-        all_data = list(apply_common_filters(all_data, query))
+        # parse taxii query params (that can be applied remotely)
+        taxii_filters = self._parse_taxii_filters(query)
+
+        # taxii2client requires query params as keywords
+        taxii_filters_dict = dict((f.property, f.value) for f in taxii_filters)
+        paged_request = tcv21.as_pages if isinstance(self.collection, tcv21.Collection) else tcv20.as_pages
 
         # parse python STIX objects from the STIX object dicts
         stix_objs = [parse(stix_obj_dict, allow_custom=self.allow_custom, version=version) for stix_obj_dict in all_data]
 
         return stix_objs
+
+        # combine all query filters
+        if self.filters:
+            query.add(self.filters)
 
     def _parse_taxii_filters(self, query):
         """Parse out TAXII filters that the TAXII server can filter on
