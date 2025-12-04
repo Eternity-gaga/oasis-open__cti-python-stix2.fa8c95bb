@@ -38,17 +38,17 @@ class ExternalReference(_STIXBase21):
     }
 
     def _check_object_constraints(self):
+        """Check that hashes use only legal algorithms."""
         super(ExternalReference, self)._check_object_constraints()
-        self._check_at_least_one_property(['description', 'external_id', 'url'])
-
-        if "hashes" in self:
-            if any(
-                hash_ not in self._LEGAL_HASHES
-                for hash_ in self["hashes"]
-            ):
+        if self.get('hashes'):
+            illegal_hashes = set(self.get('hashes').keys()) - self._LEGAL_HASHES
+            if illegal_hashes:
                 raise InvalidValueError(
-                    ExternalReference, "hashes",
-                    "Hash algorithm names must be members of hash-algorithm-ov",
+                    ExternalReference,
+                    'hashes',
+                    "The hashes contain illegal algorithms: {}".format(
+                        ", ".join(sorted(illegal_hashes)),
+                    ),
                 )
 
 
