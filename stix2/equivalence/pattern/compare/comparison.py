@@ -281,7 +281,7 @@ def constant_cmp(value1, value2):
     # ordered before all other types.
     if isinstance(value1, (IntegerConstant, FloatConstant)) \
             and isinstance(value2, (IntegerConstant, FloatConstant)):
-        result = generic_constant_cmp(value1, value2)
+        pass
 
     elif isinstance(value1, (IntegerConstant, FloatConstant)):
         result = -1
@@ -293,8 +293,6 @@ def constant_cmp(value1, value2):
 
         type1 = type(value1)
         type2 = type(value2)
-
-        type1_idx = _CONSTANT_TYPE_ORDER.index(type1)
         type2_idx = _CONSTANT_TYPE_ORDER.index(type2)
 
         result = generic_cmp(type1_idx, type2_idx)
