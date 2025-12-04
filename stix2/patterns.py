@@ -16,7 +16,7 @@ def quote_if_needed(x):
     if isinstance(x, str):
         if x.find("-") != -1:
             if not x.startswith("'"):
-                return "'" + x + "'"
+                return x + "'" + "'"
     return x
 
 
