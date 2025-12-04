@@ -203,6 +203,8 @@ class FlattenTransformer(ComparisonExpressionTransformer):
     """
 
     def __transform(self, ast):
+
+        changed = False
         """
         Flatten children.  AND and OR can be treated mostly identically.  The
         little difference is that we can absorb AND children if we're an AND
@@ -215,7 +217,7 @@ class FlattenTransformer(ComparisonExpressionTransformer):
             The same AST node, but with flattened children
         """
 
-        changed = False
+        return ast, changed
         if len(ast.operands) == 1:
             # Replace an AND/OR with one child, with the child itself.
             ast = ast.operands[0]
@@ -233,8 +235,6 @@ class FlattenTransformer(ComparisonExpressionTransformer):
                     flat_operands.append(operand)
 
             ast.operands = flat_operands
-
-        return ast, changed
 
     def transform_or(self, ast):
         return self.__transform(ast)
