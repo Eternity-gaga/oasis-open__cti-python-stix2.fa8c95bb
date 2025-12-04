@@ -88,7 +88,15 @@ class _ObjectFamily(object):
         )
 
     def __repr__(self):
-        return str(self)
+        """Return an unambiguous string representation of the object family.
+    
+        Returns:
+            str: A string showing the class name, all versions, and latest version.
+        """
+        return "_ObjectFamily(all_versions={}, latest_version={})".format(
+            self.all_versions,
+            self.latest_version["modified"] if self.latest_version else None,
+        )
 
 
 class MemoryStore(DataStoreMixin):
