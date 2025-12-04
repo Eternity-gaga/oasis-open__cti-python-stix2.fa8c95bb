@@ -387,10 +387,6 @@ class TimestampProperty(Property):
 
 class DictionaryProperty(Property):
 
-    def __init__(self, spec_version=DEFAULT_VERSION, **kwargs):
-        self.spec_version = spec_version
-        super(DictionaryProperty, self).__init__(**kwargs)
-
     def clean(self, value, allow_custom=False):
         try:
             dictified = _get_dict(value)
@@ -417,6 +413,10 @@ class DictionaryProperty(Property):
             raise ValueError("must not be empty.")
 
         return dictified, False
+
+    def __init__(self, spec_version=DEFAULT_VERSION, **kwargs):
+        self.spec_version = spec_version
+        super(DictionaryProperty, self).__init__(**kwargs)
 
 
 class HashesProperty(DictionaryProperty):
