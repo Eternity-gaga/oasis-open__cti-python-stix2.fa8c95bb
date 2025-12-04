@@ -415,19 +415,6 @@ def _search_versioned(query, type_path, auth_ids, allow_custom, version, encodin
         for version_file in version_files:
             version_path = os.path.join(id_path, version_file)
 
-            try:
-                stix_obj = _check_object_from_file(
-                    query, version_path,
-                    allow_custom, version,
-                    encoding,
-                )
-                if stix_obj:
-                    results.append(stix_obj)
-            except IOError as e:
-                if e.errno != errno.ENOENT:
-                    raise
-                # else, file-not-found is ok, just skip
-
     # For backward-compatibility, also search for plain files named after
     # object IDs, in the type directory.
     backcompat_results = _search_unversioned(
