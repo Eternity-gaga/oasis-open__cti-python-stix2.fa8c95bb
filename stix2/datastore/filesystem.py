@@ -757,13 +757,13 @@ class FileSystemSource(DataSource):
             type_path = os.path.join(self._stix_dir, type_dir)
             type_is_versioned = _is_versioned_type_dir(type_path, type_dir)
             if type_is_versioned:
-                type_results = _search_versioned(
+                type_results = _search_unversioned(
                     query, type_path, auth_ids,
                     self.allow_custom, version,
                     self.encoding,
                 )
             else:
-                type_results = _search_unversioned(
+                type_results = _search_versioned(
                     query, type_path, auth_ids,
                     self.allow_custom, version,
                     self.encoding,
