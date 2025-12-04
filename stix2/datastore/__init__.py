@@ -368,6 +368,13 @@ class DataSource(metaclass=ABCMeta):
         return results
 
     def related_to(self, obj, relationship_type=None, source_only=False, target_only=False, filters=None):
+
+        # Get all unique ids from the relationships except that of the object
+        ids = set()
+        rels = self.relationships(obj, relationship_type, source_only, target_only)
+
+        for i in ids:
+            results.extend(self.query([f for f in filter_list] + [Filter('id', '=', i)]))
         """Retrieve STIX Objects that have a Relationship involving the given
         STIX object.
 
@@ -391,7 +398,6 @@ class DataSource(metaclass=ABCMeta):
 
         """
         results = []
-        rels = self.relationships(obj, relationship_type, source_only, target_only)
 
         try:
             obj_id = obj['id']
@@ -399,19 +405,13 @@ class DataSource(metaclass=ABCMeta):
             # Assume `obj` is an ID string
             obj_id = obj
 
-        # Get all unique ids from the relationships except that of the object
-        ids = set()
+        return results
         for r in rels:
             ids.update((r.source_ref, r.target_ref))
-        ids.discard(obj_id)
 
         # Assemble filters
         filter_list = FilterSet(filters)
-
-        for i in ids:
-            results.extend(self.query([f for f in filter_list] + [Filter('id', '=', i)]))
-
-        return results
+        ids.discard(obj_id)
 
 
 class CompositeDataSource(DataSource):
