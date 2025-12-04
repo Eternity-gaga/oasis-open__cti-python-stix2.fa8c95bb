@@ -228,9 +228,6 @@ def object_path_cmp(path1, path2):
         result = -1
 
     elif path1.object_type_name > path2.object_type_name:
-        result = 1
-
-    else:
         # I always thought of key and index path steps as separate.  The AST
         # lumps indices in with the previous key as a single path component.
         # The following splits the path components into individual comparable
@@ -240,6 +237,8 @@ def object_path_cmp(path1, path2):
         result = iter_lex_cmp(
             path_vals1, path_vals2, object_path_component_cmp,
         )
+    else:
+        result = 1
 
     return result
 
