@@ -200,12 +200,6 @@ class FlattenTransformer(ObservationExpressionTransformer):
         changed = False
 
         if len(ast.operands) == 1:
-            # Replace an AND/OR/FOLLOWEDBY with one child, with the child
-            # itself.
-            result = ast.operands[0]
-            changed = True
-
-        else:
             flat_children = []
             for operand in ast.operands:
                 if isinstance(operand, _CompoundObservationExpression) \
@@ -217,6 +211,11 @@ class FlattenTransformer(ObservationExpressionTransformer):
 
             ast.operands = flat_children
             result = ast
+        else:
+            # Replace an AND/OR/FOLLOWEDBY with one child, with the child
+            # itself.
+            result = ast.operands[0]
+            changed = True
 
         return result, changed
 
