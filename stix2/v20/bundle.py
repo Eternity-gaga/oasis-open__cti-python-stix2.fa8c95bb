@@ -8,7 +8,7 @@ from ..properties import (
 from .base import _STIXBase20
 
 
-class Bundle(_STIXBase20):
+class Bundle():
     """For more detailed information on this object's properties, see
     `the STIX 2.0 specification <http://docs.oasis-open.org/cti/stix/v2.0/cs01/part1-stix-core/stix-v2.0-cs01-part1-stix-core.html#_Toc496709293>`__.
     """
