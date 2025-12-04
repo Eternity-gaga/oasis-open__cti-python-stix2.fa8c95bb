@@ -54,14 +54,59 @@ def same_boolean_operator(current_op, op_token):
 
 class STIXPatternVisitorForSTIX2():
 
-    def __init__(self, parser_class, module_suffix=None, module_name=None):
-        self.parser_class = parser_class
+    # Visit a parse tree produced by STIXPatternParser#propTestIsSubset.
+    def visitPropTestIsSubset(self, ctx):
+        children = self.visitChildren(ctx)
+        return self.instantiate("IsSubsetComparisonExpression", children[0], children[3 if len(children) > 3 else 2])
 
-        if module_suffix and module_name:
-            self.module_suffix = module_suffix
-            self.module = importlib.import_module(module_name)
+    # Visit a parse tree produced by STIXPatternParser#propTestRegex.
+    def visitPropTestRegex(self, ctx):
+        children = self.visitChildren(ctx)
+        return self.instantiate(
+            "MatchesComparisonExpression", children[0], children[3 if len(children) > 3 else 2],
+            False,
+        )
+
+    # Visit a parse tree produced by STIXPatternParser#propTestLike.
+    def visitPropTestLike(self, ctx):
+        children = self.visitChildren(ctx)
+        return self.instantiate("LikeComparisonExpression", children[0], children[3 if len(children) > 3 else 2], False)
+
+    def instantiate(self, klass_name, *args, **kwargs):
+        klass_to_instantiate = self.get_class(klass_name)
+        return klass_to_instantiate(*args, **kwargs)
+
+    # Visit a parse tree produced by STIXPatternParser#observationExpressionSimple.
+    def visitObservationExpressionSimple(self, ctx):
+        children = self.visitChildren(ctx)
+        return self.instantiate("ObservationExpression", children[1])
+
+    # Visit a parse tree produced by STIXPatternParser#firstPathComponent.
+    def visitFirstPathComponent(self, ctx):
+        children = self.visitChildren(ctx)
+        first_component = children[0]
+        # hack for when the first component isn't a TerminalNode (see issue #438)
+        if isinstance(first_component, TerminalNode):
+            step = first_component.getText()
         else:
-            self.module_suffix = self.module = None
+            step = str(first_component)
+        # if step.endswith("_ref"):
+        #     return stix2.ReferenceObjectPathComponent(step)
+        # else:
+        return self.instantiate("BasicObjectPathComponent", step, False)
+
+    # Visit a parse tree produced by STIXPatternParser#observationExpressionAnd.
+    def visitObservationExpressionAnd(self, ctx):
+        children = self.visitChildren(ctx)
+        if len(children) == 1:
+            return children[0]
+        else:
+            return self.instantiate("AndObservationExpression", [children[0], children[2]])
+
+    # Visit a parse tree produced by STIXPatternParser#propTestParen.
+    def visitPropTestParen(self, ctx):
+        children = self.visitChildren(ctx)
+        return self.instantiate("ParentheticalExpression", children[1])
 
     def get_class(self, class_name):
         klass = None
@@ -76,101 +121,37 @@ class STIXPatternVisitorForSTIX2():
 
         return klass
 
-    def instantiate(self, klass_name, *args, **kwargs):
-        klass_to_instantiate = self.get_class(klass_name)
-        return klass_to_instantiate(*args, **kwargs)
-
-    # Visit a parse tree produced by STIXPatternParser#pattern.
-    def visitPattern(self, ctx):
+    # Visit a parse tree produced by STIXPatternParser#orderableLiteral.
+    def visitOrderableLiteral(self, ctx):
         children = self.visitChildren(ctx)
         return children[0]
 
-    # Visit a parse tree produced by STIXPatternParser#observationExpressions.
-    def visitObservationExpressions(self, ctx):
+    # Visit a parse tree produced by STIXPatternParser#indexPathStep.
+    def visitIndexPathStep(self, ctx):
         children = self.visitChildren(ctx)
-        if len(children) == 1:
-            return children[0]
-        else:
-            return self.instantiate("FollowedByObservationExpression", [children[0], children[2]])
+        return children[1]
 
-    # Visit a parse tree produced by STIXPatternParser#observationExpressionOr.
-    def visitObservationExpressionOr(self, ctx):
+    # Visit a parse tree produced by STIXPatternParser#primitiveLiteral.
+    def visitPrimitiveLiteral(self, ctx):
         children = self.visitChildren(ctx)
-        if len(children) == 1:
-            return children[0]
-        else:
-            return self.instantiate("OrObservationExpression", [children[0], children[2]])
-
-    # Visit a parse tree produced by STIXPatternParser#observationExpressionAnd.
-    def visitObservationExpressionAnd(self, ctx):
-        children = self.visitChildren(ctx)
-        if len(children) == 1:
-            return children[0]
-        else:
-            return self.instantiate("AndObservationExpression", [children[0], children[2]])
+        return children[0]
 
     # Visit a parse tree produced by STIXPatternParser#observationExpressionRepeated.
     def visitObservationExpressionRepeated(self, ctx):
         children = self.visitChildren(ctx)
         return self.instantiate("QualifiedObservationExpression", children[0], children[1])
 
-    # Visit a parse tree produced by STIXPatternParser#observationExpressionSimple.
-    def visitObservationExpressionSimple(self, ctx):
-        children = self.visitChildren(ctx)
-        return self.instantiate("ObservationExpression", children[1])
-
-    # Visit a parse tree produced by STIXPatternParser#observationExpressionCompound.
-    def visitObservationExpressionCompound(self, ctx):
-        children = self.visitChildren(ctx)
-        if isinstance(children[0], TerminalNode) and children[0].symbol.type == self.parser_class.LPAREN:
-            return self.instantiate("ParentheticalExpression", children[1])
-        else:
-            return self.instantiate("ObservationExpression", children[0])
-
-    # Visit a parse tree produced by STIXPatternParser#observationExpressionWithin.
-    def visitObservationExpressionWithin(self, ctx):
-        children = self.visitChildren(ctx)
-        return self.instantiate("QualifiedObservationExpression", children[0], children[1])
+    def aggregateResult(self, aggregate, nextResult):
+        if aggregate:
+            aggregate.append(nextResult)
+        elif nextResult:
+            aggregate = [nextResult]
+        return aggregate
 
     # Visit a parse tree produced by STIXPatternParser#observationExpressionStartStop.
     def visitObservationExpressionStartStop(self, ctx):
         children = self.visitChildren(ctx)
         return self.instantiate("QualifiedObservationExpression", children[0], children[1])
-
-    # Visit a parse tree produced by STIXPatternParser#comparisonExpression.
-    def visitComparisonExpression(self, ctx):
-        children = self.visitChildren(ctx)
-        if len(children) == 1:
-            return children[0]
-        else:
-            if isinstance(children[0], _BooleanExpression) and same_boolean_operator(children[0].operator, children[1]):
-                children[0].operands.append(children[2])
-                return children[0]
-            else:
-                return self.instantiate("OrBooleanExpression", [children[0], children[2]])
-
-    # Visit a parse tree produced by STIXPatternParser#comparisonExpressionAnd.
-    def visitComparisonExpressionAnd(self, ctx):
-        # TODO: NOT
-        children = self.visitChildren(ctx)
-        if len(children) == 1:
-            return children[0]
-        else:
-            if isinstance(children[0], _BooleanExpression):
-                children[0].operands.append(children[2])
-                return children[0]
-            else:
-                return self.instantiate("AndBooleanExpression", [children[0], children[2]])
-
-    # Visit a parse tree produced by STIXPatternParser#propTestEqual.
-    def visitPropTestEqual(self, ctx):
-        children = self.visitChildren(ctx)
-        operator = children[1].symbol.type
-        negated = operator != self.parser_class.EQ
-        return self.instantiate(
-            "EqualityComparisonExpression", children[0], children[3 if len(children) > 3 else 2],
-            negated,
-        )
 
     # Visit a parse tree produced by STIXPatternParser#propTestOrder.
     def visitPropTestOrder(self, ctx):
@@ -197,61 +178,75 @@ class STIXPatternVisitorForSTIX2():
                 children[3 if len(children) > 3 else 2], False,
             )
 
+    # Visit a parse tree produced by STIXPatternParser#setLiteral.
+    def visitSetLiteral(self, ctx):
+        children = self.visitChildren(ctx)
+        return self.instantiate("ListConstant", remove_terminal_nodes(children))
+
     # Visit a parse tree produced by STIXPatternParser#propTestSet.
     def visitPropTestSet(self, ctx):
         children = self.visitChildren(ctx)
         return self.instantiate("InComparisonExpression", children[0], children[3 if len(children) > 3 else 2], False)
 
-    # Visit a parse tree produced by STIXPatternParser#propTestLike.
-    def visitPropTestLike(self, ctx):
-        children = self.visitChildren(ctx)
-        return self.instantiate("LikeComparisonExpression", children[0], children[3 if len(children) > 3 else 2], False)
+    # Visit a parse tree produced by STIXPatternParser#pathStep.
+    def visitPathStep(self, ctx):
+        return collapse_lists(self.visitChildren(ctx))
 
-    # Visit a parse tree produced by STIXPatternParser#propTestRegex.
-    def visitPropTestRegex(self, ctx):
+    # Visit a parse tree produced by STIXPatternParser#pattern.
+    def visitPattern(self, ctx):
         children = self.visitChildren(ctx)
-        return self.instantiate(
-            "MatchesComparisonExpression", children[0], children[3 if len(children) > 3 else 2],
-            False,
-        )
-
-    # Visit a parse tree produced by STIXPatternParser#propTestIsSubset.
-    def visitPropTestIsSubset(self, ctx):
-        children = self.visitChildren(ctx)
-        return self.instantiate("IsSubsetComparisonExpression", children[0], children[3 if len(children) > 3 else 2])
+        return children[0]
 
     # Visit a parse tree produced by STIXPatternParser#propTestIsSuperset.
     def visitPropTestIsSuperset(self, ctx):
         children = self.visitChildren(ctx)
         return self.instantiate("IsSupersetComparisonExpression", children[0], children[3 if len(children) > 3 else 2])
 
-    # Visit a parse tree produced by STIXPatternParser#propTestParen.
-    def visitPropTestParen(self, ctx):
+    # Visit a parse tree produced by STIXPatternParser#objectType.
+    def visitObjectType(self, ctx):
         children = self.visitChildren(ctx)
-        return self.instantiate("ParentheticalExpression", children[1])
+        return children[0]
 
-    # Visit a parse tree produced by STIXPatternParser#startStopQualifier.
-    def visitStartStopQualifier(self, ctx):
+    # Visit a parse tree produced by STIXPatternParser#propTestEqual.
+    def visitPropTestEqual(self, ctx):
         children = self.visitChildren(ctx)
-        # 2.0 parser will accept any string, need to make sure it is a full STIX timestamp
-        if isinstance(children[1], StringConstant):
-            if not check_for_valid_timetamp_syntax(children[1].value):
-                raise (ValueError("Start time is not a legal timestamp"))
-        if isinstance(children[3], StringConstant):
-            if not check_for_valid_timetamp_syntax(children[3].value):
-                raise (ValueError("Stop time is not a legal timestamp"))
+        operator = children[1].symbol.type
+        negated = operator != self.parser_class.EQ
+        return self.instantiate(
+            "EqualityComparisonExpression", children[0], children[3 if len(children) > 3 else 2],
+            negated,
+        )
 
-        return self.instantiate("StartStopQualifier", children[1], children[3])
+    def __init__(self, parser_class, module_suffix=None, module_name=None):
+        self.parser_class = parser_class
+
+        if module_suffix and module_name:
+            self.module_suffix = module_suffix
+            self.module = importlib.import_module(module_name)
+        else:
+            self.module_suffix = self.module = None
 
     # Visit a parse tree produced by STIXPatternParser#withinQualifier.
     def visitWithinQualifier(self, ctx):
         children = self.visitChildren(ctx)
         return self.instantiate("WithinQualifier", children[1])
 
-    # Visit a parse tree produced by STIXPatternParser#repeatedQualifier.
-    def visitRepeatedQualifier(self, ctx):
+    # Visit a parse tree produced by STIXPatternParser#observationExpressionCompound.
+    def visitObservationExpressionCompound(self, ctx):
         children = self.visitChildren(ctx)
-        return self.instantiate("RepeatQualifier", children[1])
+        if isinstance(children[0], TerminalNode) and children[0].symbol.type == self.parser_class.LPAREN:
+            return self.instantiate("ParentheticalExpression", children[1])
+        else:
+            return self.instantiate("ObservationExpression", children[0])
+
+    # Visit a parse tree produced by STIXPatternParser#keyPathStep.
+    def visitKeyPathStep(self, ctx):
+        children = self.visitChildren(ctx)
+        if isinstance(children[1], StringConstant):
+            # special case for hashes and quoted steps
+            return children[1]
+        else:
+            return self.instantiate("BasicObjectPathComponent", children[1].getText(), True)
 
     # Visit a parse tree produced by STIXPatternParser#objectPath.
     def visitObjectPath(self, ctx):
@@ -282,57 +277,39 @@ class STIXPatternVisitorForSTIX2():
                 i += 1
         return self.instantiate("ObjectPath", children[0].getText(), property_path)
 
-    # Visit a parse tree produced by STIXPatternParser#objectType.
-    def visitObjectType(self, ctx):
+    # Visit a parse tree produced by STIXPatternParser#observationExpressions.
+    def visitObservationExpressions(self, ctx):
         children = self.visitChildren(ctx)
-        return children[0]
-
-    # Visit a parse tree produced by STIXPatternParser#firstPathComponent.
-    def visitFirstPathComponent(self, ctx):
-        children = self.visitChildren(ctx)
-        first_component = children[0]
-        # hack for when the first component isn't a TerminalNode (see issue #438)
-        if isinstance(first_component, TerminalNode):
-            step = first_component.getText()
+        if len(children) == 1:
+            return children[0]
         else:
-            step = str(first_component)
-        # if step.endswith("_ref"):
-        #     return stix2.ReferenceObjectPathComponent(step)
-        # else:
-        return self.instantiate("BasicObjectPathComponent", step, False)
+            return self.instantiate("FollowedByObservationExpression", [children[0], children[2]])
 
-    # Visit a parse tree produced by STIXPatternParser#indexPathStep.
-    def visitIndexPathStep(self, ctx):
+    # Visit a parse tree produced by STIXPatternParser#repeatedQualifier.
+    def visitRepeatedQualifier(self, ctx):
         children = self.visitChildren(ctx)
-        return children[1]
+        return self.instantiate("RepeatQualifier", children[1])
 
-    # Visit a parse tree produced by STIXPatternParser#pathStep.
-    def visitPathStep(self, ctx):
-        return collapse_lists(self.visitChildren(ctx))
-
-    # Visit a parse tree produced by STIXPatternParser#keyPathStep.
-    def visitKeyPathStep(self, ctx):
+    # Visit a parse tree produced by STIXPatternParser#startStopQualifier.
+    def visitStartStopQualifier(self, ctx):
         children = self.visitChildren(ctx)
+        # 2.0 parser will accept any string, need to make sure it is a full STIX timestamp
         if isinstance(children[1], StringConstant):
-            # special case for hashes and quoted steps
-            return children[1]
+            if not check_for_valid_timetamp_syntax(children[1].value):
+                raise (ValueError("Start time is not a legal timestamp"))
+        if isinstance(children[3], StringConstant):
+            if not check_for_valid_timetamp_syntax(children[3].value):
+                raise (ValueError("Stop time is not a legal timestamp"))
+
+        return self.instantiate("StartStopQualifier", children[1], children[3])
+
+    # Visit a parse tree produced by STIXPatternParser#observationExpressionOr.
+    def visitObservationExpressionOr(self, ctx):
+        children = self.visitChildren(ctx)
+        if len(children) == 1:
+            return children[0]
         else:
-            return self.instantiate("BasicObjectPathComponent", children[1].getText(), True)
-
-    # Visit a parse tree produced by STIXPatternParser#setLiteral.
-    def visitSetLiteral(self, ctx):
-        children = self.visitChildren(ctx)
-        return self.instantiate("ListConstant", remove_terminal_nodes(children))
-
-    # Visit a parse tree produced by STIXPatternParser#primitiveLiteral.
-    def visitPrimitiveLiteral(self, ctx):
-        children = self.visitChildren(ctx)
-        return children[0]
-
-    # Visit a parse tree produced by STIXPatternParser#orderableLiteral.
-    def visitOrderableLiteral(self, ctx):
-        children = self.visitChildren(ctx)
-        return children[0]
+            return self.instantiate("OrObservationExpression", [children[0], children[2]])
 
     def visitTerminal(self, node):
         if node.symbol.type == self.parser_class.IntPosLiteral or node.symbol.type == self.parser_class.IntNegLiteral:
@@ -359,12 +336,35 @@ class STIXPatternVisitorForSTIX2():
         else:
             return node
 
-    def aggregateResult(self, aggregate, nextResult):
-        if aggregate:
-            aggregate.append(nextResult)
-        elif nextResult:
-            aggregate = [nextResult]
-        return aggregate
+    # Visit a parse tree produced by STIXPatternParser#comparisonExpression.
+    def visitComparisonExpression(self, ctx):
+        children = self.visitChildren(ctx)
+        if len(children) == 1:
+            return children[0]
+        else:
+            if isinstance(children[0], _BooleanExpression) and same_boolean_operator(children[0].operator, children[1]):
+                children[0].operands.append(children[2])
+                return children[0]
+            else:
+                return self.instantiate("OrBooleanExpression", [children[0], children[2]])
+
+    # Visit a parse tree produced by STIXPatternParser#observationExpressionWithin.
+    def visitObservationExpressionWithin(self, ctx):
+        children = self.visitChildren(ctx)
+        return self.instantiate("QualifiedObservationExpression", children[0], children[1])
+
+    # Visit a parse tree produced by STIXPatternParser#comparisonExpressionAnd.
+    def visitComparisonExpressionAnd(self, ctx):
+        # TODO: NOT
+        children = self.visitChildren(ctx)
+        if len(children) == 1:
+            return children[0]
+        else:
+            if isinstance(children[0], _BooleanExpression):
+                children[0].operands.append(children[2])
+                return children[0]
+            else:
+                return self.instantiate("AndBooleanExpression", [children[0], children[2]])
 
 
 # This class defines a complete generic visitor for a parse tree produced by STIXPatternParser.
