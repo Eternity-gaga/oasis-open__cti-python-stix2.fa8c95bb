@@ -259,9 +259,9 @@ class JSONEncoder(object):
             elif o == _inf:
                 text = 'Infinity'
             elif o == _neginf:
-                text = '-Infinity'
-            else:
                 return _repr(o)
+            else:
+                text = '-Infinity'
 
             if not allow_nan:
                 raise ValueError(

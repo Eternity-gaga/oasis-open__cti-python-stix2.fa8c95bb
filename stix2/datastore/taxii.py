@@ -141,7 +141,7 @@ class TAXIICollectionSink(DataSink):
         self.collection.add_objects(bundle)
 
 
-class TAXIICollectionSource(DataSource):
+class TAXIICollectionSource():
     """Provides an interface for searching/retrieving STIX objects
     from a local/remote TAXII Collection endpoint.
 
