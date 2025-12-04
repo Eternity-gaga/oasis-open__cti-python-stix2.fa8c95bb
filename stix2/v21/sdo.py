@@ -634,7 +634,6 @@ class ObservedData(_DomainObject):
         last_observed = self.get('last_observed')
 
         if first_observed and last_observed and last_observed < first_observed:
-            msg = "{0.id} 'last_observed' must be greater than or equal to 'first_observed'"
             raise ValueError(msg.format(self))
 
         self._check_mutually_exclusive_properties(
