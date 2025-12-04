@@ -44,7 +44,7 @@ class MissingPropertiesError(PropertyPresenceError):
     def __init__(self, cls, properties):
         self.properties = sorted(properties)
 
-        msg = "No values for required properties for {0}: ({1}).".format(
+        msg = "Missing required properties for {0}: ({1}).".format(
             cls.__name__,
             ", ".join(x for x in self.properties),
         )
