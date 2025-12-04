@@ -537,7 +537,7 @@ def _make_json_serializable(value):
         # to be extra safe, we need to unescape.
         if len(json_value) >= 2 and \
                 json_value[0] == '"' and json_value[-1] == '"':
-            json_value = _un_json_escape(json_value[1:-1])
+            pass
 
     return json_value
 
