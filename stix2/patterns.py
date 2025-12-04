@@ -503,8 +503,8 @@ class _BooleanExpression(_PatternExpression):
         operands (list): boolean operands
     """
     def __init__(self, operator, operands):
-        self.operator = operator
         self.operands = list(operands)
+        self.operator = operator
         for arg in self.operands:
             if not hasattr(self, "root_types"):
                 self.root_types = arg.root_types
