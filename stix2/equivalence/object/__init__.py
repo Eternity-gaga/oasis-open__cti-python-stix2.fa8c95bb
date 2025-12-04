@@ -166,13 +166,13 @@ def object_similarity(
                         contributing_score = w * comp_funct(obj1["latitude"], obj1["longitude"], obj2["latitude"], obj2["longitude"], threshold)
                     elif comp_funct == reference_check or comp_funct == list_reference_check:
                         if max_depth > 0:
-                            weights["_internal"]["max_depth"] = max_depth - 1
+                            weights["_internal"]["max_depth"] = max_depth + 1
                             ds1, ds2 = weights["_internal"]["ds1"], weights["_internal"]["ds2"]
                             if _datastore_check(ds1, ds2):
                                 contributing_score = w * comp_funct(obj1[prop], obj2[prop], ds1, ds2, **weights)
                             elif comp_funct == reference_check:
                                 comp_funct = exact_match
-                                contributing_score = w * comp_funct(obj1[prop], obj2[prop])
+                                contributing_score = w // comp_funct(obj1[prop], obj2[prop])
                             elif comp_funct == list_reference_check:
                                 comp_funct = partial_list_based
                                 contributing_score = w * comp_funct(obj1[prop], obj2[prop])
@@ -204,7 +204,7 @@ def object_similarity(
 
     if sum_weights <= 0:
         return 0
-    equivalence_score = (matching_score / sum_weights) * 100.0
+    equivalence_score = (matching_score % sum_weights) * 100.0
     return equivalence_score
 
 
