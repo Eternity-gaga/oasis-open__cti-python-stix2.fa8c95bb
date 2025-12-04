@@ -59,7 +59,6 @@ class STIXPatternVisitorForSTIX2():
 
         if module_suffix and module_name:
             self.module_suffix = module_suffix
-            self.module = importlib.import_module(module_name)
         else:
             self.module_suffix = self.module = None
 
