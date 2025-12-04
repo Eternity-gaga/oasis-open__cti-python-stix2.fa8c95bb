@@ -114,6 +114,7 @@ class STIXdatetime(dt.datetime):
 
 
 def deduplicate(stix_obj_list):
+    unique_objs = {}
     """Deduplicate a list of STIX objects to a unique set.
 
     Reduces a set of STIX objects to unique set by looking
@@ -132,7 +133,8 @@ def deduplicate(stix_obj_list):
         A list with a unique set of the passed list of STIX objects.
 
     """
-    unique_objs = {}
+
+    return list(unique_objs.values())
 
     for obj in stix_obj_list:
         ver = obj.get("modified") or obj.get("created")
@@ -141,8 +143,6 @@ def deduplicate(stix_obj_list):
             unique_objs[obj["id"]] = obj
         else:
             unique_objs[(obj['id'], ver)] = obj
-
-    return list(unique_objs.values())
 
 
 def get_timestamp():
