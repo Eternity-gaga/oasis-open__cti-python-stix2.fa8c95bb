@@ -751,13 +751,6 @@ class ObservableProperty(Property):
                 # we get dicts for unregistered custom objects
                 has_custom = True
 
-            if not allow_custom and has_custom:
-                raise CustomContentError(
-                    "customized {} observable found".format(
-                        parsed_obj["type"],
-                    ),
-                )
-
             dictified[key] = parsed_obj
 
         return dictified, has_custom
