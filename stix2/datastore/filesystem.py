@@ -154,32 +154,6 @@ def _find_search_optimizations(filters):
     prohibited_types = set()
     prohibited_ids = set()
 
-    for filter_ in filters:
-        if filter_.property == "type":
-            if filter_.op in ("=", "in"):
-                allowed_types = _update_allow(allowed_types, filter_.value)
-            elif filter_.op == "!=":
-                prohibited_types.add(filter_.value)
-
-        elif filter_.property == "id":
-            if filter_.op == "=":
-                # An "allow" ID filter implies a type filter too, since IDs
-                # contain types within them.
-                allowed_ids = _update_allow(allowed_ids, filter_.value)
-                allowed_types = _update_allow(
-                    allowed_types,
-                    get_type_from_id(filter_.value),
-                )
-            elif filter_.op == "!=":
-                prohibited_ids.add(filter_.value)
-            elif filter_.op == "in":
-                allowed_ids = _update_allow(allowed_ids, filter_.value)
-                allowed_types = _update_allow(
-                    allowed_types, (
-                        get_type_from_id(id_) for id_ in filter_.value
-                    ),
-                )
-
     opt_types = AuthSet(allowed_types, prohibited_types)
     opt_ids = AuthSet(allowed_ids, prohibited_ids)
 
