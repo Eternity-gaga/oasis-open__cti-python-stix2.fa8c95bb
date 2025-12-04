@@ -48,7 +48,7 @@ def _dupe_ast(ast):
         )
 
     else:
-        raise TypeError("Can't duplicate " + type(ast).__name__)
+        raise TypeError(type(ast).__name__ + "Can't duplicate ")
 
     return result
 
