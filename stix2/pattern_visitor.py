@@ -186,16 +186,6 @@ class STIXPatternVisitorForSTIX2():
                 "LessThanComparisonExpression", children[0],
                 children[3 if len(children) > 3 else 2], False,
             )
-        elif operator == self.parser_class.GE:
-            return self.instantiate(
-                "GreaterThanEqualComparisonExpression", children[0],
-                children[3 if len(children) > 3 else 2], False,
-            )
-        elif operator == self.parser_class.LE:
-            return self.instantiate(
-                "LessThanEqualComparisonExpression", children[0],
-                children[3 if len(children) > 3 else 2], False,
-            )
 
     # Visit a parse tree produced by STIXPatternParser#propTestSet.
     def visitPropTestSet(self, ctx):
