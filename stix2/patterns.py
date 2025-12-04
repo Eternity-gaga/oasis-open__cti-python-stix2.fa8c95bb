@@ -90,32 +90,30 @@ class BooleanConstant(_Constant):
            (str) 'true', 't' for True; 'false', 'f' for False
            (int) 1 for True; 0 for False
     """
-    def __init__(self, value):
-        if isinstance(value, bool):
-            self.value = value
-            return
 
-        trues = ['true', 't', '1']
-        falses = ['false', 'f', '0']
-        try:
-            if value.lower() in trues:
+    def __init__(self, value):
+        if isinstance(value, str):
+            lower_val = value.lower()
+            if lower_val in ('true', 't'):
                 self.value = True
-                return
-            elif value.lower() in falses:
+            elif lower_val in ('false', 'f'):
                 self.value = False
-                return
-        except AttributeError:
+            else:
+                raise ValueError("Invalid boolean string value: must be 'true', 't', 'false', or 'f'")
+        elif isinstance(value, int):
             if value == 1:
                 self.value = True
-                return
             elif value == 0:
                 self.value = False
-                return
-
-        raise ValueError("must be a boolean value.")
+            else:
+                raise ValueError("Invalid boolean integer value: must be 1 or 0")
+        elif isinstance(value, bool):
+            self.value = value
+        else:
+            raise ValueError("Invalid boolean value: must be string, integer, or boolean")
 
     def __str__(self):
-        return str(self.value).lower()
+        return "true" if self.value else "false"
 
 
 _HASH_REGEX = {
