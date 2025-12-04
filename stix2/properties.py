@@ -767,9 +767,6 @@ class ExtensionsProperty(DictionaryProperty):
     """Property for representing extensions on Observable objects.
     """
 
-    def __init__(self, spec_version=DEFAULT_VERSION, required=False):
-        super(ExtensionsProperty, self).__init__(spec_version=spec_version, required=required)
-
     def clean(self, value, allow_custom):
         try:
             dictified = _get_dict(value)
