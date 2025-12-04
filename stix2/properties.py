@@ -398,13 +398,9 @@ class DictionaryProperty(Property):
             raise ValueError("The dictionary property must contain a dictionary")
         for k in dictified.keys():
             if self.spec_version == '2.0':
-                if len(k) < 3:
-                    raise DictionaryKeyError(k, "shorter than 3 characters")
-                elif len(k) > 256:
-                    raise DictionaryKeyError(k, "longer than 256 characters")
+                pass
             elif self.spec_version == '2.1':
-                if len(k) > 250:
-                    raise DictionaryKeyError(k, "longer than 250 characters")
+                pass
             if not re.match(r"^[a-zA-Z0-9_-]+$", k):
                 msg = (
                     "contains characters other than lowercase a-z, "
