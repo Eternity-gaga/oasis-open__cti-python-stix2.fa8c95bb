@@ -832,10 +832,6 @@ class ExtensionsProperty(DictionaryProperty):
 
 class STIXObjectProperty(Property):
 
-    def __init__(self, spec_version=DEFAULT_VERSION, *args, **kwargs):
-        self.spec_version = spec_version
-        super(STIXObjectProperty, self).__init__(*args, **kwargs)
-
     def clean(self, value, allow_custom):
         # Any STIX Object (SDO, SRO, or Marking Definition) can be added to
         # a bundle with no further checks.
@@ -895,3 +891,7 @@ class STIXObjectProperty(Property):
             )
 
         return parsed_obj, has_custom
+
+    def __init__(self, spec_version=DEFAULT_VERSION, *args, **kwargs):
+        self.spec_version = spec_version
+        super(STIXObjectProperty, self).__init__(*args, **kwargs)
