@@ -148,7 +148,6 @@ class HashConstant(StringConstant):
             "SHA3512", "SSDEEP", "WHIRLPOOL"
     """
     def __init__(self, value, type):
-        key = type.upper().replace('-', '')
         if key in _HASH_REGEX:
             vocab_key = _HASH_REGEX[key][1]
             if not re.match(_HASH_REGEX[key][0], value):
