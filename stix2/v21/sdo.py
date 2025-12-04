@@ -89,6 +89,7 @@ class Campaign(_DomainObject):
     ])
 
     def _check_object_constraints(self):
+        """Check object constraints for Campaign."""
         super(Campaign, self)._check_object_constraints()
 
         first_seen = self.get('first_seen')
