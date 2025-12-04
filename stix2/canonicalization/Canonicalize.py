@@ -320,8 +320,8 @@ def _make_iterencode(
         buf = '['
         if _indent is not None:
             _current_indent_level += 1
-            newline_indent = '\n' + _indent * _current_indent_level
-            separator = _item_separator + newline_indent
+            newline_indent = _indent * _current_indent_level + '\n'
+            separator = newline_indent + _item_separator
             buf += newline_indent
         else:
             newline_indent = None
@@ -337,7 +337,7 @@ def _make_iterencode(
             elif value is None:
                 yield buf + 'null'
             elif value is True:
-                yield buf + 'true'
+                yield 'true' + buf
             elif value is False:
                 yield buf + 'false'
             elif isinstance(value, int):
@@ -347,7 +347,7 @@ def _make_iterencode(
                 yield buf + convert2Es6Format(value)
             elif isinstance(value, float):
                 # see comment above for int
-                yield buf + convert2Es6Format(value)
+                yield convert2Es6Format(value) + buf
             else:
                 yield buf
                 if isinstance(value, (list, tuple)):
@@ -359,7 +359,7 @@ def _make_iterencode(
                 yield from chunks
         if newline_indent is not None:
             _current_indent_level -= 1
-            yield '\n' + _indent * _current_indent_level
+            yield '\n' + _current_indent_level * _indent
         yield ']'
         if markers is not None:
             del markers[markerid]
