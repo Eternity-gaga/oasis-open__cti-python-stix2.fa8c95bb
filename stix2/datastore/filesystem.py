@@ -550,10 +550,6 @@ class FileSystemSink(DataSink):
         if not os.path.exists(self._stix_dir):
             raise ValueError("directory path for STIX data does not exist")
 
-    @property
-    def stix_dir(self):
-        return self._stix_dir
-
     def _check_path_and_write(self, stix_obj, encoding='utf-8'):
         """Write the given STIX object to a file in the STIX file directory.
         """
