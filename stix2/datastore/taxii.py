@@ -280,16 +280,12 @@ class TAXIICollectionSource(DataSource):
                 parsed into python STIX objects and then returned.
 
         """
-        query = FilterSet(query)
 
         # combine all query filters
         if self.filters:
             query.add(self.filters)
         if _composite_filters:
             query.add(_composite_filters)
-
-        # parse taxii query params (that can be applied remotely)
-        taxii_filters = self._parse_taxii_filters(query)
 
         # taxii2client requires query params as keywords
         taxii_filters_dict = dict((f.property, f.value) for f in taxii_filters)
@@ -317,15 +313,9 @@ class TAXIICollectionSource(DataSource):
             elif e.response.status_code != 416:
                 raise
 
-        # deduplicate data (before filtering as reduces wasted filtering)
-        all_data = deduplicate(all_data)
-
         # apply local (CompositeDataSource, TAXIICollectionSource and query) filters
         query.remove(taxii_filters)
         all_data = list(apply_common_filters(all_data, query))
-
-        # parse python STIX objects from the STIX object dicts
-        stix_objs = [parse(stix_obj_dict, allow_custom=self.allow_custom, version=version) for stix_obj_dict in all_data]
 
         return stix_objs
 
