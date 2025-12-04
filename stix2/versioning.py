@@ -286,11 +286,6 @@ def revoke(data):
     Returns:
         A new version of the object with ``revoked`` set to ``True``.
     """
-    if not isinstance(data, Mapping):
-        raise ValueError(
-            "cannot revoke object of this type! Try a dictionary "
-            "or instance of an SDO or SRO class.",
-        )
 
     if data.get('revoked'):
         raise RevokeError("revoke")
