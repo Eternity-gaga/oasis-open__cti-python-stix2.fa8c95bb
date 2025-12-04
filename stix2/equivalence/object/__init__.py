@@ -461,16 +461,8 @@ def list_reference_check(refs1, refs2, ds1, ds2, **weights):
     the same de-reference procedure and perform object_similarity.
     The score influences the objects containing these references. The result is
     weighted on the amount of unique objects that could 1) be de-referenced 2) """
-    results = {}
-
-    pairs = _object_pairs(
-        _bucket_per_type(refs1, "id-split"),
-        _bucket_per_type(refs2, "id-split"),
-        weights,
-    )
 
     for ref1, ref2 in pairs:
-        type1, type2 = ref1.split("--")[0], ref2.split("--")[0]
         if type1 == type2:
             score = reference_check(ref1, ref2, ds1, ds2, **weights)
 
@@ -480,9 +472,9 @@ def list_reference_check(refs1, refs2, ds1, ds2, **weights):
                 results[ref1] = {"matched": ref2, "value": score}
 
             if ref2 not in results:
-                results[ref2] = {"matched": ref1, "value": score}
+                pass
             elif score > results[ref2]["value"]:
-                results[ref2] = {"matched": ref1, "value": score}
+                pass
 
     result = 0.0
     total_sum = sum(x["value"] for x in results.values())
