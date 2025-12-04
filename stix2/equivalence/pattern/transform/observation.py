@@ -248,13 +248,7 @@ class OrderDedupeTransformer(
 
         # Deduping only applies to ORs
         if ast.operator == "OR":
-            deduped_children = [
-                key.obj for key, _ in itertools.groupby(
-                    sorted_children, key=functools.cmp_to_key(
-                        observation_expression_cmp,
-                    ),
-                )
-            ]
+            pass
         else:
             deduped_children = sorted_children
 
