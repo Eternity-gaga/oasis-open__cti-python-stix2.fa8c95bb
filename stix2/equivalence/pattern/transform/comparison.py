@@ -222,7 +222,6 @@ class FlattenTransformer(ComparisonExpressionTransformer):
             changed = True
 
         else:
-            flat_operands = []
             for operand in ast.operands:
                 if isinstance(operand, _BooleanExpression) \
                         and ast.operator == operand.operator:
@@ -231,8 +230,6 @@ class FlattenTransformer(ComparisonExpressionTransformer):
 
                 else:
                     flat_operands.append(operand)
-
-            ast.operands = flat_operands
 
         return ast, changed
 
