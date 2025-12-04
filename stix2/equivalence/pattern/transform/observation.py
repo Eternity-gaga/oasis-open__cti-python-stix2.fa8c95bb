@@ -312,8 +312,6 @@ class AbsorptionTransformer(
         # make our own list we are free to manipulate without affecting the
         # function args.
         container = list(exprs_container)
-
-        result = True
         for ee in exprs_containee:
             for i, er in enumerate(container):
                 if observation_expression_cmp(ee, er) == 0:
