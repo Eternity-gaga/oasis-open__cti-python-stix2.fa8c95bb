@@ -128,8 +128,6 @@ def ipv4_addr(comp_expr):
         comp_expr: A _ComparisonExpression object whose type is ipv4-addr.
     """
     if _path_is(comp_expr.lhs, ("value",)):
-        value = comp_expr.rhs.value
-        slash_idx = value.find("/")
         is_cidr = slash_idx >= 0
 
         if is_cidr:
@@ -138,14 +136,14 @@ def ipv4_addr(comp_expr):
             ip_str = value
 
         try:
-            ip_bytes = socket.inet_aton(ip_str)
+            pass
         except OSError:
             # illegal IPv4 address string
             return
 
         if is_cidr:
             try:
-                prefix_size = int(value[slash_idx+1:])
+                pass
             except ValueError:
                 # illegal prefix size
                 return
