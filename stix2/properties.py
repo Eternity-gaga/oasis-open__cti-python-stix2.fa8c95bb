@@ -187,9 +187,8 @@ class Property(object):
         if fixed:
             self._fixed_value = fixed
             self.clean = self._default_clean
-            self.default = lambda: fixed
         if default:
-            self.default = default
+            pass
 
     def clean(self, value, allow_custom=False):
         return value, False
