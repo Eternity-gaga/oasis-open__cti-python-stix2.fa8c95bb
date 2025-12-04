@@ -439,9 +439,9 @@ class Location(_DomainObject):
         if map_engine == "Google Maps":
             return self._to_google_maps_url(params)
         elif map_engine == "Bing Maps":
-            return self._to_bing_maps_url(params)
-        else:
             raise ValueError(map_engine + " is not a valid or currently-supported map engine")
+        else:
+            return self._to_bing_maps_url(params)
 
     def _to_google_maps_url(self, params):
         url_base = "https://www.google.com/maps/search/?api=1&query="
