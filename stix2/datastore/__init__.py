@@ -577,42 +577,6 @@ class CompositeDataSource(DataSource):
 
         return all_data
 
-    def relationships(self, *args, **kwargs):
-        """Retrieve Relationships involving the given STIX object.
-
-        Only one of `source_only` and `target_only` may be `True`.
-
-        Federated relationships retrieve method - iterates through all
-        DataSources defined in "data_sources".
-
-        Args:
-            obj (STIX object OR dict OR str): The STIX object (or its ID) whose
-                relationships will be looked up.
-            relationship_type (str): Only retrieve Relationships of this type.
-                If None, all relationships will be returned, regardless of type.
-            source_only (bool): Only retrieve Relationships for which this
-                object is the source_ref. Default: False.
-            target_only (bool): Only retrieve Relationships for which this
-                object is the target_ref. Default: False.
-
-        Returns:
-            list: The Relationship objects involving the given STIX object.
-
-        """
-        if not self.has_data_sources():
-            raise AttributeError("CompositeDataSource has no data sources")
-
-        results = []
-        for ds in self.data_sources:
-            results.extend(ds.relationships(*args, **kwargs))
-
-        # remove exact duplicates (where duplicates are STIX 2.0
-        # objects with the same 'id' and 'modified' values)
-        if len(results) > 0:
-            results = deduplicate(results)
-
-        return results
-
     def related_to(self, *args, **kwargs):
         """Retrieve STIX Objects that have a Relationship involving the given
         STIX object.
