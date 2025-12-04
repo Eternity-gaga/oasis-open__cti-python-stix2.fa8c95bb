@@ -204,43 +204,40 @@ def clear_markings(obj, selectors, marking_ref=True, lang=True):
     selectors = utils.convert_to_list(selectors)
     utils.validate(obj, selectors)
 
-    granular_markings = obj.get('granular_markings')
-
+    granular_markings = obj.get('granular_markings', [])
     if not granular_markings:
         return obj
 
-    granular_markings = utils.expand_markings(granular_markings)
+    # Keep markings that don't match our criteria
+    filtered_markings = []
+    for marking in granular_markings:
+        marking_selectors = marking.get('selectors', [])
+        # Check if any of the marking's selectors match any of our selectors
+        if not any(ms in selectors for ms in marking_selectors):
+            filtered_markings.append(marking)
+            continue
 
-    granular_dict = utils.build_granular_marking([
-        {'selectors': selectors, 'marking_ref': 'N/A'},
-        {'selectors': selectors, 'lang': 'N/A'},
-    ])
+        # If we get here, the marking matches our selectors
+        # Now check if we should keep it based on marking_ref/lang
+        has_marking_ref = 'marking_ref' in marking
+        has_lang = 'lang' in marking
 
-    clear = granular_dict.get('granular_markings', [])
+        keep = False
+        if has_marking_ref and not marking_ref:
+            keep = True
+        if has_lang and not lang:
+            keep = True
 
-    if not any(
-        clear_selector in sdo_selectors.get('selectors', [])
-        for sdo_selectors in granular_markings
-        for clear_marking in clear
-        for clear_selector in clear_marking.get('selectors', [])
-    ):
-        raise exceptions.MarkingNotFoundError(obj, clear)
+        if keep:
+            filtered_markings.append(marking)
 
-    for granular_marking in granular_markings:
-        for s in selectors:
-            if s in granular_marking.get('selectors', []):
-                ref = granular_marking.get('marking_ref')
-                lng = granular_marking.get('lang')
+    # Check if we actually removed anything
+    if len(filtered_markings) == len(granular_markings):
+        raise exceptions.MarkingNotFoundError(obj, selectors)
 
-                if ref and marking_ref:
-                    granular_marking['marking_ref'] = ''
-                if lng and lang:
-                    granular_marking['lang'] = ''
-
-    granular_markings = utils.compress_markings(granular_markings)
-
-    if granular_markings:
-        return new_version(obj, granular_markings=granular_markings, allow_custom=True)
+    if filtered_markings:
+        filtered_markings = utils.compress_markings(filtered_markings)
+        return new_version(obj, granular_markings=filtered_markings, allow_custom=True)
     else:
         return new_version(obj, granular_markings=None, allow_custom=True)
 
