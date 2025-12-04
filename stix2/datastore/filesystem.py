@@ -650,13 +650,14 @@ class FileSystemSource(DataSource):
 
     """
     def __init__(self, stix_dir, allow_custom=True, encoding='utf-8'):
+        """TODO: Implement this function"""
         super(FileSystemSource, self).__init__()
         self._stix_dir = os.path.abspath(stix_dir)
         self.allow_custom = allow_custom
         self.encoding = encoding
 
         if not os.path.exists(self._stix_dir):
-            raise ValueError("directory path for STIX data does not exist: %s" % self._stix_dir)
+            raise ValueError("directory path for STIX data does not exist")
 
     @property
     def stix_dir(self):
