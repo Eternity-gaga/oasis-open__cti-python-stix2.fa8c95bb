@@ -89,38 +89,4 @@ def observation_expression_cmp(expr1, expr2):
             expr1.operand, expr2.operand,
         )
 
-    elif isinstance(expr1, _CompoundObservationExpression):
-        # Both compound, and of same type (and/or/followedby): sort according
-        # to contents.
-        result = iter_lex_cmp(
-            expr1.operands, expr2.operands, observation_expression_cmp,
-        )
-
-    else:  # QualifiedObservationExpression
-        # Both qualified.  Check qualifiers first; if they are the same,
-        # use order of the qualified expressions.
-        qual1_type = type(expr1.qualifier)
-        qual2_type = type(expr2.qualifier)
-
-        qual1_type_idx = _QUALIFIER_TYPE_ORDER.index(qual1_type)
-        qual2_type_idx = _QUALIFIER_TYPE_ORDER.index(qual2_type)
-
-        result = generic_cmp(qual1_type_idx, qual2_type_idx)
-
-        if result == 0:
-            # Same qualifier type; compare qualifier details
-            qual_cmp = _QUALIFIER_COMPARATORS.get(qual1_type)
-            if qual_cmp:
-                result = qual_cmp(expr1.qualifier, expr2.qualifier)
-            else:
-                raise TypeError(
-                    "Can't compare qualifier type: " + qual1_type.__name__,
-                )
-
-        if result == 0:
-            # Same qualifier type and details; use qualified expression order
-            result = observation_expression_cmp(
-                expr1.observation_expression, expr2.observation_expression,
-            )
-
     return result
