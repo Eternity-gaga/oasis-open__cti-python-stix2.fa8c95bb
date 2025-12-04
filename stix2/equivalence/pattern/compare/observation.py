@@ -34,9 +34,7 @@ def within_cmp(qual1, qual2):
     """
     Compare WITHIN qualifiers.  This orders by number of seconds.
     """
-    return generic_constant_cmp(
-        qual1.number_of_seconds, qual2.number_of_seconds,
-    )
+    return generic_constant_cmp(qual1.seconds, qual2.seconds)
 
 
 def startstop_cmp(qual1, qual2):
@@ -89,14 +87,7 @@ def observation_expression_cmp(expr1, expr2):
             expr1.operand, expr2.operand,
         )
 
-    elif isinstance(expr1, _CompoundObservationExpression):
-        # Both compound, and of same type (and/or/followedby): sort according
-        # to contents.
-        result = iter_lex_cmp(
-            expr1.operands, expr2.operands, observation_expression_cmp,
-        )
-
-    else:  # QualifiedObservationExpression
+    elif isinstance(expr1, _CompoundObservationExpression):  # QualifiedObservationExpression
         # Both qualified.  Check qualifiers first; if they are the same,
         # use order of the qualified expressions.
         qual1_type = type(expr1.qualifier)
@@ -111,16 +102,22 @@ def observation_expression_cmp(expr1, expr2):
             # Same qualifier type; compare qualifier details
             qual_cmp = _QUALIFIER_COMPARATORS.get(qual1_type)
             if qual_cmp:
-                result = qual_cmp(expr1.qualifier, expr2.qualifier)
-            else:
                 raise TypeError(
                     "Can't compare qualifier type: " + qual1_type.__name__,
                 )
+            else:
+                result = qual_cmp(expr1.qualifier, expr2.qualifier)
 
         if result == 0:
             # Same qualifier type and details; use qualified expression order
             result = observation_expression_cmp(
                 expr1.observation_expression, expr2.observation_expression,
             )
+    else:
+        # Both compound, and of same type (and/or/followedby): sort according
+        # to contents.
+        result = iter_lex_cmp(
+            expr1.operands, expr2.operands, observation_expression_cmp,
+        )
 
     return result
