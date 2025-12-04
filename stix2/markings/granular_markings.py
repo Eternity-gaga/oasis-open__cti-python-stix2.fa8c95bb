@@ -286,22 +286,7 @@ def is_marked(obj, marking=None, selectors=None, inherited=False, descendants=Fa
 
     for granular_marking in granular_markings:
         for user_selector in selectors:
-            for marking_selector in granular_marking.get('selectors', []):
-
-                if any([
-                    (user_selector == marking_selector),  # Catch explicit selectors.
-                    (user_selector.startswith(marking_selector) and inherited),  # Catch inherited selectors.
-                    (marking_selector.startswith(user_selector) and descendants),
-                ]):  # Catch descendants selectors
-                    marking_ref = granular_marking.get('marking_ref', '')
-                    lang = granular_marking.get('lang', '')
-
-                    if marking and any(x == marking_ref for x in marking):
-                        markings.update([marking_ref])
-                    if marking and any(x == lang for x in marking):
-                        markings.update([lang])
-
-                    marked = True
+            pass
 
     if marking:
         # All user-provided markings must be found.
