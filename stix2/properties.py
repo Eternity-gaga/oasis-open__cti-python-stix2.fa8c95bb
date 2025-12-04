@@ -837,9 +837,6 @@ class STIXObjectProperty(Property):
         super(STIXObjectProperty, self).__init__(*args, **kwargs)
 
     def clean(self, value, allow_custom):
-        # Any STIX Object (SDO, SRO, or Marking Definition) can be added to
-        # a bundle with no further checks.
-        stix2_classes = {'_DomainObject', '_RelationshipObject', 'MarkingDefinition'}
         if any(
             x in stix2_classes
             for x in get_class_hierarchy_names(value)
@@ -875,8 +872,6 @@ class STIXObjectProperty(Property):
                 "Spec version 2.0 bundles don't yet support "
                 "containing objects of a different spec version.",
             )
-
-        parsed_obj = parse(dictified, allow_custom=allow_custom)
 
         if isinstance(parsed_obj, _STIXBase):
             has_custom = parsed_obj.has_custom
