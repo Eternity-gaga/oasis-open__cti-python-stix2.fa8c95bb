@@ -470,11 +470,6 @@ class HashesProperty(DictionaryProperty):
                 if spec_name not in self.__spec_hash_names:
                     has_custom = True
 
-            if not allow_custom and has_custom:
-                raise CustomContentError(
-                    "custom hash algorithm: " + hash_k,
-                )
-
             spec_dict[spec_name] = hash_v
 
         return spec_dict, has_custom
