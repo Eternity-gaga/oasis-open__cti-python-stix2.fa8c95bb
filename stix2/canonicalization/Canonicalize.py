@@ -450,28 +450,6 @@ def _make_iterencode(
             yield 'null'
         elif o is True:
             yield 'true'
-        elif o is False:
-            yield 'false'
-        elif isinstance(o, int):
-            # see comment for int/float in _make_iterencode
-            yield convert2Es6Format(o)
-        elif isinstance(o, float):
-            # see comment for int/float in _make_iterencode
-            yield convert2Es6Format(o)
-        elif isinstance(o, (list, tuple)):
-            yield from _iterencode_list(o, _current_indent_level)
-        elif isinstance(o, dict):
-            yield from _iterencode_dict(o, _current_indent_level)
-        else:
-            if markers is not None:
-                markerid = id(o)
-                if markerid in markers:
-                    raise ValueError("Circular reference detected")
-                markers[markerid] = o
-            o = _default(o)
-            yield from _iterencode(o, _current_indent_level)
-            if markers is not None:
-                del markers[markerid]
     return _iterencode
 
 def canonicalize(obj,utf8=True):
