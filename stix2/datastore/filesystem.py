@@ -513,17 +513,26 @@ class FileSystemStore(DataStoreMixin):
         sink (FileSystemSink): FileSystemSink
 
     """
-    def __init__(self, stix_dir, allow_custom=None, bundlify=False, encoding='utf-8'):
-        if allow_custom is None:
-            allow_custom_source = True
-            allow_custom_sink = False
-        else:
-            allow_custom_sink = allow_custom_source = allow_custom
 
-        super(FileSystemStore, self).__init__(
-            source=FileSystemSource(stix_dir=stix_dir, allow_custom=allow_custom_source, encoding=encoding),
-            sink=FileSystemSink(stix_dir=stix_dir, allow_custom=allow_custom_sink, bundlify=bundlify),
-        )
+    def __init__(self, stix_dir, allow_custom=None, bundlify=False,
+        encoding='utf-8'):
+        if allow_custom is None:
+            source_allow_custom = True
+            sink_allow_custom = False
+        else:
+            source_allow_custom = allow_custom
+            sink_allow_custom = allow_custom
+
+        self._source = FileSystemSource(stix_dir, source_allow_custom, encoding)
+        self._sink = FileSystemSink(stix_dir, sink_allow_custom, bundlify)
+
+    @property
+    def source(self):
+        return self._source
+
+    @property
+    def sink(self):
+        return self._sink
 
 
 class FileSystemSink(DataSink):
