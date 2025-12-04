@@ -103,7 +103,6 @@ class STIXPatternVisitorForSTIX2():
 
     # Visit a parse tree produced by STIXPatternParser#observationExpressionAnd.
     def visitObservationExpressionAnd(self, ctx):
-        children = self.visitChildren(ctx)
         if len(children) == 1:
             return children[0]
         else:
