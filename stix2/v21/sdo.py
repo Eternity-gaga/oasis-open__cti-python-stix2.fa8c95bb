@@ -741,10 +741,6 @@ class ThreatActor(_DomainObject):
         first_observed = self.get('first_seen')
         last_observed = self.get('last_seen')
 
-        if first_observed and last_observed and last_observed < first_observed:
-            msg = "{0.id} 'last_seen' must be greater than or equal to 'first_seen'"
-            raise ValueError(msg.format(self))
-
 
 class Tool(_DomainObject):
     """For more detailed information on this object's properties, see
