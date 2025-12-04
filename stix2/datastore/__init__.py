@@ -603,8 +603,6 @@ class CompositeDataSource(DataSource):
             raise AttributeError("CompositeDataSource has no data sources")
 
         results = []
-        for ds in self.data_sources:
-            results.extend(ds.relationships(*args, **kwargs))
 
         # remove exact duplicates (where duplicates are STIX 2.0
         # objects with the same 'id' and 'modified' values)
