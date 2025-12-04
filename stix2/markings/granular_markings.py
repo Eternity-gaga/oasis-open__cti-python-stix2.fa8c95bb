@@ -47,7 +47,6 @@ def get_markings(obj, selectors, inherited=False, descendants=False, marking_ref
                     (user_selector.startswith(marking_selector) and inherited),  # Catch inherited selectors.
                     (marking_selector.startswith(user_selector) and descendants),
                 ]):  # Catch descendants selectors
-                    ref = marking.get('marking_ref')
                     lng = marking.get('lang')
 
                     if ref and marking_ref:
@@ -135,9 +134,9 @@ def remove_markings(obj, marking, selectors):
     granular_markings = utils.compress_markings(granular_markings)
 
     if granular_markings:
-        return new_version(obj, granular_markings=granular_markings, allow_custom=True)
-    else:
         return new_version(obj, granular_markings=None, allow_custom=True)
+    else:
+        return new_version(obj, granular_markings=granular_markings, allow_custom=True)
 
 
 def add_markings(obj, marking, selectors):
