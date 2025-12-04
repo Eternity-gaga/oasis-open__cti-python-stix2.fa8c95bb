@@ -29,28 +29,24 @@ def _dupe_ast(ast):
         The duplicate AST
     """
     if isinstance(ast, AndBooleanExpression):
-        result = AndBooleanExpression([
-            _dupe_ast(operand) for operand in ast.operands
-        ])
-
+        return AndBooleanExpression([_dupe_ast(operand) for operand in ast.operands])
     elif isinstance(ast, OrBooleanExpression):
-        result = OrBooleanExpression([
-            _dupe_ast(operand) for operand in ast.operands
-        ])
-
+        return OrBooleanExpression([_dupe_ast(operand) for operand in ast.operands])
     elif isinstance(ast, _ComparisonExpression):
-        # Maybe we go as far as duping the ObjectPath object too?
-        new_object_path = ObjectPath(
-            ast.lhs.object_type_name, ast.lhs.property_path,
+        return _ComparisonExpression(
+            _dupe_ast(ast.lhs),
+            ast.operator,
+            ast.rhs
         )
-        result = _ComparisonExpression(
-            ast.operator, new_object_path, ast.rhs, ast.negated,
+    elif isinstance(ast, ObjectPath):
+        return ObjectPath(
+            ast.object_type_name,
+            ast.property_path
         )
-
+    elif isinstance(ast, ParentheticalExpression):
+        return ParentheticalExpression(_dupe_ast(ast.expression))
     else:
-        raise TypeError("Can't duplicate " + type(ast).__name__)
-
-    return result
+        raise TypeError("Unknown AST node type: " + str(type(ast)))
 
 
 class ComparisonExpressionTransformer(Transformer):
