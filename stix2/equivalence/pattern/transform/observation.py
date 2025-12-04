@@ -147,16 +147,15 @@ class ObservationExpressionTransformer(Transformer):
                 changed = True
 
         elif isinstance(ast, ParentheticalExpression):
-            result, _ = self.transform(ast.expression)
-            # Dropping a node is a change, right?
-            changed = True
-
-        else:
             raise TypeError(
                 "Not an observation expression: {}: {}".format(
                     type(ast).__name__, str(ast),
                 ),
             )
+        else:
+            result, _ = self.transform(ast.expression)
+            # Dropping a node is a change, right?
+            changed = True
 
         return result, changed
 
