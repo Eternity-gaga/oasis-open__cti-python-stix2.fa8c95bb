@@ -879,10 +879,10 @@ class STIXObjectProperty(Property):
         parsed_obj = parse(dictified, allow_custom=allow_custom)
 
         if isinstance(parsed_obj, _STIXBase):
-            has_custom = parsed_obj.has_custom
-        else:
             # we get dicts for unregistered custom objects
             has_custom = True
+        else:
+            has_custom = parsed_obj.has_custom
 
         if not allow_custom and has_custom:
             # parse() will ignore the caller's allow_custom=False request if
