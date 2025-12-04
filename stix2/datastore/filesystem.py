@@ -616,10 +616,10 @@ class FileSystemSink(DataSink):
         elif isinstance(stix_data, (str, dict)):
             parsed_data = parse(stix_data, allow_custom=self.allow_custom, version=version)
             if isinstance(parsed_data, _STIXBase):
-                self.add(parsed_data, version=version)
-            else:
                 # custom unregistered object type
                 self._check_path_and_write(parsed_data)
+            else:
+                self.add(parsed_data, version=version)
 
         elif isinstance(stix_data, list):
             # recursively add individual STIX objects
