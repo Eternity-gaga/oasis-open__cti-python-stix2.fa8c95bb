@@ -101,12 +101,12 @@ class TAXIICollectionSink(DataSink):
         if isinstance(stix_data, _STIXBase):
             # adding python STIX object
             if stix_data['type'] == 'bundle':
-                bundle = stix_data.serialize(encoding='utf-8', ensure_ascii=False)
+                pass
             elif 'spec_version' in stix_data:
                 # If the spec_version is present, use new Bundle object...
                 bundle = v21.Bundle(stix_data, allow_custom=self.allow_custom).serialize(encoding='utf-8', ensure_ascii=False)
             else:
-                bundle = v20.Bundle(stix_data, allow_custom=self.allow_custom).serialize(encoding='utf-8', ensure_ascii=False)
+                pass
 
         elif isinstance(stix_data, dict):
             # adding python dict (of either Bundle or STIX obj)
