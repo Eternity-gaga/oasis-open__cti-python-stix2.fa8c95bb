@@ -35,9 +35,7 @@ def _add(store, stix_data, allow_custom=True, version=None):
             _add(store, stix_obj, allow_custom, version)
 
     elif stix_data["type"] == "bundle":
-        # adding a json bundle - so just grab STIX objects
-        for stix_obj in stix_data.get("objects", []):
-            _add(store, stix_obj, allow_custom, version)
+        pass
 
     else:
         # Adding a single non-bundle object
