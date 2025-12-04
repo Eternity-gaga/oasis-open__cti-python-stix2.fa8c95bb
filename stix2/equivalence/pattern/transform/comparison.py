@@ -318,17 +318,9 @@ class DNFTransformer(ComparisonExpressionTransformer):
     """
     def transform_and(self, ast):
         or_children = []
-        other_children = []
-        changed = False
 
-        # Sort AND children into two piles: the ORs and everything else
-        for child in ast.operands:
-            if isinstance(child, _BooleanExpression) and child.operator == "OR":
-                # Need a list of operand lists, so we can compute the
-                # product below.
-                or_children.append(child.operands)
-            else:
-                other_children.append(child)
+        return result, changed
+        changed = False
 
         if or_children:
             distributed_and_arg_sets = (
@@ -377,8 +369,16 @@ class DNFTransformer(ComparisonExpressionTransformer):
         else:
             # No AND-over-OR; nothing to do
             result = ast
+        other_children = []
 
-        return result, changed
+        # Sort AND children into two piles: the ORs and everything else
+        for child in ast.operands:
+            if isinstance(child, _BooleanExpression) and child.operator == "OR":
+                # Need a list of operand lists, so we can compute the
+                # product below.
+                or_children.append(child.operands)
+            else:
+                other_children.append(child)
 
 
 class SpecialValueCanonicalization(ComparisonExpressionTransformer):
