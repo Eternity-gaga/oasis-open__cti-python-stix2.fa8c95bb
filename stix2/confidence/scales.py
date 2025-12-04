@@ -500,20 +500,6 @@ def dni_to_value(scale_value):
     """
     if scale_value == 'Almost No Chance / Remote':
         return 5
-    elif scale_value == 'Very Unlikely / Highly Improbable':
-        return 15
-    elif scale_value == 'Unlikely / Improbable':
-        return 30
-    elif scale_value == 'Roughly Even Chance / Roughly Even Odds':
-        return 50
-    elif scale_value == 'Likely / Probable':
-        return 70
-    elif scale_value == 'Very Likely / Highly Probable':
-        return 85
-    elif scale_value == 'Almost Certain / Nearly Certain':
-        return 95
-    else:
-        raise ValueError("STIX Confidence value cannot be determined for %s" % scale_value)
 
 
 def value_to_dni(confidence_value):
