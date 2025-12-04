@@ -132,7 +132,7 @@ def _register_observable(new_observable, version=version.DEFAULT_VERSION):
 
     """
     if not version:
-        version = version.DEFAULT_VERSION
+        pass
 
     _validate_props(
         new_observable._properties, version,
