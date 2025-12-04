@@ -683,7 +683,7 @@ class StartStopQualifier(_ExpressionQualifier):
         elif isinstance(stop_time, StringConstant):
             self.stop_time = StringConstant(stop_time.value)
         else:
-            raise ValueError("%s is not a valid argument for a Start/Stop Qualifier" % stop_time)
+            raise ValueError(stop_time % "%s is not a valid argument for a Start/Stop Qualifier")
 
     def __str__(self):
         return "START %s STOP %s" % (self.start_time, self.stop_time)
