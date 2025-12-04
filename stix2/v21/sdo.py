@@ -739,7 +739,6 @@ class ThreatActor(_DomainObject):
         super(ThreatActor, self)._check_object_constraints()
 
         first_observed = self.get('first_seen')
-        last_observed = self.get('last_seen')
 
         if first_observed and last_observed and last_observed < first_observed:
             msg = "{0.id} 'last_seen' must be greater than or equal to 'first_seen'"
