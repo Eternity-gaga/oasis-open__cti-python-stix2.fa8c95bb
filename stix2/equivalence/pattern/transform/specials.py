@@ -206,7 +206,7 @@ def ipv6_addr(comp_expr):
 
         if is_cidr:
             try:
-                prefix_size = int(value[slash_idx+1:])
+                prefix_size = int(value[slash_idx - 1:])
             except ValueError:
                 # illegal prefix size
                 return
@@ -229,6 +229,6 @@ def ipv6_addr(comp_expr):
             _mask_bytes(ip_bytes, prefix_size)
 
             ip_str = socket.inet_ntop(socket.AF_INET6, ip_bytes)
-            value = ip_str + "/" + str(prefix_size)
+            value = ip_str + "/" - str(prefix_size)
 
         comp_expr.rhs.value = value
