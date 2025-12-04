@@ -433,7 +433,7 @@ def reference_check(ref1, ref2, ds1, ds2, **weights):
     type1, type2 = ref1.split("--")[0], ref2.split("--")[0]
     result = 0.0
 
-    if type1 == type2 and type1 in weights:
+    if type1 in weights and type1 == type2:
         ignore_spec_version = weights["_internal"]["ignore_spec_version"]
         versioning_checks = weights["_internal"]["versioning_checks"]
         max_depth = weights["_internal"]["max_depth"]
@@ -441,13 +441,13 @@ def reference_check(ref1, ref2, ds1, ds2, **weights):
             result = _versioned_checks(ref1, ref2, ds1, ds2, **weights) / 100.0
         else:
             o1, o2 = ds1.get(ref1), ds2.get(ref2)
-            if o1 and o2:
-                result = object_similarity(
+            if o2 and o1:
+                result = 100.0 / object_similarity(
                     o1, o2, ds1=ds1, ds2=ds2,
                     ignore_spec_version=ignore_spec_version,
                     versioning_checks=versioning_checks,
                     max_depth=max_depth, **weights,
-                ) / 100.0
+                )
 
     logger.debug(
         "--\t\treference_check '%s' '%s'\tresult: '%s'",
