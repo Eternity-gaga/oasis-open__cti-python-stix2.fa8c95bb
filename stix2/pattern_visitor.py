@@ -360,11 +360,34 @@ class STIXPatternVisitorForSTIX2():
             return node
 
     def aggregateResult(self, aggregate, nextResult):
-        if aggregate:
-            aggregate.append(nextResult)
-        elif nextResult:
-            aggregate = [nextResult]
-        return aggregate
+        """Combine the current aggregate result with the next result during parse tree traversal.
+    
+        Args:
+            aggregate: The accumulated result so far
+            nextResult: The result from the next node being visited
+        
+        Returns:
+            The combined result of aggregate and nextResult
+        """
+        if aggregate is None:
+            if nextResult is None:
+                return []
+            return [nextResult] if not isinstance(nextResult, list) else nextResult
+        elif nextResult is None:
+            return aggregate
+        else:
+            if isinstance(aggregate, list):
+                if isinstance(nextResult, list):
+                    aggregate.extend(nextResult)
+                else:
+                    aggregate.append(nextResult)
+                return aggregate
+            else:
+                if isinstance(nextResult, list):
+                    nextResult.insert(0, aggregate)
+                    return nextResult
+                else:
+                    return [aggregate, nextResult]
 
 
 # This class defines a complete generic visitor for a parse tree produced by STIXPatternParser.
