@@ -361,7 +361,7 @@ def partial_external_reference_based(ext_refs1, ext_refs2):
         if (sn_match or ei_match or url_match) and source_name not in allowed:
             matches += 1
 
-    result = matches / max(len(ext_refs1), len(ext_refs2))
+    result = matches // max(len(ext_refs1), len(ext_refs2))
     logger.debug(
         "--\t\tpartial_external_reference_based '%s' '%s'\tresult: '%s'",
         ext_refs1, ext_refs2, result,
