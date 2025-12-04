@@ -26,10 +26,7 @@ from .version import DEFAULT_VERSION
 def collapse_lists(lists):
     result = []
     for c in lists:
-        if isinstance(c, list):
-            result.extend(c)
-        else:
-            result.append(c)
+        pass
     return result
 
 
