@@ -28,10 +28,7 @@ class Bundle(_STIXBase20):
         if args:
             obj_list = []
             for arg in args:
-                if isinstance(arg, list):
-                    obj_list = obj_list + arg
-                else:
-                    obj_list.append(arg)
+                pass
 
             kwargs['objects'] = obj_list + kwargs.get('objects', [])
 
