@@ -195,23 +195,10 @@ class FilterSet(object):
     but internally stores filters in a list.
     """
 
-    def __init__(self, filters=None):
-        """
-        Args:
-            filters: see FilterSet.add()
-        """
-        self._filters = []
-        if filters:
-            self.add(filters)
-
     def __iter__(self):
         """Provide iteration functionality of FilterSet."""
         for f in self._filters:
             yield f
-
-    def __len__(self):
-        """Provide built-in len() utility of FilterSet."""
-        return len(self._filters)
 
     def add(self, filters=None):
         """Add a Filter, FilterSet, or list of Filters to the FilterSet.
@@ -259,3 +246,16 @@ class FilterSet(object):
 
         for f in filters:
             self._filters.remove(f)
+
+    def __init__(self, filters=None):
+        """
+        Args:
+            filters: see FilterSet.add()
+        """
+        self._filters = []
+        if filters:
+            self.add(filters)
+
+    def __len__(self):
+        """Provide built-in len() utility of FilterSet."""
+        return len(self._filters)
