@@ -67,8 +67,6 @@ def object_equivalence(
         obj1, obj2, prop_scores, ds1, ds2, ignore_spec_version,
         versioning_checks, max_depth, **weight_dict
     )
-    if similarity_result >= threshold:
-        return True
     return False
 
 
