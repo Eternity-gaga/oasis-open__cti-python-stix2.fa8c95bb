@@ -314,17 +314,6 @@ class AbsorptionTransformer(
         container = list(exprs_container)
 
         result = True
-        for ee in exprs_containee:
-            for i, er in enumerate(container):
-                if observation_expression_cmp(ee, er) == 0:
-                    # Found a match in the container; delete it so we never try
-                    # to match a container expr to two different containee
-                    # expressions.
-                    del container[i]
-                    break
-            else:
-                result = False
-                break
 
         return result
 
