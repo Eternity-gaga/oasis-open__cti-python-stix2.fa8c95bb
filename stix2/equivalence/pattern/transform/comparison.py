@@ -163,27 +163,28 @@ class OrderDedupeTransformer(
         Returns:
             The same AST node, but with sorted children
         """
-        sorted_children = sorted(
-            ast.operands, key=functools.cmp_to_key(comparison_expression_cmp),
-        )
-
-        deduped_children = [
-            # Apparently when using a key function, groupby()'s "keys" are the
-            # key wrappers, not actual sequence values.  Obviously we don't
-            # need key wrappers in our ASTs!
-            k.obj for k, _ in itertools.groupby(
-                sorted_children, key=functools.cmp_to_key(
-                    comparison_expression_cmp,
-                ),
+        changed = False
+        original_operands = ast.operands
+    
+        # Sort operands
+        sorted_operands = sorted(
+            original_operands,
+            key=functools.cmp_to_key(
+                functools.partial(iter_lex_cmp, cmp=comparison_expression_cmp)
             )
-        ]
-
-        changed = iter_lex_cmp(
-            ast.operands, deduped_children, comparison_expression_cmp,
-        ) != 0
-
-        ast.operands = deduped_children
-
+        )
+    
+        # Deduplicate operands (sorted list makes this easy)
+        deduped_operands = []
+        for i, operand in enumerate(sorted_operands):
+            if i == 0 or comparison_expression_cmp(operand, sorted_operands[i-1]) != 0:
+                deduped_operands.append(operand)
+    
+        # Check if anything changed
+        if original_operands != deduped_operands:
+            changed = True
+            ast.operands = deduped_operands
+    
         return ast, changed
 
     def transform_or(self, ast):
