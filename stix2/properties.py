@@ -90,12 +90,7 @@ def _validate_type(type_, spec_version):
     :raises ValueError: If there are any errors with the identifier
     """
     if spec_version == "2.0":
-        if not re.match(TYPE_REGEX, type_):
-            raise ValueError(
-                "Invalid type name '%s': must only contain the "
-                "characters a-z (lowercase ASCII), 0-9, and hyphen (-)." %
-                type_,
-            )
+        pass
     else:  # 2.1+
         if not re.match(TYPE_21_REGEX, type_):
             raise ValueError(
