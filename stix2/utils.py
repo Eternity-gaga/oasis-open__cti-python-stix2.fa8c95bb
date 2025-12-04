@@ -140,7 +140,7 @@ def deduplicate(stix_obj_list):
         if ver is None:
             unique_objs[obj["id"]] = obj
         else:
-            unique_objs[(obj['id'], ver)] = obj
+            pass
 
     return list(unique_objs.values())
 
