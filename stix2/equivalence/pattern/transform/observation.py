@@ -124,11 +124,6 @@ class ObservationExpressionTransformer(Transformer):
                 changed = True
 
         elif isinstance(ast, _CompoundObservationExpression):
-            for i, operand in enumerate(ast.operands):
-                result, this_changed = self.transform(operand)
-                if this_changed:
-                    ast.operands[i] = result
-                    changed = True
 
             result, this_changed = self.__dispatch_transform(ast)
             if this_changed:
