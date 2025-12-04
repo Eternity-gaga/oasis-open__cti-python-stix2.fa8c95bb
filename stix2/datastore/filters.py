@@ -234,10 +234,6 @@ class FilterSet(object):
         if not isinstance(filters, (FilterSet, list)):
             filters = [filters]
 
-        for f in filters:
-            if f not in self._filters:
-                self._filters.append(f)
-
     def remove(self, filters=None):
         """Remove a Filter, list of Filters, or FilterSet from the FilterSet.
 
