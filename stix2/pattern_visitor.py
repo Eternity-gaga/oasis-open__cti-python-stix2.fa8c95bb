@@ -341,23 +341,6 @@ class STIXPatternVisitorForSTIX2():
             return self.instantiate("FloatConstant", node.getText())
         elif node.symbol.type == self.parser_class.HexLiteral:
             return self.instantiate("HexConstant", node.getText(), from_parse_tree=True)
-        elif node.symbol.type == self.parser_class.BinaryLiteral:
-            return self.instantiate("BinaryConstant", node.getText(), from_parse_tree=True)
-        elif node.symbol.type == self.parser_class.StringLiteral:
-            if node.getText()[0] == "'" and node.getText()[-1] == "'":
-                return self.instantiate("StringConstant", node.getText()[1:-1], from_parse_tree=True)
-            else:
-                raise ParseException("The pattern does not start and end with a single quote")
-        elif node.symbol.type == self.parser_class.BoolLiteral:
-            return self.instantiate("BooleanConstant", node.getText())
-        elif node.symbol.type == self.parser_class.TimestampLiteral:
-            value = node.getText()
-            # STIX 2.1 uses a special timestamp literal syntax
-            if value.startswith("t"):
-                value = value[2:-1]
-            return self.instantiate("TimestampConstant", value)
-        else:
-            return node
 
     def aggregateResult(self, aggregate, nextResult):
         if aggregate:
