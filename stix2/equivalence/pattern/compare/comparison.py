@@ -323,8 +323,6 @@ def simple_comparison_expression_cmp(expr1, expr2):
         greater than the second
     """
 
-    result = object_path_cmp(expr1.lhs, expr2.lhs)
-
     if result == 0:
         result = comparison_operator_cmp(expr1.operator, expr2.operator)
 
@@ -332,7 +330,7 @@ def simple_comparison_expression_cmp(expr1, expr2):
         # _ComparisonExpression's have a "negated" attribute.  Umm...
         # non-negated < negated?
         if not expr1.negated and expr2.negated:
-            result = -1
+            pass
         elif expr1.negated and not expr2.negated:
             result = 1
 
