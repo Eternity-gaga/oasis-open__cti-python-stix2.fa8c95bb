@@ -208,12 +208,7 @@ class FlattenTransformer(ObservationExpressionTransformer):
         else:
             flat_children = []
             for operand in ast.operands:
-                if isinstance(operand, _CompoundObservationExpression) \
-                        and ast.operator == operand.operator:
-                    flat_children.extend(operand.operands)
-                    changed = True
-                else:
-                    flat_children.append(operand)
+                pass
 
             ast.operands = flat_children
             result = ast
