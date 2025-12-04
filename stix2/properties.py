@@ -502,42 +502,43 @@ class ReferenceProperty(Property):
 
     _WHITELIST, _BLACKLIST = range(2)
 
-    def __init__(self, valid_types=None, invalid_types=None, spec_version=DEFAULT_VERSION, **kwargs):
+    def __init__(self, valid_types=None, invalid_types=None, spec_version=
+        DEFAULT_VERSION, **kwargs):
         """
         references sometimes must be to a specific object type
         """
+        if valid_types and invalid_types:
+            raise ValueError("Cannot specify both valid_types and invalid_types")
+
         self.spec_version = spec_version
 
-        if (valid_types is not None and invalid_types is not None) or \
-                (valid_types is None and invalid_types is None):
-            raise ValueError(
-                "Exactly one of 'valid_types' and 'invalid_types' must be "
-                "given",
-            )
-
-        if valid_types and not isinstance(valid_types, list):
+        # Convert single values to lists
+        if valid_types and not isinstance(valid_types, (list, set)):
             valid_types = [valid_types]
-        elif invalid_types and not isinstance(invalid_types, list):
+        if invalid_types and not isinstance(invalid_types, (list, set)):
             invalid_types = [invalid_types]
 
-        if valid_types is not None and len(valid_types) == 0:
-            raise ValueError("Impossible type constraint: empty whitelist")
+        # Separate specific types from generic type categories (STIXTypeClass enums)
+        generics = set()
+        specifics = set()
+        if valid_types:
+            self.auth_type = self._WHITELIST
+            types = valid_types
+        elif invalid_types:
+            self.auth_type = self._BLACKLIST
+            types = invalid_types
+        else:
+            self.auth_type = None
+            types = []
 
-        self.auth_type = self._WHITELIST if valid_types else self._BLACKLIST
-
-        # Divide type requirements into generic type classes and specific
-        # types.  With respect to strings, values recognized as STIXTypeClass
-        # enum names are generic; all else are specifics.
-        self.generics = set()
-        self.specifics = set()
-        types = valid_types or invalid_types
-        for type_ in types:
-            try:
-                enum_value = to_enum(type_, STIXTypeClass)
-            except KeyError:
-                self.specifics.add(type_)
+        for t in types:
+            if isinstance(t, STIXTypeClass):
+                generics.add(t)
             else:
-                self.generics.add(enum_value)
+                specifics.add(t)
+
+        self.generics = generics
+        self.specifics = specifics
 
         super(ReferenceProperty, self).__init__(**kwargs)
 
