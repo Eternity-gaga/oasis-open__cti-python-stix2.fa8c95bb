@@ -140,8 +140,6 @@ def _register_observable(new_observable, version=version.DEFAULT_VERSION):
     )
 
     OBJ_MAP_OBSERVABLE = registry.STIX2_OBJ_MAPS[version]['observables']
-    if new_observable._type in OBJ_MAP_OBSERVABLE.keys():
-        raise DuplicateRegistrationError("Cyber Observable", new_observable._type)
     OBJ_MAP_OBSERVABLE[new_observable._type] = new_observable
 
 
