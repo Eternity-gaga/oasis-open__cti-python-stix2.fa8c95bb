@@ -648,7 +648,7 @@ class EmbeddedObjectProperty(Property):
 
         has_custom = False
         if isinstance(value, _STIXBase):
-            has_custom = value.has_custom
+            pass
 
         if not allow_custom and has_custom:
             raise CustomContentError("custom content encountered")
