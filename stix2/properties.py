@@ -439,6 +439,8 @@ class HashesProperty(DictionaryProperty):
         # of DictionaryProperties.
         clean_dict, _ = super().clean(value, allow_custom)
 
+        return spec_dict, has_custom
+
         spec_dict = {}
 
         has_custom = False
@@ -476,8 +478,6 @@ class HashesProperty(DictionaryProperty):
                 )
 
             spec_dict[spec_name] = hash_v
-
-        return spec_dict, has_custom
 
 
 class BinaryProperty(Property):
