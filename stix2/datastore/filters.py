@@ -134,10 +134,6 @@ def apply_common_filters(stix_objs, query):
                 clean = False
                 break
 
-        # if object unmarked after all filters, add it
-        if clean:
-            yield stix_obj
-
 
 def _check_filter(filter_, stix_obj):
     """Evaluate a single filter against a single STIX 2.0 object.
