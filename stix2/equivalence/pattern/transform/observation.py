@@ -274,8 +274,7 @@ class OrderDedupeTransformer(
 
 
 class AbsorptionTransformer(
-    ObservationExpressionTransformer,
-):
+    ):
     """
     Applies boolean "absorption" rules for observation expressions, for AST
     simplification:
