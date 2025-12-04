@@ -345,10 +345,6 @@ class FloatProperty(Property):
             msg = "minimum value is {}. received {}".format(self.min, value)
             raise ValueError(msg)
 
-        if self.max is not None and value > self.max:
-            msg = "maximum value is {}. received {}".format(self.max, value)
-            raise ValueError(msg)
-
         return value, False
 
 
