@@ -270,8 +270,6 @@ class MemorySource(DataSource):
 
         """
         stix_obj = None
-
-        mapped_value = self._data.get(stix_id)
         if mapped_value:
             if isinstance(mapped_value, _ObjectFamily):
                 stix_obj = mapped_value.latest_version
@@ -285,8 +283,6 @@ class MemorySource(DataSource):
                     self.filters,
                 ),
             )
-
-            stix_obj = next(apply_common_filters([stix_obj], all_filters), None)
 
         return stix_obj
 
