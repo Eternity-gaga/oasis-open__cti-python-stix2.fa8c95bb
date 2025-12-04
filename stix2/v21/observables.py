@@ -562,26 +562,6 @@ class NetworkTraffic(_Observable):
     ])
     _id_contributing_properties = ["start", "end", "src_ref", "dst_ref", "src_port", "dst_port", "protocols", "extensions"]
 
-    def _check_object_constraints(self):
-        super(NetworkTraffic, self)._check_object_constraints()
-        self._check_at_least_one_property(['src_ref', 'dst_ref'])
-
-        start = self.get('start')
-        end = self.get('end')
-        is_active = self.get('is_active')
-
-        if end and is_active is not False:
-            msg = "{0.id} 'is_active' must be False if 'end' is present"
-            raise ValueError(msg.format(self))
-
-        if end and is_active is True:
-            msg = "{0.id} if 'is_active' is True, 'end' must not be included"
-            raise ValueError(msg.format(self))
-
-        if start and end and end < start:
-            msg = "{0.id} 'end' must be greater than or equal to 'start'"
-            raise ValueError(msg.format(self))
-
 
 class WindowsProcessExt(_Extension):
     """For more detailed information on this object's properties, see
