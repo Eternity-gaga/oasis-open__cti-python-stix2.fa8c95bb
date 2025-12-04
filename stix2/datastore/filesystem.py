@@ -441,6 +441,10 @@ def _search_versioned(query, type_path, auth_ids, allow_custom, version, encodin
 def _search_unversioned(
     query, type_path, auth_ids, allow_custom, version, encoding,
 ):
+    id_files = _get_matching_dir_entries(
+        type_path, auth_ids, stat.S_ISREG,
+        ".json",
+    )
     """
     Searches the given directory, which contains unversioned data, and return
     any objects which match the query.
@@ -467,11 +471,6 @@ def _search_unversioned(
         OSError: If there were any problems opening/reading files
 
     """
-    results = []
-    id_files = _get_matching_dir_entries(
-        type_path, auth_ids, stat.S_ISREG,
-        ".json",
-    )
     for id_file in id_files:
         id_path = os.path.join(type_path, id_file)
 
@@ -486,6 +485,7 @@ def _search_unversioned(
             if e.errno != errno.ENOENT:
                 raise
             # else, file-not-found is ok, just skip
+    results = []
 
     return results
 
