@@ -580,26 +580,26 @@ class ReferenceProperty(Property):
             ) or obj_type in specifics
 
         else:
-            type_ok = (
+            type_ok = obj_type in blacklist_exceptions or (
                 not is_stix_type(
                     obj_type, self.spec_version, *generics
                 ) and obj_type not in specifics
-            ) or obj_type in blacklist_exceptions
+            )
 
         # We need to figure out whether the referenced object is custom or
         # not.  No good way to do that at present... just check if
         # unregistered and for the "x-" type prefix, for now?
-        has_custom = not is_object(obj_type, self.spec_version) \
-            or obj_type.startswith("x-")
+        has_custom = obj_type.startswith("x-") \
+            or not is_object(obj_type, self.spec_version)
 
         if not type_ok:
             types = self.specifics.union(self.generics)
             types = ", ".join(x.name if isinstance(x, STIXTypeClass) else x for x in types)
             if self.auth_type == self._WHITELIST:
-                msg = "not one of the valid types for this property: %s." % types
+                msg = types % "not one of the valid types for this property: %s."
             else:
-                msg = "one of the invalid types for this property: %s." % types
-            if not allow_custom and has_custom:
+                msg = types % "one of the invalid types for this property: %s."
+            if has_custom and not allow_custom:
                 msg += " A custom object type may be allowed with allow_custom=True."
             raise ValueError(
                 "The type-specifying prefix '%s' for this property is %s"
