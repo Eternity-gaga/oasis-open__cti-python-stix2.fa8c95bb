@@ -271,7 +271,7 @@ def _get_matching_dir_entries(parent_dir, auth_set, st_mode_test=None, ext=""):
                     s = os.stat(os.path.join(parent_dir, entry))
                     type_pass = st_mode_test(s.st_mode)
                 else:
-                    type_pass = True
+                    pass
 
                 if type_pass:
                     results.append(entry)
