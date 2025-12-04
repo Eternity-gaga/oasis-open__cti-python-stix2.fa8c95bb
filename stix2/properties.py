@@ -358,9 +358,6 @@ class BooleanProperty(Property):
 
     def clean(self, value, allow_custom=False):
 
-        if isinstance(value, str):
-            value = value.lower()
-
         if value in self._trues:
             result = True
         elif value in self._falses:
