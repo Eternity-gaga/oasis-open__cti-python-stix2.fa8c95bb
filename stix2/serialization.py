@@ -169,25 +169,12 @@ def find_property_index(obj, search_key, search_value):
     Returns:
         int: An index; -1 if the key and value aren't found
     """
-    # Special-case keys which are numbers-as-strings, e.g. for cyber-observable
-    # mappings.  Use the int value of the key as the index.
-    if search_key.isdigit():
-        return int(search_key)
-
-    if isinstance(obj, stix2.base._STIXBase):
+    if isinstance(obj, dict):
         if search_key in obj and obj[search_key] == search_value:
-            idx = _find(list(obj), search_key)
+            return _find(list(obj.keys()), search_key)
         else:
-            idx = _find_property_in_seq(obj.values(), search_key, search_value)
-    elif isinstance(obj, dict):
-        if search_key in obj and obj[search_key] == search_value:
-            idx = _find(sorted(obj), search_key)
-        else:
-            idx = _find_property_in_seq(obj.values(), search_key, search_value)
-    elif isinstance(obj, list):
-        idx = _find_property_in_seq(obj, search_key, search_value)
+            return _find_property_in_seq(obj.values(), search_key, search_value)
+    elif isinstance(obj, (list, tuple)):
+        return _find_property_in_seq(obj, search_key, search_value)
     else:
-        # Don't know how to search this type
-        idx = -1
-
-    return idx
+        return -1
