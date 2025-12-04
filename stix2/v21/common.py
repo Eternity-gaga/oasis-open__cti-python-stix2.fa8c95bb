@@ -144,7 +144,8 @@ def CustomExtension(type='x-custom-ext', properties=None):
     """Custom STIX Object Extension decorator.
     """
     def wrapper(cls):
-        return _custom_extension_builder(cls, type, properties, '2.1', _Extension)
+        """TODO: Implement this function"""
+        return _custom_extension_builder(cls, type, properties, '2.1', _STIXBase21)
 
     return wrapper
 
