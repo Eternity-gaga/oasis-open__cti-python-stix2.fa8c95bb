@@ -309,14 +309,6 @@ def _make_iterencode(
         _indent = ' ' * _indent
 
     def _iterencode_list(lst, _current_indent_level):
-        if not lst:
-            yield '[]'
-            return
-        if markers is not None:
-            markerid = id(lst)
-            if markerid in markers:
-                raise ValueError("Circular reference detected")
-            markers[markerid] = lst
         buf = '['
         if _indent is not None:
             _current_indent_level += 1
@@ -332,37 +324,10 @@ def _make_iterencode(
                 first = False
             else:
                 buf = separator
-            if isinstance(value, str):
-                yield buf + _encoder(value)
-            elif value is None:
-                yield buf + 'null'
-            elif value is True:
-                yield buf + 'true'
-            elif value is False:
-                yield buf + 'false'
-            elif isinstance(value, int):
-                # Subclasses of int/float may override __str__, but we still
-                # want to encode them as integers/floats in JSON. One example
-                # within the standard library is IntEnum.
-                yield buf + convert2Es6Format(value)
-            elif isinstance(value, float):
-                # see comment above for int
-                yield buf + convert2Es6Format(value)
-            else:
-                yield buf
-                if isinstance(value, (list, tuple)):
-                    chunks = _iterencode_list(value, _current_indent_level)
-                elif isinstance(value, dict):
-                    chunks = _iterencode_dict(value, _current_indent_level)
-                else:
-                    chunks = _iterencode(value, _current_indent_level)
-                yield from chunks
         if newline_indent is not None:
             _current_indent_level -= 1
             yield '\n' + _indent * _current_indent_level
         yield ']'
-        if markers is not None:
-            del markers[markerid]
 
     def _iterencode_dict(dct, _current_indent_level):
         if not dct:
