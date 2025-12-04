@@ -490,27 +490,30 @@ class DNFTransformer(ObservationExpressionTransformer):
 
 
 class NormalizeComparisonExpressionsTransformer(
-    ObservationExpressionTransformer,
-):
+    ObservationExpressionTransformer):
     """
     Normalize all comparison expressions.
     """
-    def __init__(self):
-        comp_flatten = CFlattenTransformer()
-        comp_order = COrderDedupeTransformer()
-        comp_absorb = CAbsorptionTransformer()
-        simplify = ChainTransformer(comp_flatten, comp_order, comp_absorb)
-        settle_simplify = SettleTransformer(simplify)
 
-        comp_special = SpecialValueCanonicalization()
-        comp_dnf = CDNFTransformer()
-        self.__comp_normalize = ChainTransformer(
-            comp_special, settle_simplify, comp_dnf, settle_simplify,
-        )
+    def __init__(self):
+        self.comparison_transformer = ChainTransformer([
+            SpecialValueCanonicalization(),
+            CFlattenTransformer(),
+            CDNFTransformer(),
+            COrderDedupeTransformer(),
+            CAbsorptionTransformer(),
+            SettleTransformer(),
+        ])
 
     def transform_observation(self, ast):
-        comp_expr = ast.operand
-        norm_comp_expr, changed = self.__comp_normalize.transform(comp_expr)
-        ast.operand = norm_comp_expr
+        if ast.comparison_expression is None:
+            return ast, False
 
-        return ast, changed
+        new_comp_expr, changed = self.comparison_transformer.transform(
+            ast.comparison_expression
+        )
+        if changed:
+            ast.comparison_expression = new_comp_expr
+            return ast, True
+        
+        return ast, False
