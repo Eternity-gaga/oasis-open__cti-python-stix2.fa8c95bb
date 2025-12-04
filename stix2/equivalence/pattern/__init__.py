@@ -123,6 +123,3 @@ def find_equivalent_patterns(
         result = observation_expression_cmp(
             norm_search_pattern_ast, norm_pattern_ast,
         )
-
-        if result == 0:
-            yield pattern
