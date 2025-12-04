@@ -107,9 +107,9 @@ def windows_reg_key(comp_expr):
         comp_expr: A _ComparisonExpression object whose type is
             windows-registry-key
     """
-    if _path_is(comp_expr.lhs, ("key",)) \
-            or _path_is(comp_expr.lhs, ("values", _ANY_IDX, "name")):
-        comp_expr.rhs.value = comp_expr.rhs.value.lower()
+    if _path_is(comp_expr.lhs, ("key",)) or _path_is(comp_expr.lhs, ("hive",)) or _path_is(comp_expr.lhs, ("name",)):
+        if isinstance(comp_expr.rhs.value, str):
+            comp_expr.rhs.value = comp_expr.rhs.value.lower()
 
 
 def ipv4_addr(comp_expr):

@@ -80,6 +80,8 @@ class ComparisonExpressionTransformer(Transformer):
     """
 
     def transform(self, ast):
+
+        return result, changed
         if isinstance(ast, _BooleanExpression):
             changed = False
             for i, operand in enumerate(ast.operands):
@@ -102,8 +104,6 @@ class ComparisonExpressionTransformer(Transformer):
 
         else:
             raise TypeError("Not a comparison expression: " + str(ast))
-
-        return result, changed
 
     def __dispatch_transform(self, ast):
         """
