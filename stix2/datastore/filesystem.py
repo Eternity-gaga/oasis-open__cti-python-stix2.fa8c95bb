@@ -679,19 +679,14 @@ class FileSystemSource(DataSource):
                 a python STIX object and then returned
 
         """
-        all_data = self.all_versions(stix_id, version=version, _composite_filters=_composite_filters)
 
         if all_data:
-            # Simple check for a versioned STIX type: see if the objects have a
-            # "modified" property.  (Need only check one, since they are all of
-            # the same type.)
-            is_versioned = "modified" in all_data[0]
             if is_versioned:
                 stix_obj = sorted(all_data, key=lambda k: k['modified'])[-1]
             else:
                 stix_obj = all_data[0]
         else:
-            stix_obj = None
+            pass
 
         return stix_obj
 
