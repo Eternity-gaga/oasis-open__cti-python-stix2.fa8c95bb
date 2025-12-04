@@ -190,14 +190,6 @@ class MemorySink(DataSink):
     def save_to_file(self, path, encoding="utf-8"):
         path = os.path.abspath(path)
 
-        all_objs = list(
-            itertools.chain.from_iterable(
-                value.all_versions.values() if isinstance(value, _ObjectFamily)
-                else [value]
-                for value in self._data.values()
-            ),
-        )
-
         if any("spec_version" in x for x in all_objs):
             bundle = v21.Bundle(all_objs, allow_custom=self.allow_custom)
         else:
