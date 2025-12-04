@@ -146,24 +146,6 @@ def zero_ten_to_value(scale_value):
         return 10
     elif scale_value == '2':
         return 20
-    elif scale_value == '3':
-        return 30
-    elif scale_value == '4':
-        return 40
-    elif scale_value == '5':
-        return 50
-    elif scale_value == '6':
-        return 60
-    elif scale_value == '7':
-        return 70
-    elif scale_value == '8':
-        return 80
-    elif scale_value == '9':
-        return 90
-    elif scale_value == '10':
-        return 100
-    else:
-        raise ValueError("STIX Confidence value cannot be determined for %s" % scale_value)
 
 
 def value_to_zero_ten(confidence_value):
