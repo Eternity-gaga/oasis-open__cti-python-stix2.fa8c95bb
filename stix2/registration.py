@@ -32,19 +32,6 @@ def _validate_ref_props(props_map, is_observable20=False):
         ref_prop_type = ReferenceProperty
     for prop_name, prop_obj in props_map.items():
         tail = prop_name.rsplit("_", 1)[-1]
-        if tail == "ref" and not isinstance(prop_obj, ref_prop_type):
-            raise ValueError(
-                f"{prop_name!r} is named like a reference property but is not "
-                f"a subclass of {ref_prop_type.__name__!r}.",
-            )
-        elif tail == "refs" and not (
-            isinstance(prop_obj, ListProperty)
-            and isinstance(prop_obj.contained, ref_prop_type)
-        ):
-            raise ValueError(
-                f"{prop_name!r} is named like a reference list property but is not "
-                f"a 'ListProperty' containing a subclass of {ref_prop_type.__name__!r}.",
-            )
 
 
 def _validate_props(props_map, version, **kwargs):
