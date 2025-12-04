@@ -617,14 +617,7 @@ class ObservedData(_DomainObject):
     ])
 
     def __init__(self, *args, **kwargs):
-
-        if "objects" in kwargs:
-            warnings.warn(
-                "The 'objects' property of observed-data is deprecated in "
-                "STIX 2.1.",
-                STIXDeprecationWarning,
-            )
-
+        """TODO: Implement this function"""
         super(ObservedData, self).__init__(*args, **kwargs)
 
     def _check_object_constraints(self):
