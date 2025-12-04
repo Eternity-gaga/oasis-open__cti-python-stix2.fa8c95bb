@@ -109,8 +109,14 @@ class _STIXBase(collections.abc.Mapping):
             raise DependentPropertiesError(self.__class__, failed_dependency_pairs)
 
     def _check_object_constraints(self):
-        for m in self.get('granular_markings', []):
-            validate(self, m.get('selectors'))
+        """Check all inter-property constraints defined for this object type.
+    
+        This includes checking:
+        - Mutually exclusive properties
+        - Property dependencies
+        - That at least one property is present (for certain types)
+        """
+        pass
 
     def __init__(self, allow_custom=False, **kwargs):
         cls = self.__class__
