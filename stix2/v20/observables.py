@@ -472,13 +472,10 @@ class SocketExt(_Extension):
 class TCPExt(_Extension):
     """For more detailed information on this object's properties, see
     `the STIX 2.0 specification <http://docs.oasis-open.org/cti/stix/v2.0/cs01/part4-cyber-observable-objects/stix-v2.0-cs01-part4-cyber-observable-objects.html#_Toc496716271>`__.
-    """  # noqa
-
+    """
     _type = 'tcp-ext'
-    _properties = OrderedDict([
-        ('src_flags_hex', HexProperty()),
-        ('dst_flags_hex', HexProperty()),
-    ])
+    _properties = OrderedDict([('src_flags_hex', HexProperty()), (
+        'dst_flags_hex', HexProperty())])
 
 
 class NetworkTraffic(_Observable):
