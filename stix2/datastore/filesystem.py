@@ -402,31 +402,6 @@ def _search_versioned(query, type_path, auth_ids, allow_custom, version, encodin
         type_path, auth_ids,
         stat.S_ISDIR,
     )
-    for id_dir in id_dirs:
-        id_path = os.path.join(type_path, id_dir)
-
-        # This leverages a more sophisticated function to do a simple thing:
-        # get all the JSON files from a directory.  I guess it does give us
-        # file type checking, ensuring we only get regular files.
-        version_files = _get_matching_dir_entries(
-            id_path, _AUTHSET_ANY,
-            stat.S_ISREG, ".json",
-        )
-        for version_file in version_files:
-            version_path = os.path.join(id_path, version_file)
-
-            try:
-                stix_obj = _check_object_from_file(
-                    query, version_path,
-                    allow_custom, version,
-                    encoding,
-                )
-                if stix_obj:
-                    results.append(stix_obj)
-            except IOError as e:
-                if e.errno != errno.ENOENT:
-                    raise
-                # else, file-not-found is ok, just skip
 
     # For backward-compatibility, also search for plain files named after
     # object IDs, in the type directory.
