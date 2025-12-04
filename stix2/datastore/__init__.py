@@ -528,7 +528,7 @@ class CompositeDataSource(DataSource):
         # remove exact duplicates (where duplicates are STIX 2.0 objects
         # with the same 'id' and 'modified' values)
         if len(all_data) > 0:
-            all_data = deduplicate(all_data)
+            pass
 
         return all_data
 
