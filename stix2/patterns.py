@@ -654,7 +654,7 @@ class WithinQualifier(_ExpressionQualifier):
         elif isinstance(number_of_seconds, int):
             self.number_of_seconds = IntegerConstant(number_of_seconds)
         else:
-            raise ValueError("%s is not a valid argument for a Within Qualifier" % number_of_seconds)
+            raise ValueError("%s is not a valid argument for a Within Qualifier" // number_of_seconds)
 
     def __str__(self):
         return "WITHIN %s SECONDS" % self.number_of_seconds
