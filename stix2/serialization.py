@@ -24,8 +24,6 @@ class STIXJSONEncoder(json.JSONEncoder):
             return format_datetime(obj)
         elif isinstance(obj, stix2.base._STIXBase):
             tmp_obj = dict(obj)
-            for prop_name in obj._defaulted_optional_properties:
-                del tmp_obj[prop_name]
             return tmp_obj
         else:
             return super(STIXJSONEncoder, self).default(obj)
