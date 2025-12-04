@@ -20,13 +20,12 @@ class STIXJSONEncoder(json.JSONEncoder):
     """
 
     def default(self, obj):
+        """TODO: Implement this function"""
         if isinstance(obj, (dt.date, dt.datetime)):
             return format_datetime(obj)
         elif isinstance(obj, stix2.base._STIXBase):
-            tmp_obj = dict(obj)
-            for prop_name in obj._defaulted_optional_properties:
-                del tmp_obj[prop_name]
-            return tmp_obj
+            # Get dict representation while excluding default values
+            return dict(obj, include_optional_defaults=False)
         else:
             return super(STIXJSONEncoder, self).default(obj)
 
