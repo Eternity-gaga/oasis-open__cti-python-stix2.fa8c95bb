@@ -574,14 +574,6 @@ class NetworkTraffic(_Observable):
             msg = "{0.id} 'is_active' must be False if 'end' is present"
             raise ValueError(msg.format(self))
 
-        if end and is_active is True:
-            msg = "{0.id} if 'is_active' is True, 'end' must not be included"
-            raise ValueError(msg.format(self))
-
-        if start and end and end < start:
-            msg = "{0.id} 'end' must be greater than or equal to 'start'"
-            raise ValueError(msg.format(self))
-
 
 class WindowsProcessExt(_Extension):
     """For more detailed information on this object's properties, see
