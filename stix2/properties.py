@@ -314,7 +314,7 @@ class IntegerProperty(Property):
     def clean(self, value, allow_custom=False):
         try:
             value = int(value)
-        except Exception:
+        except (ValueError, TypeError):
             raise ValueError("must be an integer.")
 
         if self.min is not None and value < self.min:
