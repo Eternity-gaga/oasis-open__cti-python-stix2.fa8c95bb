@@ -236,10 +236,7 @@ class RevokeError(STIXError):
         self.called_by = called_by
 
     def __str__(self):
-        if self.called_by == "revoke":
-            return "Cannot revoke an already revoked object."
-        else:
-            return "Cannot create a new version of a revoked object."
+        pass
 
 
 class ParseError(STIXError):
