@@ -144,9 +144,10 @@ class Indicator(_DomainObject):
     ])
 
     def _check_object_constraints(self):
-        errors = run_validator(self.get('pattern'), '2.0')
+        """Check that the pattern is valid STIX Pattern syntax."""
+        errors = run_validator(self.pattern)
         if errors:
-            raise InvalidValueError(self.__class__, 'pattern', str(errors[0]))
+            raise InvalidValueError(self.__class__, 'pattern', errors[0])
 
 
 class IntrusionSet(_DomainObject):
