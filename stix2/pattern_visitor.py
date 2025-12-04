@@ -109,11 +109,6 @@ class STIXPatternVisitorForSTIX2():
         else:
             return self.instantiate("AndObservationExpression", [children[0], children[2]])
 
-    # Visit a parse tree produced by STIXPatternParser#observationExpressionRepeated.
-    def visitObservationExpressionRepeated(self, ctx):
-        children = self.visitChildren(ctx)
-        return self.instantiate("QualifiedObservationExpression", children[0], children[1])
-
     # Visit a parse tree produced by STIXPatternParser#observationExpressionSimple.
     def visitObservationExpressionSimple(self, ctx):
         children = self.visitChildren(ctx)
@@ -161,16 +156,6 @@ class STIXPatternVisitorForSTIX2():
                 return children[0]
             else:
                 return self.instantiate("AndBooleanExpression", [children[0], children[2]])
-
-    # Visit a parse tree produced by STIXPatternParser#propTestEqual.
-    def visitPropTestEqual(self, ctx):
-        children = self.visitChildren(ctx)
-        operator = children[1].symbol.type
-        negated = operator != self.parser_class.EQ
-        return self.instantiate(
-            "EqualityComparisonExpression", children[0], children[3 if len(children) > 3 else 2],
-            negated,
-        )
 
     # Visit a parse tree produced by STIXPatternParser#propTestOrder.
     def visitPropTestOrder(self, ctx):
@@ -281,25 +266,6 @@ class STIXPatternVisitorForSTIX2():
                 property_path.append(current)
                 i += 1
         return self.instantiate("ObjectPath", children[0].getText(), property_path)
-
-    # Visit a parse tree produced by STIXPatternParser#objectType.
-    def visitObjectType(self, ctx):
-        children = self.visitChildren(ctx)
-        return children[0]
-
-    # Visit a parse tree produced by STIXPatternParser#firstPathComponent.
-    def visitFirstPathComponent(self, ctx):
-        children = self.visitChildren(ctx)
-        first_component = children[0]
-        # hack for when the first component isn't a TerminalNode (see issue #438)
-        if isinstance(first_component, TerminalNode):
-            step = first_component.getText()
-        else:
-            step = str(first_component)
-        # if step.endswith("_ref"):
-        #     return stix2.ReferenceObjectPathComponent(step)
-        # else:
-        return self.instantiate("BasicObjectPathComponent", step, False)
 
     # Visit a parse tree produced by STIXPatternParser#indexPathStep.
     def visitIndexPathStep(self, ctx):
