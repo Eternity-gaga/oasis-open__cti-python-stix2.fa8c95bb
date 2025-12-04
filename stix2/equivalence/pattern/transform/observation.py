@@ -123,41 +123,6 @@ class ObservationExpressionTransformer(Transformer):
             if this_changed:
                 changed = True
 
-        elif isinstance(ast, _CompoundObservationExpression):
-            for i, operand in enumerate(ast.operands):
-                result, this_changed = self.transform(operand)
-                if this_changed:
-                    ast.operands[i] = result
-                    changed = True
-
-            result, this_changed = self.__dispatch_transform(ast)
-            if this_changed:
-                changed = True
-
-        elif isinstance(ast, QualifiedObservationExpression):
-            # I don't think we need to process/transform the qualifier by
-            # itself, do we?
-            result, this_changed = self.transform(ast.observation_expression)
-            if this_changed:
-                ast.observation_expression = result
-                changed = True
-
-            result, this_changed = self.__dispatch_transform(ast)
-            if this_changed:
-                changed = True
-
-        elif isinstance(ast, ParentheticalExpression):
-            result, _ = self.transform(ast.expression)
-            # Dropping a node is a change, right?
-            changed = True
-
-        else:
-            raise TypeError(
-                "Not an observation expression: {}: {}".format(
-                    type(ast).__name__, str(ast),
-                ),
-            )
-
         return result, changed
 
     def __dispatch_transform(self, ast):
