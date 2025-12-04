@@ -317,39 +317,34 @@ def _make_iterencode(
             if markerid in markers:
                 raise ValueError("Circular reference detected")
             markers[markerid] = lst
-        buf = '['
+        yield '['
         if _indent is not None:
             _current_indent_level += 1
             newline_indent = '\n' + _indent * _current_indent_level
-            separator = _item_separator + newline_indent
-            buf += newline_indent
+            item_separator = _item_separator + newline_indent
+            yield newline_indent
         else:
             newline_indent = None
-            separator = _item_separator
+            item_separator = _item_separator
         first = True
         for value in lst:
             if first:
                 first = False
             else:
-                buf = separator
+                yield item_separator
             if isinstance(value, str):
-                yield buf + _encoder(value)
+                yield _encoder(value)
             elif value is None:
-                yield buf + 'null'
+                yield 'null'
             elif value is True:
-                yield buf + 'true'
+                yield 'true'
             elif value is False:
-                yield buf + 'false'
+                yield 'false'
             elif isinstance(value, int):
-                # Subclasses of int/float may override __str__, but we still
-                # want to encode them as integers/floats in JSON. One example
-                # within the standard library is IntEnum.
-                yield buf + convert2Es6Format(value)
+                yield convert2Es6Format(value)
             elif isinstance(value, float):
-                # see comment above for int
-                yield buf + convert2Es6Format(value)
+                yield convert2Es6Format(value)
             else:
-                yield buf
                 if isinstance(value, (list, tuple)):
                     chunks = _iterencode_list(value, _current_indent_level)
                 elif isinstance(value, dict):
