@@ -582,6 +582,7 @@ class AndObservationExpression(_CompoundObservationExpression):
         operands (str): compound observation operands
     """
     def __init__(self, operands):
+        """TODO: Implement this function"""
         super(AndObservationExpression, self).__init__("AND", operands)
 
 
