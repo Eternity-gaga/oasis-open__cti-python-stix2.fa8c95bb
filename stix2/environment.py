@@ -298,10 +298,8 @@ class Environment(DataStoreMixin):
         )
 
     @staticmethod
-    def graph_similarity(
-        ds1, ds2, prop_scores={}, ignore_spec_version=False,
-        versioning_checks=False, max_depth=1, **weight_dict
-    ):
+    def graph_similarity(ds1, ds2, prop_scores={}, ignore_spec_version=False,
+        versioning_checks=False, max_depth=1, **weight_dict):
         """This method returns a similarity score for two given graphs.
         Each DataStore can contain a connected or disconnected graph and the
         final result is weighted over the amount of objects we managed to compare.
@@ -345,10 +343,47 @@ class Environment(DataStoreMixin):
             see `the Committee Note <link here>`__.
 
         """
-        return graph_similarity(
-            ds1, ds2, prop_scores, ignore_spec_version,
-            versioning_checks, max_depth, **weight_dict
-        )
+        total_score = 0.0
+        total_weight = 0
+        matched_objects = 0
+    
+        # Get all objects from both datastores
+        objects1 = list(ds1.query())
+        objects2 = list(ds2.query())
+    
+        # Compare each object in ds1 with each object in ds2
+        for obj1 in objects1:
+            best_score = 0.0
+            best_weight = 0
+        
+            for obj2 in objects2:
+                # Skip if object types are different (unless ignore_spec_version is True)
+                if not ignore_spec_version and obj1.type != obj2.type:
+                    continue
+                
+                # Calculate similarity between the two objects
+                score = object_similarity(
+                    obj1, obj2, prop_scores, ds1, ds2,
+                    ignore_spec_version, versioning_checks,
+                    max_depth, **weight_dict
+                )
+            
+                # Keep track of the best match
+                if score > best_score:
+                    best_score = score
+                    best_weight = 1  # Each object has equal weight
+        
+            if best_score > 0:
+                total_score += best_score * best_weight
+                total_weight += best_weight
+                matched_objects += 1
+    
+        # Calculate the final weighted score
+        if total_weight > 0:
+            similarity = (total_score / total_weight) * (matched_objects / max(len(objects1), len(objects2)))
+            return min(100.0, max(0.0, similarity * 100))
+        else:
+            return 0.0
 
     @staticmethod
     def graph_equivalence(
