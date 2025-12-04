@@ -279,7 +279,6 @@ class STIXPatternVisitorForSTIX2():
                 i += 2
             else:
                 property_path.append(current)
-                i += 1
         return self.instantiate("ObjectPath", children[0].getText(), property_path)
 
     # Visit a parse tree produced by STIXPatternParser#objectType.
