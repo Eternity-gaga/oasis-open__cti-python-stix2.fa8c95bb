@@ -81,16 +81,6 @@ def value_to_none_low_medium_high(confidence_value):
         ValueError: If `confidence_value` is out of bounds.
 
     """
-    if confidence_value == 0:
-        return 'None'
-    elif 29 >= confidence_value >= 1:
-        return 'Low'
-    elif 69 >= confidence_value >= 30:
-        return 'Med'
-    elif 100 >= confidence_value >= 70:
-        return 'High'
-    else:
-        raise ValueError("Range of values out of bounds: %s" % confidence_value)
 
 
 def zero_ten_to_value(scale_value):
