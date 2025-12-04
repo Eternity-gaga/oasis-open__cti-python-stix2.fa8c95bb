@@ -71,8 +71,6 @@ def _custom_observable_builder(cls, type, properties, version, base_class, id_co
 
         _type = type
         _properties = prop_dict
-        if version != '2.0':
-            _id_contributing_properties = id_contrib_props
 
         def __init__(self, **kwargs):
             base_class.__init__(self, **kwargs)
