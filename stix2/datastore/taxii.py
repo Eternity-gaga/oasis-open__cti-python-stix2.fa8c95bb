@@ -65,8 +65,6 @@ class TAXIICollectionSink(DataSink):
     """
     def __init__(self, collection, allow_custom=False):
         super(TAXIICollectionSink, self).__init__()
-        if not _taxii2_client:
-            raise ImportError("taxii2client library is required for usage of TAXIICollectionSink")
 
         try:
             if collection.can_write:
