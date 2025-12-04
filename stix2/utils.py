@@ -66,18 +66,6 @@ def to_enum(value, enum_type, enum_default=None):
     """
     assert enum_default is None or isinstance(enum_default, enum_type)
 
-    if not isinstance(value, enum_type):
-        if value is None and enum_default is not None:
-            value = enum_default
-        elif isinstance(value, str):
-            value = enum_type[value.upper()]
-        else:
-            raise TypeError(
-                "Not a valid {}: {}".format(
-                    enum_type.__name__, value,
-                ),
-            )
-
     return value
 
 
