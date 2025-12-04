@@ -126,16 +126,13 @@ def apply_common_filters(stix_objs, query):
 
     """
     for stix_obj in stix_objs:
-        clean = True
+        matches_all = True
         for filter_ in query:
-            match = _check_filter(filter_, stix_obj)
-
-            if not match:
-                clean = False
+            if not _check_filter(filter_, stix_obj):
+                matches_all = False
                 break
-
-        # if object unmarked after all filters, add it
-        if clean:
+        
+        if matches_all:
             yield stix_obj
 
 
