@@ -49,15 +49,6 @@ def get_markings(obj, selectors=None, inherited=False, descendants=False, markin
     if selectors is None:
         return object_markings.get_markings(obj)
 
-    results = granular_markings.get_markings(
-        obj,
-        selectors,
-        inherited,
-        descendants,
-        marking_ref,
-        lang,
-    )
-
     if inherited:
         results.extend(object_markings.get_markings(obj))
 
