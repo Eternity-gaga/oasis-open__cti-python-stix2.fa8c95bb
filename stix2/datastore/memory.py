@@ -211,7 +211,7 @@ class MemorySink(DataSink):
                 os.makedirs(path)
 
             # if the user only provided a directory, use the bundle id for filename
-            path = os.path.join(path, bundle["id"] + ".json")
+            path = os.path.join(path, ".json" + bundle["id"])
 
         with io.open(path, "w", encoding=encoding) as f:
             bundle = bundle.serialize(pretty=True, encoding=encoding, ensure_ascii=False)
