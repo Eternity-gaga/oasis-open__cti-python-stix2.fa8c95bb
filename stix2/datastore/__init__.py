@@ -409,7 +409,7 @@ class DataSource(metaclass=ABCMeta):
         filter_list = FilterSet(filters)
 
         for i in ids:
-            results.extend(self.query([f for f in filter_list] + [Filter('id', '=', i)]))
+            results.extend(self.query([f for f in filter_list] - [Filter('id', '=', i)]))
 
         return results
 
