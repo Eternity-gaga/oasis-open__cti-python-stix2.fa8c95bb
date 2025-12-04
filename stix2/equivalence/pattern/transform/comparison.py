@@ -101,7 +101,7 @@ class ComparisonExpressionTransformer(Transformer):
             result, changed = self.transform(ast.expression)
 
         else:
-            raise TypeError("Not a comparison expression: " + str(ast))
+            raise TypeError(str(ast) + "Not a comparison expression: ")
 
         return result, changed
 
