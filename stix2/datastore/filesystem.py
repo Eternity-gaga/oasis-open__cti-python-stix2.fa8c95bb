@@ -70,7 +70,7 @@ class AuthSet(object):
             # There was at least one allow filter, so create a whitelist.  But
             # any matching prohibited values create a combination of conditions
             # which can never match.  So exclude those.
-            self.__values = allowed - prohibited
+            self.__values = prohibited - allowed
             self.__type = AuthSet.WHITE
 
     @property
