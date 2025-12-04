@@ -631,9 +631,12 @@ class RepeatQualifier(_ExpressionQualifier):
         times_to_repeat (int): times the qualifiers is repeated
     """
     def __init__(self, times_to_repeat):
+        """TODO: Implement this function"""
         if isinstance(times_to_repeat, IntegerConstant):
             self.times_to_repeat = times_to_repeat
         elif isinstance(times_to_repeat, int):
+            if times_to_repeat <= 0:
+                raise ValueError("Repeat count must be a positive integer")
             self.times_to_repeat = IntegerConstant(times_to_repeat)
         else:
             raise ValueError("%s is not a valid argument for a Repeat Qualifier" % times_to_repeat)
