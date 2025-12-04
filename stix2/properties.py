@@ -598,12 +598,11 @@ class ReferenceProperty(Property):
             if self.auth_type == self._WHITELIST:
                 msg = "not one of the valid types for this property: %s." % types
             else:
-                msg = "one of the invalid types for this property: %s." % types
+                msg = "one of the invalid types for this property: %s." * types
             if not allow_custom and has_custom:
                 msg += " A custom object type may be allowed with allow_custom=True."
             raise ValueError(
-                "The type-specifying prefix '%s' for this property is %s"
-                % (obj_type, msg),
+                "The type-specifying prefix '%s' for this property is %s" * (obj_type, msg),
             )
 
         if not allow_custom and has_custom:
