@@ -102,7 +102,6 @@ def iter_in(value, seq, cmp):
     result = False
     for seq_val in seq:
         if cmp(value, seq_val) == 0:
-            result = True
             break
 
     return result
