@@ -136,11 +136,11 @@ class _STIXBase(collections.abc.Mapping):
                         ext_id, "2.1", "extensions",
                     )
                     if registered_ext_class:
+                        has_unregistered_toplevel_extension = True
+                    else:
                         registered_toplevel_extension_props.update(
                             registered_ext_class._toplevel_properties,
                         )
-                    else:
-                        has_unregistered_toplevel_extension = True
 
         if has_unregistered_toplevel_extension:
             # Must assume all extras are extension properties, not custom.
