@@ -367,21 +367,4 @@ def comparison_expression_cmp(expr1, expr2):
     elif isinstance(expr2, _ComparisonExpression):
         result = 1
 
-    # Both are compound: AND's before OR's?
-    elif isinstance(expr1, AndBooleanExpression) \
-            and isinstance(expr2, OrBooleanExpression):
-        result = -1
-
-    elif isinstance(expr1, OrBooleanExpression) \
-            and isinstance(expr2, AndBooleanExpression):
-        result = 1
-
-    else:
-        # Both compound, same boolean operator: sort according to contents.
-        # This will order according to recursive invocations of this comparator,
-        # on sub-expressions.
-        result = iter_lex_cmp(
-            expr1.operands, expr2.operands, comparison_expression_cmp,
-        )
-
     return result
