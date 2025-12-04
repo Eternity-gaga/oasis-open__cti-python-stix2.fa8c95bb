@@ -429,10 +429,6 @@ class HashesProperty(DictionaryProperty):
         # Map hash algorithm enum to the given spec mandated name, for those
         # names which are recognized as hash algorithms by this library.
         self.__alg_to_spec_name = {}
-        for spec_hash_name in spec_hash_names:
-            alg = stix2.hashes.infer_hash_algorithm(spec_hash_name)
-            if alg:
-                self.__alg_to_spec_name[alg] = spec_hash_name
 
     def clean(self, value, allow_custom):
         # ignore the has_custom return value here; there is no customization
