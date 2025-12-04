@@ -703,45 +703,41 @@ class ThreatActor(_DomainObject):
     """For more detailed information on this object's properties, see
     `the STIX 2.1 specification <https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_k017w16zutw>`__.
     """
-
     _type = 'threat-actor'
-    _properties = OrderedDict([
-        ('type', TypeProperty(_type, spec_version='2.1')),
-        ('spec_version', StringProperty(fixed='2.1')),
-        ('id', IDProperty(_type, spec_version='2.1')),
-        ('created_by_ref', ReferenceProperty(valid_types='identity', spec_version='2.1')),
-        ('created', TimestampProperty(default=lambda: NOW, precision='millisecond', precision_constraint='min')),
-        ('modified', TimestampProperty(default=lambda: NOW, precision='millisecond', precision_constraint='min')),
-        ('name', StringProperty(required=True)),
-        ('description', StringProperty()),
-        ('threat_actor_types', ListProperty(OpenVocabProperty(THREAT_ACTOR_TYPE))),
-        ('aliases', ListProperty(StringProperty)),
-        ('first_seen', TimestampProperty()),
-        ('last_seen', TimestampProperty()),
-        ('roles', ListProperty(OpenVocabProperty(THREAT_ACTOR_ROLE))),
-        ('goals', ListProperty(StringProperty)),
-        ('sophistication', OpenVocabProperty(THREAT_ACTOR_SOPHISTICATION)),
-        ('resource_level', OpenVocabProperty(ATTACK_RESOURCE_LEVEL)),
-        ('primary_motivation', OpenVocabProperty(ATTACK_MOTIVATION)),
-        ('secondary_motivations', ListProperty(OpenVocabProperty(ATTACK_MOTIVATION))),
-        ('personal_motivations', ListProperty(OpenVocabProperty(ATTACK_MOTIVATION))),
-        ('revoked', BooleanProperty(default=lambda: False)),
-        ('labels', ListProperty(StringProperty)),
-        ('confidence', IntegerProperty()),
-        ('lang', StringProperty()),
-        ('external_references', ListProperty(ExternalReference)),
-        ('object_marking_refs', ListProperty(ReferenceProperty(valid_types='marking-definition', spec_version='2.1'))),
-        ('granular_markings', ListProperty(GranularMarking)),
-        ('extensions', ExtensionsProperty(spec_version='2.1')),
-    ])
+    _properties = OrderedDict([('type', TypeProperty(_type, spec_version=
+        '2.1')), ('spec_version', StringProperty(fixed='2.1')), ('id',
+        IDProperty(_type, spec_version='2.1')), ('created_by_ref',
+        ReferenceProperty(valid_types='identity', spec_version='2.1')), (
+        'created', TimestampProperty(default=lambda : NOW, precision=
+        'millisecond', precision_constraint='min')), ('modified',
+        TimestampProperty(default=lambda : NOW, precision='millisecond',
+        precision_constraint='min')), ('name', StringProperty(required=True
+        )), ('description', StringProperty()), ('threat_actor_types',
+        ListProperty(OpenVocabProperty(THREAT_ACTOR_TYPE))), ('aliases',
+        ListProperty(StringProperty)), ('first_seen', TimestampProperty()),
+        ('last_seen', TimestampProperty()), ('roles', ListProperty(
+        OpenVocabProperty(THREAT_ACTOR_ROLE))), ('goals', ListProperty(
+        StringProperty)), ('sophistication', OpenVocabProperty(
+        THREAT_ACTOR_SOPHISTICATION)), ('resource_level', OpenVocabProperty
+        (ATTACK_RESOURCE_LEVEL)), ('primary_motivation', OpenVocabProperty(
+        ATTACK_MOTIVATION)), ('secondary_motivations', ListProperty(
+        OpenVocabProperty(ATTACK_MOTIVATION))), ('personal_motivations',
+        ListProperty(OpenVocabProperty(ATTACK_MOTIVATION))), ('revoked',
+        BooleanProperty(default=lambda : False)), ('labels', ListProperty(
+        StringProperty)), ('confidence', IntegerProperty()), ('lang',
+        StringProperty()), ('external_references', ListProperty(
+        ExternalReference)), ('object_marking_refs', ListProperty(
+        ReferenceProperty(valid_types='marking-definition', spec_version=
+        '2.1'))), ('granular_markings', ListProperty(GranularMarking)), (
+        'extensions', ExtensionsProperty(spec_version='2.1'))])
 
     def _check_object_constraints(self):
         super(ThreatActor, self)._check_object_constraints()
 
-        first_observed = self.get('first_seen')
-        last_observed = self.get('last_seen')
+        first_seen = self.get('first_seen')
+        last_seen = self.get('last_seen')
 
-        if first_observed and last_observed and last_observed < first_observed:
+        if first_seen and last_seen and last_seen < first_seen:
             msg = "{0.id} 'last_seen' must be greater than or equal to 'first_seen'"
             raise ValueError(msg.format(self))
 
