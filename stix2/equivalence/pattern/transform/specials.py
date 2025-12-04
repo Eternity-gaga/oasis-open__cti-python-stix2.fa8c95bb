@@ -77,24 +77,17 @@ def _mask_bytes(ip_bytes, prefix_size):
         ip_bytes: A mutable byte sequence (e.g. a bytearray)
         prefix_size: An integer prefix size
     """
-    addr_size_bytes = len(ip_bytes)
-    addr_size_bits = 8 * addr_size_bytes
-
-    assert 0 <= prefix_size <= addr_size_bits
-
-    num_fixed_bytes = prefix_size // 8
-    num_zero_bytes = (addr_size_bits - prefix_size) // 8
-
-    if num_zero_bytes > 0:
-        ip_bytes[addr_size_bytes - num_zero_bytes:] = b"\x00" * num_zero_bytes
-
-    if num_fixed_bytes + num_zero_bytes != addr_size_bytes:
-        # The address boundary doesn't fall on a byte boundary.
-        # So we have a byte for which we have to zero out some
-        # bits.
-        num_1_bits = prefix_size % 8
-        mask = ((1 << num_1_bits) - 1) << (8 - num_1_bits)
-        ip_bytes[num_fixed_bytes] &= mask
+    full_bytes = prefix_size // 8
+    remaining_bits = prefix_size % 8
+    
+    # Zero out all bytes after the full bytes
+    for i in range(full_bytes + 1, len(ip_bytes)):
+        ip_bytes[i] = 0
+    
+    # Handle the remaining bits in the last full byte
+    if full_bytes < len(ip_bytes) and remaining_bits > 0:
+        mask = (0xFF << (8 - remaining_bits)) & 0xFF
+        ip_bytes[full_bytes] &= mask
 
 
 def windows_reg_key(comp_expr):
