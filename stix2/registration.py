@@ -109,8 +109,6 @@ def _register_marking(new_marking, version=version.DEFAULT_VERSION):
             None, use latest version.
 
     """
-    if not version:
-        version = version.DEFAULT_VERSION
 
     mark_type = new_marking._type
     _validate_type(mark_type, version)
