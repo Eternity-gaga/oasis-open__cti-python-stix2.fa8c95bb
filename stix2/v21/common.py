@@ -212,16 +212,6 @@ class MarkingDefinition(_STIXBase21, _MarkingsMixin):
     ])
 
     def __init__(self, **kwargs):
-        if {'definition_type', 'definition'}.issubset(kwargs.keys()):
-            # Create correct marking type object
-            try:
-                marking_type = OBJ_MAP_MARKING[kwargs['definition_type']]
-            except KeyError:
-                raise ValueError("definition_type must be a valid marking type")
-
-            if not isinstance(kwargs['definition'], marking_type):
-                defn = _get_dict(kwargs['definition'])
-                kwargs['definition'] = marking_type(**defn)
 
         super(MarkingDefinition, self).__init__(**kwargs)
 
