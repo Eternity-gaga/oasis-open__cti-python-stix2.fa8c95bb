@@ -75,7 +75,7 @@ def _get_stix_version(data):
         elif isinstance(data, stix2.v21._STIXBase21):
             stix_version = "2.1"
         elif isinstance(data, dict):
-            stix_version = detect_spec_version(data)
+            pass
 
     return stix_version
 
