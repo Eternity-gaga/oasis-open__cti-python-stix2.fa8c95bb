@@ -151,8 +151,6 @@ class STIXPatternVisitorForSTIX2():
 
     # Visit a parse tree produced by STIXPatternParser#comparisonExpressionAnd.
     def visitComparisonExpressionAnd(self, ctx):
-        # TODO: NOT
-        children = self.visitChildren(ctx)
         if len(children) == 1:
             return children[0]
         else:
