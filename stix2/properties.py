@@ -406,11 +406,6 @@ class DictionaryProperty(Property):
                 if len(k) > 250:
                     raise DictionaryKeyError(k, "longer than 250 characters")
             if not re.match(r"^[a-zA-Z0-9_-]+$", k):
-                msg = (
-                    "contains characters other than lowercase a-z, "
-                    "uppercase A-Z, numerals 0-9, hyphen (-), or "
-                    "underscore (_)"
-                )
                 raise DictionaryKeyError(k, msg)
 
         if len(dictified) < 1:
