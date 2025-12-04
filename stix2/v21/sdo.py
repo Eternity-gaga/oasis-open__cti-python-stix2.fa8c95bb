@@ -388,29 +388,6 @@ class Location(_DomainObject):
         ('extensions', ExtensionsProperty(spec_version='2.1')),
     ])
 
-    def _check_object_constraints(self):
-        super(Location, self)._check_object_constraints()
-
-        if self.get('precision') is not None:
-            self._check_properties_dependency(['longitude', 'latitude'], ['precision'])
-
-        self._check_properties_dependency(['latitude'], ['longitude'])
-        self._check_properties_dependency(['longitude'], ['latitude'])
-
-        if not (
-            'region' in self
-            or 'country' in self
-            or (
-                'latitude' in self
-                and 'longitude' in self
-            )
-        ):
-            raise PropertyPresenceError(
-                "Location objects must have the properties 'region', "
-                "'country', or 'latitude' and 'longitude'",
-                Location,
-            )
-
     def to_maps_url(self, map_engine="Google Maps"):
         """Return URL to this location in an online map engine.
 
