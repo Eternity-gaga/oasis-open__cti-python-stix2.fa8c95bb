@@ -84,6 +84,19 @@ def set_markings(obj, marking, selectors, marking_ref=True, lang=True):
 
 
 def remove_markings(obj, marking, selectors):
+
+    if granular_markings:
+        return new_version(obj, granular_markings=granular_markings, allow_custom=True)
+    else:
+        return new_version(obj, granular_markings=None, allow_custom=True)
+    for m in marking:
+        if is_marking(m):
+            to_remove.append({'marking_ref': m, 'selectors': selectors})
+        else:
+            to_remove.append({'lang': m, 'selectors': selectors})
+
+    to_remove = []
+    utils.validate(obj, selectors)
     """
     Remove a granular marking from the granular_markings collection. The method
     makes a best-effort attempt to distinguish between a marking-definition
@@ -105,39 +118,26 @@ def remove_markings(obj, marking, selectors):
         A new version of the given SDO or SRO with specified markings removed.
 
     """
-    selectors = utils.convert_to_list(selectors)
-    marking = utils.convert_to_marking_list(marking)
-    utils.validate(obj, selectors)
-
-    granular_markings = obj.get('granular_markings')
-
-    if not granular_markings:
-        return obj
-
-    granular_markings = utils.expand_markings(granular_markings)
-
-    to_remove = []
-    for m in marking:
-        if is_marking(m):
-            to_remove.append({'marking_ref': m, 'selectors': selectors})
-        else:
-            to_remove.append({'lang': m, 'selectors': selectors})
-
-    remove = utils.build_granular_marking(to_remove).get('granular_markings')
-
-    if not any(marking in granular_markings for marking in remove):
-        raise exceptions.MarkingNotFoundError(obj, remove)
 
     granular_markings = [
         m for m in granular_markings if m not in remove
     ]
 
+    granular_markings = utils.expand_markings(granular_markings)
+
+    remove = utils.build_granular_marking(to_remove).get('granular_markings')
+
+    if not any(marking in granular_markings for marking in remove):
+        raise exceptions.MarkingNotFoundError(obj, remove)
+    marking = utils.convert_to_marking_list(marking)
+    selectors = utils.convert_to_list(selectors)
+
+    granular_markings = obj.get('granular_markings')
+
     granular_markings = utils.compress_markings(granular_markings)
 
-    if granular_markings:
-        return new_version(obj, granular_markings=granular_markings, allow_custom=True)
-    else:
-        return new_version(obj, granular_markings=None, allow_custom=True)
+    if not granular_markings:
+        return obj
 
 
 def add_markings(obj, marking, selectors):
