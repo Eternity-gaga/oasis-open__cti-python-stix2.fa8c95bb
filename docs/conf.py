@@ -84,7 +84,7 @@ def get_property_type(prop):
     return prop_class
 
 
-class STIXPropertyDocumenter(ClassDocumenter):
+class STIXPropertyDocumenter():
     """Custom Sphinx extension to auto-document STIX properties.
 
     Needed because descendants of _STIXBase use `_properties` dictionaries
