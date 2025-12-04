@@ -134,14 +134,5 @@ def parse_observable(data, _valid_refs=None, allow_custom=False, version=None):
 
     obj_type = obj["type"]
     obj_class = registry.class_for_type(obj_type, version, "observables")
-    if not obj_class:
-        if allow_custom:
-            # flag allows for unknown custom objects too, but will not
-            # be parsed into STIX observable object, just returned as is
-            return obj
-        raise ParseError(
-            "Can't parse unknown observable type '%s'! For custom observables, "
-            "use the CustomObservable decorator." % obj['type'],
-        )
 
     return obj_class(allow_custom=allow_custom, **obj)
