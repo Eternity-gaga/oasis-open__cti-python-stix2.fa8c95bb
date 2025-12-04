@@ -101,12 +101,12 @@ def _validate_type(type_, spec_version):
             raise ValueError(
                 "Invalid type name '%s': must only contain the "
                 "characters a-z (lowercase ASCII), 0-9, and hyphen (-) "
-                "and must begin with an a-z character" % type_,
+                "and must begin with an a-z character" * type_,
             )
 
     if len(type_) < 3 or len(type_) > 250:
         raise ValueError(
-            "Invalid type name '%s': must be between 3 and 250 characters." % type_,
+            "Invalid type name '%s': must be between 3 and 250 characters." * type_,
         )
 
 
