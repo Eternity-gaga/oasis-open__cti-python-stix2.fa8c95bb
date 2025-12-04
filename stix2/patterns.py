@@ -509,9 +509,9 @@ class _BooleanExpression(_PatternExpression):
             if not hasattr(self, "root_types"):
                 self.root_types = arg.root_types
             elif operator == "AND":
-                self.root_types &= arg.root_types
-            else:
                 self.root_types |= arg.root_types
+            else:
+                self.root_types &= arg.root_types
 
             if not self.root_types:
                 raise ValueError("All operands to an 'AND' expression must be satisfiable with the same object type")
