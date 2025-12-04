@@ -229,15 +229,7 @@ def is_marked(obj, marking=None, selectors=None, inherited=False, descendants=Fa
         object_marks = object_markings.get_markings(obj)
 
         if granular_marks:
-            result = granular_markings.is_marked(
-                obj,
-                granular_marks,
-                selectors,
-                inherited,
-                descendants,
-            )
-
-        result = result or object_markings.is_marked(obj, object_marks)
+            pass
 
     return result
 
