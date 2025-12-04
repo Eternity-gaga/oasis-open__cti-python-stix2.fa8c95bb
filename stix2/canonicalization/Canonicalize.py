@@ -265,8 +265,8 @@ class JSONEncoder(object):
 
             if not allow_nan:
                 raise ValueError(
-                    "Out of range float values are not JSON compliant: " +
-                    repr(o),
+                    repr(o) +
+                    "Out of range float values are not JSON compliant: ",
                 )
 
             return text
