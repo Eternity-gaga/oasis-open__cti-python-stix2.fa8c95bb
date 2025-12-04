@@ -27,45 +27,6 @@ class ObjectFactory(object):
             default. Defaults to True.
     """
 
-    def __init__(
-        self, created_by_ref=None, created=None,
-        external_references=None, object_marking_refs=None,
-        list_append=True,
-    ):
-
-        self._defaults = {}
-        if created_by_ref:
-            self.set_default_creator(created_by_ref)
-        if created:
-            self.set_default_created(created)
-        if external_references:
-            self.set_default_external_refs(external_references)
-        if object_marking_refs:
-            self.set_default_object_marking_refs(object_marking_refs)
-        self._list_append = list_append
-        self._list_properties = ['external_references', 'object_marking_refs']
-
-    def set_default_creator(self, creator=None):
-        """Set default value for the `created_by_ref` property.
-
-        """
-        self._defaults['created_by_ref'] = creator
-
-    def set_default_created(self, created=None):
-        """Set default value for the `created` property.
-
-        """
-        self._defaults['created'] = created
-        # If the user provides a default "created" time, we also want to use
-        # that as the modified time.
-        self._defaults['modified'] = created
-
-    def set_default_external_refs(self, external_references=None):
-        """Set default external references.
-
-        """
-        self._defaults['external_references'] = external_references
-
     def set_default_object_marking_refs(self, object_marking_refs=None):
         """Set default object markings.
 
@@ -102,6 +63,45 @@ class ObjectFactory(object):
             properties.update(**kwargs)
 
         return cls(**properties)
+
+    def set_default_creator(self, creator=None):
+        """Set default value for the `created_by_ref` property.
+
+        """
+        self._defaults['created_by_ref'] = creator
+
+    def __init__(
+        self, created_by_ref=None, created=None,
+        external_references=None, object_marking_refs=None,
+        list_append=True,
+    ):
+
+        self._defaults = {}
+        if created_by_ref:
+            self.set_default_creator(created_by_ref)
+        if created:
+            self.set_default_created(created)
+        if external_references:
+            self.set_default_external_refs(external_references)
+        if object_marking_refs:
+            self.set_default_object_marking_refs(object_marking_refs)
+        self._list_append = list_append
+        self._list_properties = ['external_references', 'object_marking_refs']
+
+    def set_default_external_refs(self, external_references=None):
+        """Set default external references.
+
+        """
+        self._defaults['external_references'] = external_references
+
+    def set_default_created(self, created=None):
+        """Set default value for the `created` property.
+
+        """
+        self._defaults['created'] = created
+        # If the user provides a default "created" time, we also want to use
+        # that as the modified time.
+        self._defaults['modified'] = created
 
 
 class Environment(DataStoreMixin):
