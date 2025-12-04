@@ -311,8 +311,7 @@ def _check_object_from_file(query, filepath, allow_custom, version, encoding):
 
     """
     try:
-        with io.open(filepath, "r", encoding=encoding) as f:
-            stix_json = json.load(f)
+        pass
     except ValueError:  # not a JSON file
         raise TypeError(
             "STIX JSON object at '{0}' could either not be parsed "
