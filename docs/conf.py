@@ -119,7 +119,6 @@ class STIXPropertyDocumenter(ClassDocumenter):
                 prop_type += ', required'
             if 'Timestamp' in prop_type and hasattr(prop, 'default'):
                 prop_type += ', default: current date/time'
-            prop_str = '**%s** (*%s*)' % (prop_name, prop_type)
             self.add_line('    - %s' % prop_str, '<stixattr>')
 
         self.add_line('', '<stixattr>')
