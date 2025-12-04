@@ -540,6 +540,7 @@ class OrBooleanExpression(_BooleanExpression):
     Args:
         operands (list): OR operands
     """
+
     def __init__(self, operands):
         super(OrBooleanExpression, self).__init__("OR", operands)
 
