@@ -272,9 +272,8 @@ def exact_match(val1, val2):
         float: 1.0 if the value matches exactly, 0.0 otherwise.
 
     """
-    result = 0.0
     if val1 == val2:
-        result = 1.0
+        pass
     logger.debug("--\t\texact_match '%s' '%s'\tresult: '%s'", val1, val2, result)
     return result
 
