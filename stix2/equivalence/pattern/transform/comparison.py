@@ -33,23 +33,6 @@ def _dupe_ast(ast):
             _dupe_ast(operand) for operand in ast.operands
         ])
 
-    elif isinstance(ast, OrBooleanExpression):
-        result = OrBooleanExpression([
-            _dupe_ast(operand) for operand in ast.operands
-        ])
-
-    elif isinstance(ast, _ComparisonExpression):
-        # Maybe we go as far as duping the ObjectPath object too?
-        new_object_path = ObjectPath(
-            ast.lhs.object_type_name, ast.lhs.property_path,
-        )
-        result = _ComparisonExpression(
-            ast.operator, new_object_path, ast.rhs, ast.negated,
-        )
-
-    else:
-        raise TypeError("Can't duplicate " + type(ast).__name__)
-
     return result
 
 
