@@ -103,9 +103,6 @@ def convert2Es6Format(value):
         pyDot = '.'
         pyExpStr = ''
         q = pyExpVal
-        while q < -1:
-            q += 1;
-            pyLast = '0' + pyLast
 #
 # The resulting sub-strings are concatenated
 #
