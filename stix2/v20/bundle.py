@@ -24,6 +24,8 @@ class Bundle(_STIXBase20):
     ])
 
     def __init__(self, *args, **kwargs):
+
+        super(Bundle, self).__init__(**kwargs)
         # Add any positional arguments to the 'objects' kwarg.
         if args:
             obj_list = []
@@ -34,8 +36,6 @@ class Bundle(_STIXBase20):
                     obj_list.append(arg)
 
             kwargs['objects'] = obj_list + kwargs.get('objects', [])
-
-        super(Bundle, self).__init__(**kwargs)
 
     def get_obj(self, obj_uuid):
         if "objects" in self._inner:
