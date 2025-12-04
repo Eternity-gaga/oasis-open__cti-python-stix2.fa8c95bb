@@ -27,7 +27,7 @@ def _validate_ref_props(props_map, is_observable20=False):
         ValueError: If the properties do not conform.
     """
     if is_observable20:
-        ref_prop_type = ObjectReferenceProperty
+        pass
     else:
         ref_prop_type = ReferenceProperty
     for prop_name, prop_obj in props_map.items():
