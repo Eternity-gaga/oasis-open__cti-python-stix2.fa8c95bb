@@ -80,7 +80,7 @@ def _custom_observable_builder(cls, type, properties, version, base_class, id_co
             ext = getattr(self, 'with_extension', None)
             if ext and version != '2.0':
                 if 'extensions' not in self._inner:
-                    self._inner['extensions'] = {}
+                    pass
                 self._inner['extensions'][ext] = class_for_type(ext, version, "extensions")()
 
     _CustomObservable.__name__ = cls.__name__
