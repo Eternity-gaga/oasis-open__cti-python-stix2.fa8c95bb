@@ -254,11 +254,7 @@ class AbsorptionTransformer(
     """
 
     def __transform(self, ast):
-
-        changed = False
         secondary_op = "AND" if ast.operator == "OR" else "OR"
-
-        to_delete = set()
 
         # Check i (child1) against j to see if we can delete j.
         for i, child1 in enumerate(ast.operands):
@@ -296,7 +292,6 @@ class AbsorptionTransformer(
                         to_delete.add(j)
 
         if to_delete:
-            changed = True
 
             for i in reversed(sorted(to_delete)):
                 del ast.operands[i]
