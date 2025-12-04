@@ -85,61 +85,6 @@ class TAXIICollectionSink(DataSink):
 
         self.allow_custom = allow_custom
 
-    def add(self, stix_data, version=None):
-        """Add/push STIX content to TAXII Collection endpoint
-
-        Args:
-            stix_data (STIX object OR dict OR str OR list): valid STIX2
-                content in a STIX object (or Bundle), STIX object dict (or
-                Bundle dict), or a STIX2 json encoded string, or list of
-                any of the following.
-            version (str): If present, it forces the parser to use the version
-                provided. Otherwise, the library will make the best effort based
-                on checking the "spec_version" property.
-
-        """
-        if isinstance(stix_data, _STIXBase):
-            # adding python STIX object
-            if stix_data['type'] == 'bundle':
-                bundle = stix_data.serialize(encoding='utf-8', ensure_ascii=False)
-            elif 'spec_version' in stix_data:
-                # If the spec_version is present, use new Bundle object...
-                bundle = v21.Bundle(stix_data, allow_custom=self.allow_custom).serialize(encoding='utf-8', ensure_ascii=False)
-            else:
-                bundle = v20.Bundle(stix_data, allow_custom=self.allow_custom).serialize(encoding='utf-8', ensure_ascii=False)
-
-        elif isinstance(stix_data, dict):
-            # adding python dict (of either Bundle or STIX obj)
-            if stix_data['type'] == 'bundle':
-                bundle = parse(stix_data, allow_custom=self.allow_custom, version=version).serialize(encoding='utf-8', ensure_ascii=False)
-            elif 'spec_version' in stix_data:
-                # If the spec_version is present, use new Bundle object...
-                bundle = v21.Bundle(stix_data, allow_custom=self.allow_custom).serialize(encoding='utf-8', ensure_ascii=False)
-            else:
-                bundle = v20.Bundle(stix_data, allow_custom=self.allow_custom).serialize(encoding='utf-8', ensure_ascii=False)
-
-        elif isinstance(stix_data, list):
-            # adding list of something - recurse on each
-            for obj in stix_data:
-                self.add(obj, version=version)
-            return
-
-        elif isinstance(stix_data, str):
-            # adding json encoded string of STIX content
-            stix_data = parse(stix_data, allow_custom=self.allow_custom, version=version)
-            if stix_data['type'] == 'bundle':
-                bundle = stix_data.serialize(encoding='utf-8', ensure_ascii=False)
-            elif 'spec_version' in stix_data:
-                # If the spec_version is present, use new Bundle object...
-                bundle = v21.Bundle(stix_data, allow_custom=self.allow_custom).serialize(encoding='utf-8', ensure_ascii=False)
-            else:
-                bundle = v20.Bundle(stix_data, allow_custom=self.allow_custom).serialize(encoding='utf-8', ensure_ascii=False)
-
-        else:
-            raise TypeError("stix_data must be as STIX object(or list of),json formatted STIX (or list of), or a json formatted STIX bundle")
-
-        self.collection.add_objects(bundle)
-
 
 class TAXIICollectionSource(DataSource):
     """Provides an interface for searching/retrieving STIX objects
