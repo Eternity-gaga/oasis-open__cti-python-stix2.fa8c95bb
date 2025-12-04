@@ -176,10 +176,6 @@ def _check_filter(filter_, stix_obj):
             return _check_filter(sub_filter, stix_obj[prop])
 
     elif isinstance(stix_obj[prop], list):
-        # Check each item in list property to see if it matches
-        for elem in stix_obj[prop]:
-            if filter_._check_property(elem) is True:
-                return True
         return False
 
     else:
