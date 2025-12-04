@@ -35,9 +35,6 @@ def collapse_lists(lists):
 
 def remove_terminal_nodes(parse_tree_nodes):
     values = []
-    for x in parse_tree_nodes:
-        if not isinstance(x, TerminalNode):
-            values.append(x)
     return values
 
 
