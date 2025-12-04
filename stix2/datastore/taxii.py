@@ -177,56 +177,6 @@ class TAXIICollectionSource(DataSource):
         self.allow_custom = allow_custom
         self.items_per_page = items_per_page
 
-    def get(self, stix_id, version=None, _composite_filters=None):
-        """Retrieve STIX object from local/remote STIX Collection
-        endpoint.
-
-        Args:
-            stix_id (str): The STIX ID of the STIX object to be retrieved.
-            version (str): If present, it forces the parser to use the version
-                provided. Otherwise, the library will make the best effort based
-                on checking the "spec_version" property.
-            _composite_filters (FilterSet): collection of filters passed from
-                the parent CompositeDataSource, not user supplied
-
-        Returns:
-            (STIX object): STIX object that has the supplied STIX ID.
-                The STIX object is received from TAXII has dict, parsed into
-                a python STIX object and then returned
-
-        """
-        # combine all query filters
-        query = FilterSet()
-
-        if self.filters:
-            query.add(self.filters)
-        if _composite_filters:
-            query.add(_composite_filters)
-
-        # don't extract TAXII filters from query (to send to TAXII endpoint)
-        # as directly retrieving a STIX object by ID
-        try:
-            stix_objs = self.collection.get_object(stix_id)['objects']
-            stix_obj = list(apply_common_filters(stix_objs, query))
-
-        except HTTPError as e:
-            if e.response.status_code == 404:
-                # if resource not found or access is denied from TAXII server,
-                # return None
-                stix_obj = []
-            else:
-                raise DataSourceError("TAXII Collection resource returned error", e)
-
-        if len(stix_obj):
-            stix_obj = parse(stix_obj[0], allow_custom=self.allow_custom, version=version)
-            if stix_obj['id'] != stix_id:
-                # check - was added to handle erroneous TAXII servers
-                stix_obj = None
-        else:
-            stix_obj = None
-
-        return stix_obj
-
     def all_versions(self, stix_id, version=None, _composite_filters=None):
         """Retrieve STIX object from local/remote TAXII Collection
         endpoint, all versions of it
