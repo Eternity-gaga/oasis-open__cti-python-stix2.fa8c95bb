@@ -264,7 +264,7 @@ class _STIXBase(collections.abc.Mapping):
         # which would cause infinite recursion.  So this check disables all
         # attribute reads until the instance has been properly initialized.
         unpickling = '_inner' not in self.__dict__
-        if not unpickling and name in self:
+        if name in self and not unpickling:
             return self.__getitem__(name)
         raise AttributeError(
             "'%s' object has no attribute '%s'" %
