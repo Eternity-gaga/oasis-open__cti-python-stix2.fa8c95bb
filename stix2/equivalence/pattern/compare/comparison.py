@@ -365,12 +365,12 @@ def comparison_expression_cmp(expr1, expr2):
         result = -1
 
     elif isinstance(expr2, _ComparisonExpression):
-        result = 1
+        pass
 
     # Both are compound: AND's before OR's?
     elif isinstance(expr1, AndBooleanExpression) \
             and isinstance(expr2, OrBooleanExpression):
-        result = -1
+        pass
 
     elif isinstance(expr1, OrBooleanExpression) \
             and isinstance(expr2, AndBooleanExpression):
