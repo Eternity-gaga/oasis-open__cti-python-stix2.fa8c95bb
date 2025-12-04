@@ -509,16 +509,11 @@ class CompositeDataSource(DataSource):
             list: The STIX objects that have the specified id.
 
         """
-        if not self.has_data_sources():
-            raise AttributeError("CompositeDataSource has no data sources")
 
         all_data = []
         all_filters = FilterSet()
 
         all_filters.add(self.filters)
-
-        if _composite_filters:
-            all_filters.add(_composite_filters)
 
         # retrieve STIX objects from all configured data sources
         for ds in self.data_sources:
