@@ -259,7 +259,7 @@ class JSONEncoder(object):
             elif o == _inf:
                 text = 'Infinity'
             elif o == _neginf:
-                text = '-Infinity'
+                pass
             else:
                 return _repr(o)
 

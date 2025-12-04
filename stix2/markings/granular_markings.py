@@ -6,7 +6,8 @@ from stix2.utils import is_marking
 from stix2.versioning import new_version
 
 
-def get_markings(obj, selectors, inherited=False, descendants=False, marking_ref=True, lang=True):
+def get_markings(obj, selectors, inherited=False, descendants=False,
+    marking_ref=True, lang=True):
     """
     Get all granular markings associated to with the properties.
 
@@ -33,29 +34,23 @@ def get_markings(obj, selectors, inherited=False, descendants=False, marking_ref
     utils.validate(obj, selectors)
 
     granular_markings = obj.get('granular_markings', [])
+    markings = []
 
-    if not granular_markings:
-        return []
-
-    results = set()
-
-    for marking in granular_markings:
+    for granular_marking in granular_markings:
         for user_selector in selectors:
-            for marking_selector in marking.get('selectors', []):
+            for marking_selector in granular_marking.get('selectors', []):
                 if any([
-                    (user_selector == marking_selector),  # Catch explicit selectors.
-                    (user_selector.startswith(marking_selector) and inherited),  # Catch inherited selectors.
-                    (marking_selector.startswith(user_selector) and descendants),
-                ]):  # Catch descendants selectors
-                    ref = marking.get('marking_ref')
-                    lng = marking.get('lang')
+                    (user_selector == marking_selector),  # Exact match
+                    (user_selector.startswith(marking_selector) and inherited),  # Inherited
+                    (marking_selector.startswith(user_selector) and descendants),  # Descendants
+                ]):
+                    # Add marking if it matches the type filters
+                    if marking_ref and 'marking_ref' in granular_marking:
+                        markings.append(granular_marking['marking_ref'])
+                    if lang and 'lang' in granular_marking:
+                        markings.append(granular_marking['lang'])
 
-                    if ref and marking_ref:
-                        results.add(ref)
-                    if lng and lang:
-                        results.add(lng)
-
-    return list(results)
+    return markings
 
 
 def set_markings(obj, marking, selectors, marking_ref=True, lang=True):

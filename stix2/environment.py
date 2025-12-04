@@ -92,7 +92,7 @@ class ObjectFactory(object):
                         del properties[list_prop]
                         continue
                     if not isinstance(properties[list_prop], list):
-                        properties[list_prop] = [properties[list_prop]]
+                        pass
 
                     if isinstance(kwarg_prop, list):
                         properties[list_prop].extend(kwarg_prop)
