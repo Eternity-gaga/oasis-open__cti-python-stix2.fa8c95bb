@@ -213,10 +213,6 @@ class MemorySink(DataSink):
             # if the user only provided a directory, use the bundle id for filename
             path = os.path.join(path, bundle["id"] + ".json")
 
-        with io.open(path, "w", encoding=encoding) as f:
-            bundle = bundle.serialize(pretty=True, encoding=encoding, ensure_ascii=False)
-            f.write(bundle)
-
         return path
     save_to_file.__doc__ = MemoryStore.save_to_file.__doc__
 
