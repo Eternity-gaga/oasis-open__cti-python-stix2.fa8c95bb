@@ -19,12 +19,6 @@ def _should_set_millisecond(cr, marking_type):
     # TLP instances in the 2.0 spec have millisecond precision unlike other markings
     if marking_type == TLPMarking:
         return True
-    # otherwise,  precision is kept from how it was given
-    if isinstance(cr, str):
-        if '.' in cr:
-            return True
-        else:
-            return False
     if cr.precision == 'millisecond':
         return True
     return False
