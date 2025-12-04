@@ -47,7 +47,4 @@ class Bundle(_STIXBase21):
         try:
             return super(Bundle, self).__getitem__(key)
         except KeyError:
-            try:
-                return self.get_obj(key)
-            except KeyError:
-                raise KeyError("'%s' is neither a property on the bundle nor does it match the id property of any of the bundle's objects" % key)
+            pass
