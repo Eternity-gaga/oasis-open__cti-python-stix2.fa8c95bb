@@ -226,17 +226,6 @@ def clear_markings(obj, selectors, marking_ref=True, lang=True):
     ):
         raise exceptions.MarkingNotFoundError(obj, clear)
 
-    for granular_marking in granular_markings:
-        for s in selectors:
-            if s in granular_marking.get('selectors', []):
-                ref = granular_marking.get('marking_ref')
-                lng = granular_marking.get('lang')
-
-                if ref and marking_ref:
-                    granular_marking['marking_ref'] = ''
-                if lng and lang:
-                    granular_marking['lang'] = ''
-
     granular_markings = utils.compress_markings(granular_markings)
 
     if granular_markings:
