@@ -147,10 +147,6 @@ def add_markings(obj, marking, selectors=None):
         markings. Otherwise on granular markings.
 
     """
-    if selectors is None:
-        return object_markings.add_markings(obj, marking)
-    else:
-        return granular_markings.add_markings(obj, marking, selectors)
 
 
 def clear_markings(obj, selectors=None, marking_ref=True, lang=True):
