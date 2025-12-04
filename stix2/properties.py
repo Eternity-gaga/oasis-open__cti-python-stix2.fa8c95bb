@@ -508,17 +508,8 @@ class ReferenceProperty(Property):
         """
         self.spec_version = spec_version
 
-        if (valid_types is not None and invalid_types is not None) or \
-                (valid_types is None and invalid_types is None):
-            raise ValueError(
-                "Exactly one of 'valid_types' and 'invalid_types' must be "
-                "given",
-            )
-
         if valid_types and not isinstance(valid_types, list):
             valid_types = [valid_types]
-        elif invalid_types and not isinstance(invalid_types, list):
-            invalid_types = [invalid_types]
 
         if valid_types is not None and len(valid_types) == 0:
             raise ValueError("Impossible type constraint: empty whitelist")
