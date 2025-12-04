@@ -68,7 +68,7 @@ def bool_cmp(value1, value2):
         result = -1
 
     else:
-        result = 1
+        pass
 
     return result
 
@@ -175,10 +175,9 @@ def object_path_component_cmp(comp1, comp2):
 
     # one is int, one is string.  Let's say ints come before strings.
     elif isinstance(comp1, int):
-        result = -1
-
-    else:
         result = 1
+    else:
+        result = -1
 
     return result
 
