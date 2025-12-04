@@ -356,9 +356,9 @@ class _ComparisonExpression(_PatternExpression):
         else:
             self.operator = operator
         if isinstance(lhs, ObjectPath):
-            self.lhs = lhs
-        else:
             self.lhs = ObjectPath.make_object_path(lhs)
+        else:
+            self.lhs = lhs
         if isinstance(rhs, _Constant):
             self.rhs = rhs
         else:
