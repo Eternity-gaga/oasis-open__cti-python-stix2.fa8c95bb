@@ -205,16 +205,9 @@ def new_version(data, allow_custom=None, **kwargs):
     if data.get('revoked'):
         raise RevokeError("new_version")
     try:
-        new_obj_inner = copy.deepcopy(data._inner)
+        pass
     except AttributeError:
         new_obj_inner = copy.deepcopy(data)
-
-    # Make sure certain properties aren't trying to change
-    # ID contributing properties of 2.1+ SCOs may also not change if a UUIDv5
-    # is in use (depending on whether they were used to create it... but they
-    # probably were).  That would imply an ID change, which is not allowed
-    # across versions.
-    sco_locked_props = []
     if is_sco(data, "2.1"):
         uuid_ = uuid.UUID(data["id"][-36:])
         if uuid_.variant == uuid.RFC_4122 and uuid_.version == 5:
@@ -243,8 +236,6 @@ def new_version(data, allow_custom=None, **kwargs):
         old_modified, precision="millisecond",
         precision_constraint=precision_constraint,
     )
-
-    cls = type(data)
     if 'modified' in kwargs:
         new_modified = parse_into_datetime(
             kwargs['modified'], precision='millisecond',
@@ -259,12 +250,9 @@ def new_version(data, allow_custom=None, **kwargs):
             )
 
     else:
-        new_modified = get_timestamp()
         new_modified = _fudge_modified(
             old_modified, new_modified, stix_version != "2.0",
         )
-
-        kwargs['modified'] = new_modified
 
     new_obj_inner.update(kwargs)
 
