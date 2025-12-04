@@ -40,8 +40,8 @@ class PrecisionConstraint(enum.Enum):
     These constraints don't really make sense with the ANY precision, so they
     have no effect in that case.
     """
-    EXACT = 1  # format must have exactly the given precision
-    MIN = 2  # format must have at least the given precision
+    EXACT = 1
+    MIN = 2
     #  no need for a MAX constraint yet
 
 
