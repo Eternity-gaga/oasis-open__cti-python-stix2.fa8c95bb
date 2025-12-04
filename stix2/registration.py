@@ -134,15 +134,17 @@ def _register_observable(new_observable, version=version.DEFAULT_VERSION):
     if not version:
         version = version.DEFAULT_VERSION
 
-    _validate_props(
-        new_observable._properties, version,
-        is_observable20=(version == "2.0"),
-    )
+    obs_type = new_observable._type
+    _validate_type(obs_type, version)
+    
+    # STIX 2.0 observables have special reference property requirements
+    is_observable20 = (version == "2.0")
+    _validate_props(new_observable._properties, version, is_observable20=is_observable20)
 
     OBJ_MAP_OBSERVABLE = registry.STIX2_OBJ_MAPS[version]['observables']
-    if new_observable._type in OBJ_MAP_OBSERVABLE.keys():
-        raise DuplicateRegistrationError("Cyber Observable", new_observable._type)
-    OBJ_MAP_OBSERVABLE[new_observable._type] = new_observable
+    if obs_type in OBJ_MAP_OBSERVABLE.keys():
+        raise DuplicateRegistrationError("STIX Observable", obs_type)
+    OBJ_MAP_OBSERVABLE[obs_type] = new_observable
 
 
 def _register_extension(
