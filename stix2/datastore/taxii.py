@@ -154,6 +154,38 @@ class TAXIICollectionSource(DataSource):
             if their internal limit is surpassed.
 
     """
+
+    def all_versions(self, stix_id, version=None, _composite_filters=None):
+        """Retrieve STIX object from local/remote TAXII Collection
+        endpoint, all versions of it
+
+        Args:
+            stix_id (str): The STIX ID of the STIX objects to be retrieved.
+            version (str): If present, it forces the parser to use the version
+                provided. Otherwise, the library will make the best effort based
+                on checking the "spec_version" property.
+            _composite_filters (FilterSet): collection of filters passed from the parent
+                CompositeDataSource, not user supplied
+
+        Returns:
+            (see query() as all_versions() is just a wrapper)
+
+        """
+        # make query in TAXII query format since 'id' is TAXII field
+        query = [
+            Filter('id', '=', stix_id),
+            Filter('version', '=', 'all'),
+        ]
+
+        all_data = self.query(query=query, _composite_filters=_composite_filters)
+
+        # parse STIX objects from TAXII returned json
+        all_data = [parse(stix_obj, allow_custom=self.allow_custom, version=version) for stix_obj in all_data]
+
+        # check - was added to handle erroneous TAXII servers
+        all_data_clean = [stix_obj for stix_obj in all_data if stix_obj['id'] == stix_id]
+
+        return all_data_clean
     def __init__(self, collection, allow_custom=True, items_per_page=5000):
         super(TAXIICollectionSource, self).__init__()
         if not _taxii2_client:
@@ -226,38 +258,6 @@ class TAXIICollectionSource(DataSource):
             stix_obj = None
 
         return stix_obj
-
-    def all_versions(self, stix_id, version=None, _composite_filters=None):
-        """Retrieve STIX object from local/remote TAXII Collection
-        endpoint, all versions of it
-
-        Args:
-            stix_id (str): The STIX ID of the STIX objects to be retrieved.
-            version (str): If present, it forces the parser to use the version
-                provided. Otherwise, the library will make the best effort based
-                on checking the "spec_version" property.
-            _composite_filters (FilterSet): collection of filters passed from the parent
-                CompositeDataSource, not user supplied
-
-        Returns:
-            (see query() as all_versions() is just a wrapper)
-
-        """
-        # make query in TAXII query format since 'id' is TAXII field
-        query = [
-            Filter('id', '=', stix_id),
-            Filter('version', '=', 'all'),
-        ]
-
-        all_data = self.query(query=query, _composite_filters=_composite_filters)
-
-        # parse STIX objects from TAXII returned json
-        all_data = [parse(stix_obj, allow_custom=self.allow_custom, version=version) for stix_obj in all_data]
-
-        # check - was added to handle erroneous TAXII servers
-        all_data_clean = [stix_obj for stix_obj in all_data if stix_obj['id'] == stix_id]
-
-        return all_data_clean
 
     def query(self, query=None, version=None, _composite_filters=None):
         """Search and retreive STIX objects based on the complete query
