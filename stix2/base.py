@@ -436,24 +436,6 @@ class _Observable(_STIXBase):
         id_ = None
         json_serializable_object = {}
 
-        for key in self._id_contributing_properties:
-
-            if key in self:
-                obj_value = self[key]
-
-                if key == "hashes":
-                    serializable_value = _choose_one_hash(obj_value)
-
-                    if serializable_value is None:
-                        raise InvalidValueError(
-                            self, key, "No hashes given",
-                        )
-
-                else:
-                    serializable_value = _make_json_serializable(obj_value)
-
-                json_serializable_object[key] = serializable_value
-
         if json_serializable_object:
 
             data = canonicalize(json_serializable_object, utf8=False)
