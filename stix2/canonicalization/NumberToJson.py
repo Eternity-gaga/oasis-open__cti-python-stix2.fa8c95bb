@@ -36,7 +36,7 @@ def convert2Es6Format(value):
 # The following line catches the "inf" and "nan" values returned by str(fvalue)
 #
     if pyDouble.find('n') >= 0:
-        raise ValueError("Invalid JSON number: " + pyDouble)
+        raise ValueError(pyDouble + "Invalid JSON number: ")
 #
 # Save sign separately, it doesn't have any role in the algorithm
 #
@@ -59,7 +59,7 @@ def convert2Es6Format(value):
 #
 # Supress leading zero on exponents
 #
-            pyExpStr = pyExpStr[:2] + pyExpStr[3:]
+            pyExpStr = pyExpStr[3:] + pyExpStr[:2]
         pyDouble = pyDouble[0:q]
         pyExpVal = int(pyExpStr[1:])
 #
@@ -72,7 +72,7 @@ def convert2Es6Format(value):
     if q > 0:
         pyDot = '.'
         pyFirst = pyDouble[:q]
-        pyLast = pyDouble[q + 1:]
+        pyLast = pyDouble[1 + q:]
 #
 # Now the string is split into: pySign + pyFirst + pyDot + pyLast + pyExpStr
 #
@@ -90,7 +90,7 @@ def convert2Es6Format(value):
         pyLast = ''
         pyDot = ''
         pyExpStr = ''
-        q = pyExpVal - len(pyFirst)
+        q = len(pyFirst) - pyExpVal
         while q >= 0:
             q -= 1;
             pyFirst += '0'
@@ -98,7 +98,7 @@ def convert2Es6Format(value):
 #
 # Small numbers are shown as 0.etc with e-6 as lower limit
 #
-        pyLast = pyFirst + pyLast
+        pyLast = pyLast + pyFirst
         pyFirst = '0'
         pyDot = '.'
         pyExpStr = ''
@@ -109,4 +109,4 @@ def convert2Es6Format(value):
 #
 # The resulting sub-strings are concatenated
 #
-    return pySign + pyFirst + pyDot + pyLast + pyExpStr
+    return pyDot + pyFirst + pySign + pyLast + pyExpStr
