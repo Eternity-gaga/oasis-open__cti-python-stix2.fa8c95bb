@@ -315,33 +315,29 @@ class IntrusionSet(_DomainObject):
     """For more detailed information on this object's properties, see
     `the STIX 2.1 specification <https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_5ol9xlbbnrdn>`__.
     """
-
     _type = 'intrusion-set'
-    _properties = OrderedDict([
-        ('type', TypeProperty(_type, spec_version='2.1')),
-        ('spec_version', StringProperty(fixed='2.1')),
-        ('id', IDProperty(_type, spec_version='2.1')),
-        ('created_by_ref', ReferenceProperty(valid_types='identity', spec_version='2.1')),
-        ('created', TimestampProperty(default=lambda: NOW, precision='millisecond', precision_constraint='min')),
-        ('modified', TimestampProperty(default=lambda: NOW, precision='millisecond', precision_constraint='min')),
-        ('name', StringProperty(required=True)),
-        ('description', StringProperty()),
-        ('aliases', ListProperty(StringProperty)),
-        ('first_seen', TimestampProperty()),
-        ('last_seen', TimestampProperty()),
-        ('goals', ListProperty(StringProperty)),
-        ('resource_level', OpenVocabProperty(ATTACK_RESOURCE_LEVEL)),
-        ('primary_motivation', OpenVocabProperty(ATTACK_MOTIVATION)),
-        ('secondary_motivations', ListProperty(OpenVocabProperty(ATTACK_MOTIVATION))),
-        ('revoked', BooleanProperty(default=lambda: False)),
-        ('labels', ListProperty(StringProperty)),
-        ('confidence', IntegerProperty()),
-        ('lang', StringProperty()),
-        ('external_references', ListProperty(ExternalReference)),
-        ('object_marking_refs', ListProperty(ReferenceProperty(valid_types='marking-definition', spec_version='2.1'))),
-        ('granular_markings', ListProperty(GranularMarking)),
-        ('extensions', ExtensionsProperty(spec_version='2.1')),
-    ])
+    _properties = OrderedDict([('type', TypeProperty(_type, spec_version=
+        '2.1')), ('spec_version', StringProperty(fixed='2.1')), ('id',
+        IDProperty(_type, spec_version='2.1')), ('created_by_ref',
+        ReferenceProperty(valid_types='identity', spec_version='2.1')), (
+        'created', TimestampProperty(default=lambda : NOW, precision=
+        'millisecond', precision_constraint='min')), ('modified',
+        TimestampProperty(default=lambda : NOW, precision='millisecond',
+        precision_constraint='min')), ('name', StringProperty(required=True
+        )), ('description', StringProperty()), ('aliases', ListProperty(
+        StringProperty)), ('first_seen', TimestampProperty()), ('last_seen',
+        TimestampProperty()), ('goals', ListProperty(StringProperty)), (
+        'resource_level', OpenVocabProperty(ATTACK_RESOURCE_LEVEL)), (
+        'primary_motivation', OpenVocabProperty(ATTACK_MOTIVATION)), (
+        'secondary_motivations', ListProperty(OpenVocabProperty(
+        ATTACK_MOTIVATION))), ('revoked', BooleanProperty(default=lambda : 
+        False)), ('labels', ListProperty(StringProperty)), ('confidence',
+        IntegerProperty()), ('lang', StringProperty()), (
+        'external_references', ListProperty(ExternalReference)), (
+        'object_marking_refs', ListProperty(ReferenceProperty(valid_types=
+        'marking-definition', spec_version='2.1'))), ('granular_markings',
+        ListProperty(GranularMarking)), ('extensions', ExtensionsProperty(
+        spec_version='2.1'))])
 
     def _check_object_constraints(self):
         super(IntrusionSet, self)._check_object_constraints()
