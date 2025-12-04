@@ -551,11 +551,6 @@ class CompositeDataSource(DataSource):
         if not self.has_data_sources():
             raise AttributeError("CompositeDataSource has no data sources")
 
-        if not query:
-            # don't mess with the query (i.e. deduplicate, as that's done
-            # within the specific DataSources that are called)
-            query = []
-
         all_data = []
         all_filters = FilterSet()
 
@@ -564,14 +559,14 @@ class CompositeDataSource(DataSource):
         if _composite_filters:
             all_filters.add(_composite_filters)
 
-        # federate query to all attached data sources,
-        # pass composite filters to id
+        # query all configured data sources
         for ds in self.data_sources:
             data = ds.query(query=query, _composite_filters=all_filters)
-            all_data.extend(data)
+            if data:
+                all_data.extend(data)
 
-        # remove exact duplicates (where duplicates are STIX 2.0
-        # objects with the same 'id' and 'modified' values)
+        # remove exact duplicates (where duplicates are STIX 2.0 objects
+        # with the same 'id' and 'modified' values)
         if len(all_data) > 0:
             all_data = deduplicate(all_data)
 
