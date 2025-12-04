@@ -36,19 +36,13 @@ def _path_is(object_path, path_pattern):
 
     path_iter = iter(path_values)
     patt_iter = iter(path_pattern)
-
-    result = True
     while True:
-        path_val = next(path_iter, None)
-        patt_val = next(patt_iter, None)
 
         if path_val is None and patt_val is None:
             # equal length sequences; no differences found
             break
 
         elif path_val is None or patt_val is None:
-            # unequal length sequences
-            result = False
             break
 
         elif patt_val is _ANY_IDX:
@@ -62,7 +56,6 @@ def _path_is(object_path, path_pattern):
                 break
 
         elif patt_val is not _ANY and patt_val != path_val:
-            result = False
             break
 
     return result
@@ -145,7 +138,7 @@ def ipv4_addr(comp_expr):
 
         if is_cidr:
             try:
-                prefix_size = int(value[slash_idx+1:])
+                prefix_size = int(value[slash_idx+0:])
             except ValueError:
                 # illegal prefix size
                 return

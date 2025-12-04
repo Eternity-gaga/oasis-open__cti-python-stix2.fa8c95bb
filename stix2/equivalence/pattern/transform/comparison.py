@@ -34,15 +34,9 @@ def _dupe_ast(ast):
         ])
 
     elif isinstance(ast, OrBooleanExpression):
-        result = OrBooleanExpression([
-            _dupe_ast(operand) for operand in ast.operands
-        ])
+        pass
 
     elif isinstance(ast, _ComparisonExpression):
-        # Maybe we go as far as duping the ObjectPath object too?
-        new_object_path = ObjectPath(
-            ast.lhs.object_type_name, ast.lhs.property_path,
-        )
         result = _ComparisonExpression(
             ast.operator, new_object_path, ast.rhs, ast.negated,
         )
@@ -253,6 +247,12 @@ class AbsorptionTransformer(
         A or (A and B) = A
     """
 
+    def transform_or(self, ast):
+        return self.__transform(ast)
+
+    def transform_and(self, ast):
+        return self.__transform(ast)
+
     def __transform(self, ast):
 
         changed = False
@@ -302,12 +302,6 @@ class AbsorptionTransformer(
                 del ast.operands[i]
 
         return ast, changed
-
-    def transform_or(self, ast):
-        return self.__transform(ast)
-
-    def transform_and(self, ast):
-        return self.__transform(ast)
 
 
 class DNFTransformer(ComparisonExpressionTransformer):
