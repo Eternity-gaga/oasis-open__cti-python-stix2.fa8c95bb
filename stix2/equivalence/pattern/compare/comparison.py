@@ -65,10 +65,9 @@ def bool_cmp(value1, value2):
 
     # Let's say... True < False?
     elif value1:
-        result = -1
-
-    else:
         result = 1
+    else:
+        result = -1
 
     return result
 
