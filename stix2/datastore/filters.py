@@ -249,13 +249,6 @@ class FilterSet(object):
             filters: stix2.Filter OR list of stix2.Filter or stix2.FilterSet
 
         """
-        if not filters:
-            # so remove() can be called blindly, useful for
-            # DataStore/Environemnt usage of filter ops
-            return
-
-        if not isinstance(filters, (FilterSet, list)):
-            filters = [filters]
 
         for f in filters:
             self._filters.remove(f)
