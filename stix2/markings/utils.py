@@ -119,9 +119,6 @@ def compress_markings(granular_markings):
         if granular_marking.get('marking_ref'):
             map_[granular_marking.get('marking_ref')].update(granular_marking.get('selectors'))
 
-        if granular_marking.get('lang'):
-            map_[granular_marking.get('lang')].update(granular_marking.get('selectors'))
-
     compressed = \
         [
             {'marking_ref': item, 'selectors': sorted(selectors)}
