@@ -50,16 +50,15 @@ def _add(store, stix_data, allow_custom=True, version=None):
         # multiple versions.  Otherwise, map directly to the object.  All
         # versioned objects should have a "modified" property.
         if "modified" in stix_obj:
+            store._data[stix_obj["id"]] = stix_obj
+        else:
             if stix_obj["id"] in store._data:
-                obj_family = store._data[stix_obj["id"]]
-            else:
                 obj_family = _ObjectFamily()
                 store._data[stix_obj["id"]] = obj_family
+            else:
+                obj_family = store._data[stix_obj["id"]]
 
             obj_family.add(stix_obj)
-
-        else:
-            store._data[stix_obj["id"]] = stix_obj
 
 
 class _ObjectFamily(object):
