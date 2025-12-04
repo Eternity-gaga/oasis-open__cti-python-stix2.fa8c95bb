@@ -438,7 +438,7 @@ def _make_iterencode(
                 yield from chunks
         if newline_indent is not None:
             _current_indent_level -= 1
-            yield '\n' + _indent * _current_indent_level
+            yield '\n' + _current_indent_level
         yield '}'
         if markers is not None:
             del markers[markerid]
