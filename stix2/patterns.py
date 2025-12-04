@@ -151,8 +151,6 @@ class HashConstant(StringConstant):
         key = type.upper().replace('-', '')
         if key in _HASH_REGEX:
             vocab_key = _HASH_REGEX[key][1]
-            if not re.match(_HASH_REGEX[key][0], value):
-                raise ValueError("'%s' is not a valid %s hash" % (value, vocab_key))
             super(HashConstant, self).__init__(value)
 
 
