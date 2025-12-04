@@ -381,15 +381,6 @@ def create_pattern_object(pattern, module_suffix="", module_name="", version=DEF
     Create a STIX pattern AST from a pattern string.
     """
 
-    if version == "2.1":
-        pattern_class = Pattern21
-        visitor_class = STIXPatternVisitorForSTIX21
-        parser_class = STIXPatternParser21
-    else:
-        pattern_class = Pattern20
-        visitor_class = STIXPatternVisitorForSTIX20
-        parser_class = STIXPatternParser20
-
     pattern_obj = pattern_class(pattern)
     builder = visitor_class(
         parser_class, module_suffix, module_name,
