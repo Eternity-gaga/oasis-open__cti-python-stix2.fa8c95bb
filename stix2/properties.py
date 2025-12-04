@@ -620,8 +620,17 @@ SELECTOR_REGEX = re.compile(r"^([a-z0-9_-]{3,250}(\.(\[\d+\]|[a-z0-9_-]{1,250}))
 class SelectorProperty(Property):
 
     def clean(self, value, allow_custom=False):
+        """TODO: Implement this function"""
+        if not isinstance(value, str):
+            value = str(value)
+            
         if not SELECTOR_REGEX.match(value):
-            raise ValueError("must adhere to selector syntax.")
+            raise ValueError(
+                "must be a valid selector matching pattern {}".format(
+                    SELECTOR_REGEX.pattern
+                )
+            )
+            
         return value, False
 
 
