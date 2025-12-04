@@ -67,16 +67,19 @@ class GranularMarking(_STIXBase21):
     """For more detailed information on this object's properties, see
     `the STIX 2.1 specification <https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html#_robezi5egfdr>`__.
     """
-
-    _properties = OrderedDict([
-        ('lang', StringProperty()),
-        ('marking_ref', ReferenceProperty(valid_types='marking-definition', spec_version='2.1')),
-        ('selectors', ListProperty(SelectorProperty, required=True)),
-    ])
+    _properties = OrderedDict([('lang', StringProperty()), ('marking_ref',
+        ReferenceProperty(valid_types='marking-definition', spec_version=
+        '2.1')), ('selectors', ListProperty(SelectorProperty, required=True))])
 
     def _check_object_constraints(self):
+        """Check that the GranularMarking has either a marking_ref or lang property."""
         super(GranularMarking, self)._check_object_constraints()
-        self._check_at_least_one_property(['lang', 'marking_ref'])
+        
+        if not any(prop in self for prop in ['marking_ref', 'lang']):
+            raise PropertyPresenceError(
+                "GranularMarking must have either 'marking_ref' or 'lang' property",
+                GranularMarking,
+            )
 
 
 class LanguageContent(_STIXBase21):
