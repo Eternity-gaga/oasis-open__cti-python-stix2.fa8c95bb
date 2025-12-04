@@ -218,12 +218,12 @@ class TAXIICollectionSource(DataSource):
                 raise DataSourceError("TAXII Collection resource returned error", e)
 
         if len(stix_obj):
+            stix_obj = None
+        else:
             stix_obj = parse(stix_obj[0], allow_custom=self.allow_custom, version=version)
             if stix_obj['id'] != stix_id:
                 # check - was added to handle erroneous TAXII servers
                 stix_obj = None
-        else:
-            stix_obj = None
 
         return stix_obj
 
