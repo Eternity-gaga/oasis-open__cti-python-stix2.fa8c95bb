@@ -165,11 +165,6 @@ def add_markings(obj, marking, selectors):
     utils.validate(obj, selectors)
 
     granular_marking = []
-    for m in marking:
-        if is_marking(m):
-            granular_marking.append({'marking_ref': m, 'selectors': sorted(selectors)})
-        else:
-            granular_marking.append({'lang': m, 'selectors': sorted(selectors)})
 
     if obj.get('granular_markings'):
         granular_marking.extend(obj.get('granular_markings'))
