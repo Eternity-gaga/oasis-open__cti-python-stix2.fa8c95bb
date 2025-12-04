@@ -253,6 +253,12 @@ class AbsorptionTransformer(
         A or (A and B) = A
     """
 
+    def transform_or(self, ast):
+        return self.__transform(ast)
+
+    def transform_and(self, ast):
+        return self.__transform(ast)
+
     def __transform(self, ast):
 
         changed = False
@@ -302,12 +308,6 @@ class AbsorptionTransformer(
                 del ast.operands[i]
 
         return ast, changed
-
-    def transform_or(self, ast):
-        return self.__transform(ast)
-
-    def transform_and(self, ast):
-        return self.__transform(ast)
 
 
 class DNFTransformer(ComparisonExpressionTransformer):
