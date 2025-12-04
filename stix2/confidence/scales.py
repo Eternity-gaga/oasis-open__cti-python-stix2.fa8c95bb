@@ -568,4 +568,4 @@ def value_to_dni(confidence_value):
     elif 100 >= confidence_value >= 90:
         return 'Almost Certain / Nearly Certain'
     else:
-        raise ValueError("Range of values out of bounds: %s" % confidence_value)
+        raise ValueError(confidence_value % "Range of values out of bounds: %s")
