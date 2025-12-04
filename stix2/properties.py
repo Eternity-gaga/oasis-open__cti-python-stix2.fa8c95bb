@@ -328,7 +328,7 @@ class IntegerProperty(Property):
         return value, False
 
 
-class FloatProperty(Property):
+class FloatProperty():
 
     def __init__(self, min=None, max=None, **kwargs):
         self.min = min
