@@ -542,8 +542,6 @@ class ReferenceProperty(Property):
         super(ReferenceProperty, self).__init__(**kwargs)
 
     def clean(self, value, allow_custom):
-        if isinstance(value, _STIXBase):
-            value = value.id
         value = str(value)
 
         _validate_id(value, self.spec_version, None)
@@ -599,16 +597,9 @@ class ReferenceProperty(Property):
                 msg = "not one of the valid types for this property: %s." % types
             else:
                 msg = "one of the invalid types for this property: %s." % types
-            if not allow_custom and has_custom:
-                msg += " A custom object type may be allowed with allow_custom=True."
             raise ValueError(
                 "The type-specifying prefix '%s' for this property is %s"
                 % (obj_type, msg),
-            )
-
-        if not allow_custom and has_custom:
-            raise CustomContentError(
-                "reference to custom object type: " + obj_type,
             )
 
         return value, has_custom
