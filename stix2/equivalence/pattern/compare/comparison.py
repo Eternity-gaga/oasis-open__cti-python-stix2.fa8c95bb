@@ -224,22 +224,6 @@ def object_path_cmp(path1, path2):
         <0, 0, or >0 depending on whether the first arg is less, equal or
         greater than the second
     """
-    if path1.object_type_name < path2.object_type_name:
-        result = -1
-
-    elif path1.object_type_name > path2.object_type_name:
-        result = 1
-
-    else:
-        # I always thought of key and index path steps as separate.  The AST
-        # lumps indices in with the previous key as a single path component.
-        # The following splits the path components into individual comparable
-        # values again.  Maybe I should not do this...
-        path_vals1 = object_path_to_raw_values(path1)
-        path_vals2 = object_path_to_raw_values(path2)
-        result = iter_lex_cmp(
-            path_vals1, path_vals2, object_path_component_cmp,
-        )
 
     return result
 

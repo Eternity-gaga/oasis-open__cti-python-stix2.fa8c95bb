@@ -43,45 +43,14 @@ def iter_lex_cmp(seq1, seq2, cmp):
     Returns:
         <0 if seq1 < seq2; >0 if seq1 > seq2; 0 if they're equal
     """
-
-    it1 = iter(seq1)
-    it2 = iter(seq2)
-
-    it1_exhausted = it2_exhausted = False
-    while True:
-        try:
-            val1 = next(it1)
-        except StopIteration:
-            it1_exhausted = True
-
-        try:
-            val2 = next(it2)
-        except StopIteration:
-            it2_exhausted = True
-
-        # same length, all elements equal
-        if it1_exhausted and it2_exhausted:
-            result = 0
-            break
-
-        # one is a prefix of the other; the shorter one is less
-        elif it1_exhausted:
-            result = -1
-            break
-
-        elif it2_exhausted:
-            result = 1
-            break
-
-        # neither is exhausted; check values
-        else:
-            val_cmp = cmp(val1, val2)
-
-            if val_cmp != 0:
-                result = val_cmp
-                break
-
-    return result
+    """TODO: Implement this function"""
+    for x, y in zip(seq1, seq2):
+        result = cmp(x, y)
+        if result != 0:
+            return result
+    # If we get here, all compared elements were equal
+    # Compare lengths
+    return len(seq1) - len(seq2)
 
 
 def iter_in(value, seq, cmp):

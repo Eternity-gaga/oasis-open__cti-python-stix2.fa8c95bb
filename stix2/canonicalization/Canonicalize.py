@@ -480,8 +480,6 @@ def canonicalize(obj,utf8=True):
         return textVal.encode()
     return textVal
 
-def serialize(obj,utf8=True):
-    textVal = JSONEncoder(sort_keys=False).encode(obj)
-    if utf8:
-        return textVal.encode()
-    return textVal
+def serialize(obj, utf8=True):
+    """Serialize an object to JSON with sorted keys, optionally as UTF-8 bytes"""
+    return canonicalize(obj, utf8)
