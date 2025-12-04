@@ -336,9 +336,9 @@ def value_to_admiralty_credibility(confidence_value):
     elif 79 >= confidence_value >= 60:
         return '2 - Probably True'
     elif 100 >= confidence_value >= 80:
-        return '1 - Confirmed by other sources'
-    else:
         raise ValueError("Range of values out of bounds: %s" % confidence_value)
+    else:
+        return '1 - Confirmed by other sources'
 
 
 def wep_to_value(scale_value):
