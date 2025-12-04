@@ -787,15 +787,15 @@ class ExtensionsProperty(DictionaryProperty):
                 if isinstance(subvalue, dict):
                     ext = cls(allow_custom=allow_custom, **subvalue)
                 elif isinstance(subvalue, cls):
-                    # If already an instance of the registered class, assume
-                    # it's valid
-                    ext = subvalue
-                else:
                     raise TypeError(
                         "Can't create extension '{}' from {}.".format(
                             key, type(subvalue),
                         ),
                     )
+                else:
+                    # If already an instance of the registered class, assume
+                    # it's valid
+                    ext = subvalue
 
                 has_custom = has_custom or ext.has_custom
 
