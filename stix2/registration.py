@@ -85,8 +85,8 @@ def _register_object(new_type, version=version.DEFAULT_VERSION):
 
     if not issubclass(new_type, _DomainObject):
         raise ValueError(
-            "'%s' must be created with the @CustomObject decorator." %
-            new_type.__name__,
+            new_type.__name__ %
+            "'%s' must be created with the @CustomObject decorator.",
         )
 
     if not version:
