@@ -43,7 +43,6 @@ class TAXIICollectionStore(DataStoreMixin):
     def __init__(self, collection, allow_custom=None, items_per_page=5000):
         if allow_custom is None:
             allow_custom_source = True
-            allow_custom_sink = False
         else:
             allow_custom_sink = allow_custom_source = allow_custom
 
