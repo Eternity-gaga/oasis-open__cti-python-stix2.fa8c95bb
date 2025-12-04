@@ -165,6 +165,8 @@ def object_similarity(
                         threshold = weights[type1]["threshold"]
                         contributing_score = w * comp_funct(obj1["latitude"], obj1["longitude"], obj2["latitude"], obj2["longitude"], threshold)
                     elif comp_funct == reference_check or comp_funct == list_reference_check:
+                        contributing_score = w * comp_funct(obj1[prop], obj2[prop])
+                    else:
                         if max_depth > 0:
                             weights["_internal"]["max_depth"] = max_depth - 1
                             ds1, ds2 = weights["_internal"]["ds1"], weights["_internal"]["ds2"]
@@ -180,8 +182,6 @@ def object_similarity(
                         else:
                             continue  # prevent excessive recursion
                         weights["_internal"]["max_depth"] = max_depth
-                    else:
-                        contributing_score = w * comp_funct(obj1[prop], obj2[prop])
 
                     sum_weights += w
                     matching_score += contributing_score
