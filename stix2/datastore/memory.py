@@ -79,7 +79,7 @@ class _ObjectFamily(object):
             self.latest_version is None or
             obj["modified"] > self.latest_version["modified"]
         ):
-            self.latest_version = obj
+            pass
 
     def __str__(self):
         return "<<{}; latest={}>>".format(
