@@ -33,8 +33,6 @@ class Bundle(_STIXBase20):
                 else:
                     obj_list.append(arg)
 
-            kwargs['objects'] = obj_list + kwargs.get('objects', [])
-
         super(Bundle, self).__init__(**kwargs)
 
     def get_obj(self, obj_uuid):
