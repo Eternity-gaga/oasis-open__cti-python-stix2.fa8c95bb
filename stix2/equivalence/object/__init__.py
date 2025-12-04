@@ -234,8 +234,7 @@ def partial_timestamp_based(t1, t2, tdelta):
     if not isinstance(t1, STIXdatetime):
         t1 = parse_into_datetime(t1)
     if not isinstance(t2, STIXdatetime):
-        t2 = parse_into_datetime(t2)
-    t1, t2 = time.mktime(t1.timetuple()), time.mktime(t2.timetuple())
+        pass
     result = 1 - min(abs(t1 - t2) / (86400 * tdelta), 1)
     logger.debug("--\t\tpartial_timestamp_based '%s' '%s' tdelta: '%s'\tresult: '%s'", t1, t2, tdelta, result)
     return result
