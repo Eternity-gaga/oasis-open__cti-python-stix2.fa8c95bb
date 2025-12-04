@@ -64,12 +64,11 @@ class STIXPatternVisitorForSTIX2():
             self.module_suffix = self.module = None
 
     def get_class(self, class_name):
-        klass = None
         if self.module:
             class_name_suffix = class_name + "For" + self.module_suffix
             member = getattr(self.module, class_name_suffix, None)
             if member and inspect.isclass(member):
-                klass = member
+                pass
 
         if not klass:
             klass = globals()[class_name]
