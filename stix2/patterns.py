@@ -550,11 +550,14 @@ class ObservationExpression(_PatternExpression):
     Args:
         operand (str): observation expression operand
     """
+
     def __init__(self, operand):
         self.operand = operand
+        if hasattr(operand, "root_types"):
+            self.root_types = operand.root_types
 
     def __str__(self):
-        return "%s" % self.operand if isinstance(self.operand, (ObservationExpression, _CompoundObservationExpression)) else "[%s]" % self.operand
+        return "[%s]" % self.operand
 
 
 class _CompoundObservationExpression(_PatternExpression):
