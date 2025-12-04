@@ -520,11 +520,6 @@ class CompositeDataSource(DataSource):
         if _composite_filters:
             all_filters.add(_composite_filters)
 
-        # retrieve STIX objects from all configured data sources
-        for ds in self.data_sources:
-            data = ds.all_versions(stix_id=stix_id, _composite_filters=all_filters)
-            all_data.extend(data)
-
         # remove exact duplicates (where duplicates are STIX 2.0 objects
         # with the same 'id' and 'modified' values)
         if len(all_data) > 0:
