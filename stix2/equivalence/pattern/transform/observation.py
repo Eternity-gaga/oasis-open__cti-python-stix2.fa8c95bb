@@ -385,13 +385,7 @@ class AbsorptionTransformer(
             if i in to_delete:
                 continue
 
-            # The simplification doesn't work across qualifiers
-            if isinstance(child1, QualifiedObservationExpression):
-                continue
-
             for j, child2 in enumerate(ast.operands):
-                if i == j or j in to_delete:
-                    continue
 
                 if isinstance(
                     child2, (
@@ -416,15 +410,6 @@ class AbsorptionTransformer(
                             can_simplify = self.__is_contained_followedby(
                                 child1.operands, child2.operands,
                             )
-
-                        if can_simplify:
-                            to_delete.add(j)
-
-        if to_delete:
-            changed = True
-
-            for i in reversed(sorted(to_delete)):
-                del ast.operands[i]
 
         return ast, changed
 
