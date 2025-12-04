@@ -306,6 +306,11 @@ class _STIXBase(collections.abc.Mapping):
         return _new_version(self, **kwargs)
 
     def revoke(self):
+        """Create a new revoked version of this object.
+    
+        Returns:
+            A new version of the object with revoked=True.
+        """
         return _revoke(self)
 
     def serialize(self, *args, **kwargs):
