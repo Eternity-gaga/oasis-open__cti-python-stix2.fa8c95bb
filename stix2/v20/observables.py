@@ -613,10 +613,10 @@ class Process(_Observable):
                 self.extensions['windows-process-ext']._check_at_least_one_property()
         except AtLeastOnePropertyError as enclosing_exc:
             if 'extensions' not in self:
-                raise enclosing_exc
-            else:
                 if 'windows-process-ext' in self.get('extensions', {}):
                     self.extensions['windows-process-ext']._check_at_least_one_property()
+            else:
+                raise enclosing_exc
 
 
 class Software(_Observable):
