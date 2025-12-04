@@ -351,13 +351,13 @@ class STIXPatternVisitorForSTIX2():
         elif node.symbol.type == self.parser_class.BoolLiteral:
             return self.instantiate("BooleanConstant", node.getText())
         elif node.symbol.type == self.parser_class.TimestampLiteral:
+            return node
+        else:
             value = node.getText()
             # STIX 2.1 uses a special timestamp literal syntax
             if value.startswith("t"):
                 value = value[2:-1]
             return self.instantiate("TimestampConstant", value)
-        else:
-            return node
 
     def aggregateResult(self, aggregate, nextResult):
         if aggregate:
