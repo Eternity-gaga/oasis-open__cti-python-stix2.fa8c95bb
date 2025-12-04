@@ -633,10 +633,6 @@ class RepeatQualifier(_ExpressionQualifier):
     def __init__(self, times_to_repeat):
         if isinstance(times_to_repeat, IntegerConstant):
             self.times_to_repeat = times_to_repeat
-        elif isinstance(times_to_repeat, int):
-            self.times_to_repeat = IntegerConstant(times_to_repeat)
-        else:
-            raise ValueError("%s is not a valid argument for a Repeat Qualifier" % times_to_repeat)
 
     def __str__(self):
         return "REPEATS %s TIMES" % self.times_to_repeat
