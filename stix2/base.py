@@ -432,35 +432,22 @@ class _Observable(_STIXBase):
 
         :return: The ID, or None if no ID contributing properties are set
         """
+        # Get the properties that contribute to the ID
+        id_props = {}
+        for prop_name, prop in self._properties.items():
+            if getattr(prop, 'contributing', False):
+                if prop_name in self._inner:
+                    id_props[prop_name] = self._inner[prop_name]
 
-        id_ = None
-        json_serializable_object = {}
+        if not id_props:
+            return None
 
-        for key in self._id_contributing_properties:
+        # Make the properties JSON-serializable and canonicalize
+        json_props = _make_json_serializable(id_props)
+        canonicalized = canonicalize(json_props)
 
-            if key in self:
-                obj_value = self[key]
-
-                if key == "hashes":
-                    serializable_value = _choose_one_hash(obj_value)
-
-                    if serializable_value is None:
-                        raise InvalidValueError(
-                            self, key, "No hashes given",
-                        )
-
-                else:
-                    serializable_value = _make_json_serializable(obj_value)
-
-                json_serializable_object[key] = serializable_value
-
-        if json_serializable_object:
-
-            data = canonicalize(json_serializable_object, utf8=False)
-            uuid_ = uuid.uuid5(SCO_DET_ID_NAMESPACE, data)
-            id_ = "{}--{}".format(self._type, str(uuid_))
-
-        return id_
+        # Generate UUIDv5 using the SCO namespace
+        return str(uuid.uuid5(SCO_DET_ID_NAMESPACE, canonicalized))
 
 
 class _Extension(_STIXBase):
