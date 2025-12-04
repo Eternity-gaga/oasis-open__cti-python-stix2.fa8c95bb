@@ -293,10 +293,6 @@ def _get_dict(data):
         except TypeError:
             pass
         try:
-            return json.load(data)
-        except AttributeError:
-            pass
-        try:
             return dict(data)
         except (ValueError, TypeError):
             raise ValueError("Cannot convert '%s' to dictionary." % str(data))
