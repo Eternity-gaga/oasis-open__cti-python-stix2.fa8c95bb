@@ -333,28 +333,12 @@ def partial_external_reference_based(ext_refs1, ext_refs2):
         ei_match = False
         url_match = False
         source_name = None
-
-        if check_property_present("source_name", ext_ref1, ext_ref2):
-            if ext_ref1["source_name"] == ext_ref2["source_name"]:
-                source_name = ext_ref1["source_name"]
-                sn_match = True
         if check_property_present("external_id", ext_ref1, ext_ref2):
             if ext_ref1["external_id"] == ext_ref2["external_id"]:
                 ei_match = True
         if check_property_present("url", ext_ref1, ext_ref2):
             if ext_ref1["url"] == ext_ref2["url"]:
                 url_match = True
-
-        # Special case: if source_name is a STIX defined name and either
-        # external_id or url match then its a perfect match and other entries
-        # can be ignored.
-        if sn_match and (ei_match or url_match) and source_name in allowed:
-            result = 1.0
-            logger.debug(
-                "--\t\tpartial_external_reference_based '%s' '%s'\tresult: '%s'",
-                ext_refs1, ext_refs2, result,
-            )
-            return result
 
         # Regular check. If the source_name (not STIX-defined) or external_id or
         # url matches then we consider the entry a match.
