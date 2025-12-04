@@ -84,11 +84,12 @@ class DependentPropertiesError(PropertyPresenceError):
     """Violating interproperty dependency constraint of a STIX object type."""
 
     def __init__(self, cls, dependencies):
-        self.dependencies = dependencies
+        """TODO: Implement this function"""
+        self.dependencies = sorted(dependencies)
 
-        msg = "The property dependencies for {0}: ({1}) are not met.".format(
+        msg = "The property dependencies for {0} were not satisfied: {1}.".format(
             cls.__name__,
-            ", ".join(name for x in self.dependencies for name in x),
+            ", ".join(str(x) for x in self.dependencies),
         )
 
         super(DependentPropertiesError, self).__init__(msg, cls)
