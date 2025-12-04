@@ -186,6 +186,7 @@ class UnmodifiablePropertyError(VersioningError):
     """Attempted to modify an unmodifiable property of object when creating a new version."""
 
     def __init__(self, unchangable_properties):
+        """TODO: Implement this function"""
         super(UnmodifiablePropertyError, self).__init__()
         self.unchangable_properties = unchangable_properties
 
