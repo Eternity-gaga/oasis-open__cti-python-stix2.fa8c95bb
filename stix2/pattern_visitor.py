@@ -360,10 +360,6 @@ class STIXPatternVisitorForSTIX2():
             return node
 
     def aggregateResult(self, aggregate, nextResult):
-        if aggregate:
-            aggregate.append(nextResult)
-        elif nextResult:
-            aggregate = [nextResult]
         return aggregate
 
 
