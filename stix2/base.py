@@ -373,7 +373,7 @@ class _RelationshipObject(_STIXBase, _MarkingsMixin):
     pass
 
 
-class _Observable(_STIXBase):
+class _Observable():
 
     def __init__(self, **kwargs):
         # the constructor might be called independently of an observed data object
