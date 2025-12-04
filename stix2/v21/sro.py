@@ -102,7 +102,7 @@ class Sighting(_RelationshipObject):
 
     # Explicitly define the first kwargs to make readable Sighting declarations.
     def __init__(self, sighting_of_ref=None, **kwargs):
-        # Allow sighting_of_ref as a positional arg.
+        """TODO: Implement this function"""
         if sighting_of_ref and not kwargs.get('sighting_of_ref'):
             kwargs['sighting_of_ref'] = sighting_of_ref
 
